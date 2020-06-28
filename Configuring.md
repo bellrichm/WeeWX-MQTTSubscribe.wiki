@@ -1,4 +1,4 @@
-# Introduction to configuring MQTTSubscribe
+# Introduction to configuring MQTTSubscribe (pre v1.6.0)
 
 There are three major pieces to the MQTTSubscribe configuration. 
 
