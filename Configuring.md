@@ -12,23 +12,9 @@ The `unit_system` is used to set the unit system for messages that do not specif
 
 The topics are designated via `[[[topic-name]]]`, with a separate subsection for each topic.
 
-## The `[[message_callback]]` section
-This contains the information necessary to parse the MQTT message into a WeeWX name/value dictionary. Out of the box MQTTSubscribe supports JSON formatted messages, name=value format, or a topic for each individual data element. Setting `type` to `json`, `keyword`, or `individual` selects the parser to use.
+Under each `[[[topic-name]]]` any fields that need configuring are designated via a `[[[[field-name]]]]` section. This information maybe in a `sensor-map`, `label-map`, etc. in other drivers or services. 
 
-full_topic_fieldname
-: Only used when type is ‘individual’. When True, the full topic (weather/outTemp) is used as the fieldname. When false, the topic furthest to the right is used.
-
-flatten_delimiter
-: Only used when type is ‘json’. When the json is nested, the delimiter between the hierarchies.
-        
-keyword_delimiter
-: Only used when type is ‘keyword’. The delimiter between fieldname and value pairs. (field1=value1, field2=value2).
-
-keyword_separator
-: Only used when type is ‘keyword’. The separator between fieldname and value pairs. (field1=value1, field2=value2).
-
-The `[[[fields]]]` subsection is used in place of the `[[[sensor-map]]]` subsection present in other drivers to configure both the mapping from the field names used by your MQTT publisher to field names used by WeeWX, and any additional processing required after the data has been parsed into name/value pairs. Each incoming name that needs additional processing must have a `[[[[fieldname]]]]` subsection, where ‘fieldname’ is the incoming name.
-
+Some common configuration options for a field are:
 name
 : The WeeWX name.
 
@@ -41,12 +27,26 @@ conversion_type
 contains_total
 : Set to `true` if the incoming data is cumulative (for example, rain total)
 
-As an example, if a weather station uses JSON format with fields 'model' (which should be ignored) and 'temperature_C' (which should be mapped to outTemp), this section could contain
+As an example, if broker publishes to a topic 'weather' and the message has fields 'model' (which should be ignored) and 'temperature_C' (which should be mapped to outTemp), this section would like this:
 
-    [[message_callback]]
-        type = json
-        [[[fields]]]
-            [[[[model]]]]
-                ignore = true
-            [[[[temperature_C]]]]
-                name = outTemp
+```
+  [[topics]]
+    unit_system = US
+    [[[weather]]]
+      [[[[model]]]]
+        ignore = true
+      [[[[temperature_C]]]]
+        name = outTemp
+```
+
+## The `[[message_callback]]` section
+This contains the information necessary to parse the MQTT message into a WeeWX name/value dictionary. Out of the box MQTTSubscribe supports JSON formatted messages, name=value format, or a topic for each individual data element. Setting `type` to `json`, `keyword`, or `individual` selects the parser to use.
+
+flatten_delimiter
+: Only used when type is ‘json’. When the json is nested, the delimiter between the hierarchies.
+        
+keyword_delimiter
+: Only used when type is ‘keyword’. The delimiter between fieldname and value pairs. (field1=value1, field2=value2).
+
+keyword_separator
+: Only used when type is ‘keyword’. The separator between fieldname and value pairs. (field1=value1, field2=value2).
