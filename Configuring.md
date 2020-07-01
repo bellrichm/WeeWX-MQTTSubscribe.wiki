@@ -61,7 +61,7 @@ If the following is published to a topic of `first/topic`.
 ```
 {
   "id": 1,
-  "temp1": 26.7
+  "temp1": “26.7“
 }
 ```
 
