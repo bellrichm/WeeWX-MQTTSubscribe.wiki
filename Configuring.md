@@ -7,7 +7,7 @@ There are three major pieces to the MQTTSubscribe configuration.
 This configures the MQTT connection and any necessary WeeWX options.
 
 host
-: The MQTT server. The defaul is ‘localhost‘.
+: The MQTT server. The default is ‘localhost‘.
 
 port
 : The port to connect to. The default  is ‘1883’.
