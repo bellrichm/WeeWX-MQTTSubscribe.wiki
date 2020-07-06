@@ -5,11 +5,18 @@ Individual - each MQTT message has a single weather obsevation value and the top
 Keyword - each MQTT message has a set of observations in the form of ```name1=value1,name2=value2```.  
 JSON - each MQTT message has a JSON formatted set of observations.  
 
-If a different payload format is needed, MQTTSubscribe can easily be extended to handle it. An example that parses XML can be found in ExampleMessageCallbackProvider.py and some unit tests for it are in test_ExampleMessageCallbackProvider.py
+If a different payload format is needed, MQTTSubscribe can easily be extended to handle it. An example that parses XML can be found in [ExampleMessageCallbackProvider.py](https://github.com/bellrichm/WeeWX-MQTTSubscribe/blob/master/bin/user/ExampleMessageCallbackProvider.py) and some unit tests for it are in [test_ExamoleMessageCallbackProvider.py](https://github.com/bellrichm/WeeWX-MQTTSubscribe/blob/master/bin/user/tests/unit/test_ExampleCallbackProvider.py)
 
-First, looking at the weewx configuration file. The option, message_callback_provider, is set to the name of the class that will handle the MQTT message. The [[message_callback]] stanza contains any configuation options specific to this program.
+First, looking at the weewx configuration file. The option, message_callback_provider, is set to the name of the class that will handle the MQTT message. For this example it would look like this.
+```
+[MQTTSubscribeService] or [MQTTSubscribeDriver]
+    # The message callback provider.
+    message_callback_provider = user.ExampleMessageCallbackProvider.MessageCallbackProvider
+```
 
-Next, looking at what the program needs to implement. First, it should inherit from the AbstractMessageCallbackProviderClass. There are three methods that need to be implemented.  
+The [[message_callback]] stanza contains any configuation options specific to this program.  In this case no addition configuration is needed.
+
+Next, looking at what the program needs to implement. First, it should inherit from the AbstractMessageCallbackProviderClass. There are three methods that need to be implemented. 
 
 The \_\_init\_\_ method which takes three parameters.  
 config: the [[message_callback]] configuration data.  
@@ -30,4 +37,4 @@ Input Value:
 
 Output unit_system
 
-Finally, the plugin capability is beta and there maybe breakin changes to the interfaces.
+Note, the plugin capability is beta and there maybe breakin changes to the interfaces.
