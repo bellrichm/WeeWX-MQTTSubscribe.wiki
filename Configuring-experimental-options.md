@@ -8,7 +8,6 @@ In addition to any WeeWX logging setup, MQTTSubscribe will also log to the speci
 logging_level:
 
 console:
-
 In addition to any WeeWX logging setup, MQTTSubscribe will also log to the console. The default is ‘None’.
 
 archive_topic:
