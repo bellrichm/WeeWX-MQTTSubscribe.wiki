@@ -16,22 +16,26 @@ binding:
 Whether to bind to the ‘loop’ or the ‘archive’. This is only By the service. The default is ‘loop’.
 
 wait_before_retry:
-When the MQTT queue becomes empty, how long in seconds before checking it. This is only used by the driver. The default is 2.
+When the MQTT queue becomes empty, how long in seconds before checking it. This is only used by the driver. The default is ‘2’.
 
 ## The `[[topics]]` section
 This has the the MQTT topics that are to be subscribed to along with options used to control processing of the
         
 qos:
-
-use_topic_as_fieldname:
-
+The QOS level to subscribe to. The default is ‘0’
 datetime_format:
+The formatting string for converting a timestamp to an epoch datetime. For additional information see, https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes The default is ‘None’.
 
 offset_format:
+The formatting string for converting the time offset when converting a timestamp to an epoch datetime. Example values are, ‘-hhmm’, ‘+hhmm’, and ‘hh:mm’. The default is ‘None’.
        
 use_server_datetime:
+When ‘true’, even if the payload has a dateTime field, ignore it and use the server’s datetime. The default is ‘false’.
         
 max_queue:
+The maximum queue size. When the queue is larger than this value, the oldest element is removed. In general the queue should not grow large, but it might if the time between the driver creating packets is large and the MQTT broker publishes frequently. Or if subscribing to 'individual' payloads with wildcards. This results in many topic in a single queue. The default is sys.maxsize for python 3 and sys.maxint for python 2.
+
+use_topic_as_fieldname:
 
 For each `[[[topic]]]`:
 
