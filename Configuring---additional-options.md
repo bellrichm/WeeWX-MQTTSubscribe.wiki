@@ -27,6 +27,7 @@ This has the the MQTT topics that are to be subscribed to along with options use
         
 qos:
 The QOS level to subscribe to. The default is ‘0’
+
 datetime_format:
 The formatting string for converting a timestamp to an epoch datetime. For additional information see, https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes The default is ‘None’.
 
