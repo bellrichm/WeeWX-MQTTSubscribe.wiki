@@ -56,12 +56,12 @@ Leveraging the use_topic_as_fieldname, we can now write it like this.
 
 ```
 [[topics]]
-use_topic_as_fieldname = true
+  use_topic_as_fieldname = true
   [[[weather/rain]]]
     name = rain
     contains_total = true
 ```
-Either method is valid. The default setting is ‘false’
+Either method is valid. The default setting is ‘false’.
 
 For each `[[[topic]]]`:
 
