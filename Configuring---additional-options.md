@@ -34,6 +34,7 @@ use_server_datetime:
 max_queue:
 
 For each `[[[topic]]]`:
+
 msg_id_field:
 Specifies a field name In the MQTT message whose value is appended to every field name in the message. This enables same formatted messages to map to different WeeWX fields. The default is ‘None’. This option is only used with json payloads.
 
