@@ -1,4 +1,4 @@
-# Handling additional MQTT payload formats
+# Handling different MQTT message formats
 
 Out of the box MQTTSubscribe can handle the following MQTT payload formats:  
 Individual - each MQTT message has a single weather obsevation value and the topic is the name of it.  
