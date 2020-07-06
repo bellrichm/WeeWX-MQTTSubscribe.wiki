@@ -10,6 +10,7 @@ clientid:
 The client id to use when connecting. When running as a service, the default is MQTTSubscribeService-xxxx. When running as a driver, the default is MQTTSubscribeDriver-xxxx. Where xxxx is a random number between 1000 and 9999.
 
 clean_session:
+The clean_session parameter that is passed into the creation of the MQTT client. The default is ‘false’,
 
 binding:
 Whether to bind to the ‘loop’ or the ‘archive’. This is only By the service. The default is ‘loop’.
