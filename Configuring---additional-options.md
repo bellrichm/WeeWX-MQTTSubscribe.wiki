@@ -33,16 +33,17 @@ use_server_datetime:
         
 max_queue:
 
-The first topic to subscribe to.
-[[[first/topic]]]
-         
+For each `[[[topic]]]`:
 msg_id_field:
+Specifies a field name In the MQTT message whose value is appended to every field name in the message. This enables same formatted messages to map to different WeeWX fields. The default is ‘None’. This option is only used with json payloads.
 
-The incoming field name from MQTT.
-[[[[Fieldname]]]
+For each `[[[[Fieldname]]]`:
                
 ignore_msg_id_field:
+When True, the value in the field specified in msg_id_field is not appended to the fieldname in the mqtt message. The default is ‘false’.
 
 units:
+The units for this field. This is useful if this field's units differ from the topic's unit_system's units. For valid values see, http://www.weewx.com/docs/customizing.htm#units The default is not set.
 
 expires_after:
+Controls the ‘archive record cache’. The ‘archive record cache’ caches values that may not be published in every archive interval. This specifies in seconds how long the cache is valid. A value of 0 means the cache is always expired. This is useful if the missing field should have a value of ‘None’ instead of the previous value’. Setting ‘expires_after’ to ‘None’ means the cache never expires. The default is not set.
