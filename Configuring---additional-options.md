@@ -44,6 +44,25 @@ The maximum queue size. When the queue is larger than this value, the oldest ele
 
 use_topic_as_fieldname:
 
+This is purely a convenience option that can be used with payloads of type ‘individual’ to flatten the configuration. Configuring a field in a ‘individual’ payload (the topic is the fieldname and the value is the message) would look something like this.
+```
+[[topics]]
+  [[[weather/rain]]]
+    [[[[weather/rain]]]]
+      name = rain
+      contains_total = true
+```
+Leveraging the use_topic_as_fieldname, we can now write it like this.
+
+```
+[[topics]]
+use_topic_as_fieldname = true
+  [[[weather/rain]]]
+    name = rain
+    contains_total = true
+```
+Either method is valid. The default setting is ‘false’
+
 For each `[[[topic]]]`:
 
 msg_id_field:
