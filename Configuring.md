@@ -42,7 +42,7 @@ conversion_type
 : The conversion type (bool, float, or int) necessary for WeeWX compatibility.  The default is 'float'.
 
 contains_total
-: Set to ‘true’ if the incoming data is cumulative (for example, rain total). The default is ‘false’
+: Set to ‘true’ if the incoming data is cumulative value (for example, rain total) and the WeeWX field expects an increment value.. The default is ‘false’
 
 ## The `[[message_callback]]` section
 This contains the information necessary to parse the MQTT message into a WeeWX name/value dictionary. Out of the box MQTTSubscribe supports JSON formatted messages, name=value format, or a topic for each individual data element. Setting ‘type’ to ‘json’, ‘keyword’, or ‘individual’ selects the parser to use.
@@ -110,8 +110,8 @@ Then the configuration would look something like this.
         # Default is US
         unit_system = US
 
-        # The first topic to subscribe to
-        [[[first/topic]]]
+        # The first topic to subscribe to. 
+        [[[first/topic - replace with the MQTT topic]]]
             # The incoming field name from MQTT.
             [[[[temp1]]]
                 # The WeeWX name.
@@ -147,5 +147,5 @@ Then the configuration would look something like this.
                 ignore = True
 
         # The second topic to subscribe to
-        [[[second/topic]]]
+        [[[second/topic - replace with the MQTT topic]]]
 ```
