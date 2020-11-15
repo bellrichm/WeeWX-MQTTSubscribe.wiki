@@ -3,7 +3,7 @@ To do - add the less common configuration options.
 ## The `[MQTTSubscribeDriver]/[MQTTSubscribeSection]` section
 This configures the MQTT connection and any necessary WeeWX options.
 
-log:
+[log:](###)
 Set to ‘true’ to turn on MQTT logging. The default is ‘false’.
 
 clientid:
