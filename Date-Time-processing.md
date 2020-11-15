@@ -17,29 +17,29 @@ All of these options are in the `[[topics]]` section. For example,
     [[topics]
         # Even if the payload has a datetime, ignore it and use the server datetime.
         # Default is False.
-        use_server_datetime = False
+        use_server_datetime = True
 
         # When True, the MQTT datetime will be not be checked that is greater than the last packet processed.
         # Default is False.
         # Only used by the service.
-        ignore_start_time = False
+        ignore_start_time = True
 
         # When the True, the MQTT data will continue to be processed even if its datetime is greater than the packet's datetime.
         # Default is False.
         # Only used by the service.
-        ignore_end_time = False
+        ignore_end_time = True
 
         # Allow MQTT data with a datetime this many seconds prior to the previous packet's datetime.
         # to be added to the current packet.
         # Default is 0.
         # Only used by the service.
-        adjust_start_time = 0
+        adjust_start_time = 1
 
         # Allow MQTT data with a datetime this many seconds after the current packet's datetime.
         # to be added to the current packet.
         # Default is 0.
         # Only used by the service.
-        adjust_end_time = 0
+        adjust_end_time = 1
         
         # The first topic to subscribe to
         [[[first/topic]]]
