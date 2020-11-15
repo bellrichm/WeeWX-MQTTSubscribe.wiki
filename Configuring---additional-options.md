@@ -3,46 +3,46 @@ To do - add the less common configuration options.
 ## The `[MQTTSubscribeDriver]/[MQTTSubscribeSection]` section
 This configures the MQTT connection and any necessary WeeWX options.
 
-### log:
+#### log:
 Set to ‘true’ to turn on MQTT logging. The default is ‘false’.
 
-clientid:
+#### clientid:
 The client id to use when connecting. When running as a service, the default is MQTTSubscribeService-xxxx. When running as a driver, the default is MQTTSubscribeDriver-xxxx. Where xxxx is a random number between 1000 and 9999.
 
-clean_session:
+#### clean_session:
 The clean_session parameter that is passed into the creation of the MQTT client. The default is ‘true’,
 
-binding:
+#### binding:
 Whether to bind to the ‘loop’ or the ‘archive’. This is only By the service. The default is ‘loop’.
 
-enable:
+#### enable:
 Set to ‘false’ to disable the service’. This is only used by the service. The default is ‘true’.
 
-archive_interval:
+#### archive_interval:
 The WeeWX archive interval. The default is ‘300’.
 
-wait_before_retry:
+#### wait_before_retry:
 When the MQTT queue becomes empty, how long in seconds before checking it. This is only used by the driver. The default is ‘2’.
 
 ## The `[[topics]]` section
 This has the the MQTT topics that are to be subscribed to along with options used to control processing of the
         
-qos:
+#### qos:
 The QOS level to subscribe to. The default is ‘0’
 
-datetime_format:
+#### datetime_format:
 The formatting string for converting a timestamp to an epoch datetime. For additional information see, https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes The default is ‘None’.
 
-offset_format:
+#### offset_format:
 The formatting string for converting the time offset when converting a timestamp to an epoch datetime. Example values are, ‘-hhmm’, ‘+hhmm’, and ‘hh:mm’. The default is ‘None’.
        
-use_server_datetime:
+#### use_server_datetime:
 When ‘true’, even if the payload has a dateTime field, ignore it and use the server’s datetime. The default is ‘false’.
         
-max_queue:
+#### max_queue:
 The maximum queue size. When the queue is larger than this value, the oldest element is removed. In general the queue should not grow large, but it might if the time between the driver creating packets is large and the MQTT broker publishes frequently. Or if subscribing to 'individual' payloads with wildcards. This results in many topic in a single queue. The default is sys.maxsize for python 3 and sys.maxint for python 2.
 
-use_topic_as_fieldname:
+#### use_topic_as_fieldname:
 
 This is purely a convenience option that can be used with payloads of type ‘individual’ to flatten the configuration. Configuring a field in a ‘individual’ payload (the topic is the fieldname and the value is the message) would look something like this.
 ```
@@ -65,16 +65,16 @@ Either method is valid. The default setting is ‘false’.
 
 For each `[[[topic]]]`:
 
-msg_id_field:
+#### msg_id_field:
 Specifies a field name In the MQTT message whose value is appended to every field name in the message. This enables same formatted messages to map to different WeeWX fields. The default is ‘None’. This option is only used with json payloads.
 
 For each `[[[[Fieldname]]]`:
                
-ignore_msg_id_field:
+#### ignore_msg_id_field:
 When True, the value in the field specified in msg_id_field is not appended to the fieldname in the mqtt message. The default is ‘false’.
 
-units:
+#### units:
 The units for this field. This is useful if this field's units differ from the topic's unit_system's units. For valid values see, http://www.weewx.com/docs/customizing.htm#units The default is not set.
 
-### expires_after:
+#### expires_after:
 Controls the ‘archive record cache’. The ‘archive record cache’ caches values that may not be published in every archive interval. This specifies in seconds how long the cache is valid. A value of 0 means the cache is always expired. This is useful if the missing field should have a value of ‘None’ instead of the previous value’. Setting ‘expires_after’ to ‘None’ means the cache never expires. The default is not set.
