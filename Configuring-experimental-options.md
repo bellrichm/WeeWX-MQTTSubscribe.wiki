@@ -13,3 +13,7 @@ Overrides the WeeWX ‘debug’ setting. Valid values are Python’s logging lev
 
 #### archive_topic:
 Payload in this topic is processed like an archive record. This means that MQTTSubscribe is running in ‘hardware generation’ mode. The default is `None`. This is only used by the driver.
+
+
+#### archive_interval:
+The WeeWX archive interval. Only used when the `archive_topic` is set and MQTTSubscribe is running in ‘hardware generation’ mode. The default is ‘300’.
