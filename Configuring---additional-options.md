@@ -16,9 +16,6 @@ Whether to bind to the ‘loop’ or the ‘archive’. This is only By the serv
 #### enable:
 Set to ‘false’ to disable the service’. This is only used by the service. The default is ‘true’.
 
-#### archive_interval:
-The WeeWX archive interval. The default is ‘300’.
-
 #### wait_before_retry:
 When the MQTT queue becomes empty, how long in seconds before checking it. This is only used by the driver. The default is ‘2’.
 
