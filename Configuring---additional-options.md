@@ -3,7 +3,7 @@ To do - add the less common configuration options.
 ## The `[MQTTSubscribeDriver]/[MQTTSubscribeSection]` section
 This configures the MQTT connection and any necessary WeeWX options.
 
-****[log:](#log)****
+### log:
 Set to ‘true’ to turn on MQTT logging. The default is ‘false’.
 
 clientid:
@@ -76,7 +76,5 @@ When True, the value in the field specified in msg_id_field is not appended to t
 units:
 The units for this field. This is useful if this field's units differ from the topic's unit_system's units. For valid values see, http://www.weewx.com/docs/customizing.htm#units The default is not set.
 
-expires_after:
-
-****[expires_after:](#expires_after)****
+### expires_after:
 Controls the ‘archive record cache’. The ‘archive record cache’ caches values that may not be published in every archive interval. This specifies in seconds how long the cache is valid. A value of 0 means the cache is always expired. This is useful if the missing field should have a value of ‘None’ instead of the previous value’. Setting ‘expires_after’ to ‘None’ means the cache never expires. The default is not set.
