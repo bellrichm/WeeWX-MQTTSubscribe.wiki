@@ -63,12 +63,12 @@ Leveraging the use_topic_as_fieldname, we can now write it like this.
 ```
 Either method is valid. The default setting is ‘false’.
 
-For each `[[[topic]]]`:
+### For each `[[[topic]]]`:
 
 #### msg_id_field:
 Specifies a field name In the MQTT message whose value is appended to every field name in the message. This enables same formatted messages to map to different WeeWX fields. The default is ‘None’. This option is only used with json payloads.
 
-For each `[[[[Fieldname]]]`:
+### For each `[[[[Fieldname]]]`:
                
 #### ignore_msg_id_field:
 When True, the value in the field specified in msg_id_field is not appended to the fieldname in the mqtt message. The default is ‘false’.
