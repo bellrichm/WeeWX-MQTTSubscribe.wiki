@@ -1,5 +1,3 @@
-To do - add the less common configuration options.
-
 ## The `[MQTTSubscribeDriver]/[MQTTSubscribeSection]` section
 This configures the MQTT connection and any necessary WeeWX options.
 
