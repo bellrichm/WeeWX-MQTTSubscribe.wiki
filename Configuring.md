@@ -27,8 +27,10 @@ This has the the MQTT topics that are to be subscribed to along with options use
 #### unit_system:
 used to set the unit system for messages that do not specify units. The default is `US`.
 
-The topics are designated via `[[[topic-name]]]`, with a separate subsection for each topic.
+### The `[[[topic-name]]]` sections
+Each topic to subscribe to has its own section that is the name of the topic to subscribe to.
 
+### The `[[[[field-name]]]]` sections
 Under each `[[[topic-name]]]` any fields that need configuring are designated via a `[[[[field-name]]]]` section. This information maybe in a `sensor-map`, `label-map`, etc. in other drivers or services. 
 
 Some common configuration options for a field are:
