@@ -19,5 +19,5 @@ Here are the options removed and the replacements.
 |||
 |`[[message_callback]]`<br>&nbsp;&nbsp;`[[[fields]]]`<br>&nbsp;&nbsp;&nbsp;&nbsp;`[[[[field-name]]]]`|`[[topics]]`<br>&nbsp;&nbsp;`[[[topic-name]]]`<br>&nbsp;&nbsp;&nbsp;&nbsp;`[[[[field-name]]]]`<br>For additional information [see](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configuring#the-field-name-sections). |
 |||
-|`[[topics]]`<br>&nbsp;&nbsp;`use_topic_as_fieldname = True`||
+|`[[topics]]`<br>&nbsp;&nbsp;`use_topic_as_fieldname = True`|In 2.0.0 this option is no longer needed. MQTTSubscribe will use the topic as the fieldname if there are no `[[[[field-name]]]]` sections and at least one field configuration option is found.|
 |||
