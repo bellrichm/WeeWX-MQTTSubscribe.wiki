@@ -5,7 +5,7 @@
 Here are the options removed and the replacements.
 | Option prior to 2.0.0 | Option in 2.0.0 |
 | --------------------- | --------------- |
-|`[MQTTSubscribeDriver]` or `[MQTTSubscribeService]`<br>&nbsp;&nbsp;`topic =`|`[[topics]]`<br>&nbsp;&nbsp;`[[[topic name]]]`|
+|`[MQTTSubscribeDriver]` or `[MQTTSubscribeService]`<br>&nbsp;&nbsp;`topic = topic-name`|`[[topics]]`<br>&nbsp;&nbsp;`[[[topic-name]]]`|
 |||
 |`[MQTTSubscribeDriver]` or `[MQTTSubscribeService]`<br>&nbsp;&nbsp;`overlap = `|`[[topics]]`<br>&nbsp;&nbsp;`adjust_start_time =` and/or `adjust_end_time =`|
 |||
