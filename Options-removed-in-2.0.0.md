@@ -11,7 +11,7 @@ Here are the options removed and the replacements.
 |||
 |`[[archive_field_cache]]`<br>&nbsp;&nbsp;`[[[fields]]]`<br>&nbsp;&nbsp;&nbsp;&nbsp;`[[[[field-name]]]]`<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`expires_after = `|`[[topics]]`<br>&nbsp;&nbsp;`[[[topic-name]]]`<br>&nbsp;&nbsp;&nbsp;&nbsp;`[[[[field-name]]]]`<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`expires_after = `<br>For additional information [see](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configuring---additional-options#expires_after).|
 |||
-|`[[message_callback]]`<br>&nbsp;&nbsp;`full_topic_fieldname =`|`[[topics]]`<br>&nbsp;&nbsp;`[[[topic-name]]]`<br>&nbsp;&nbsp;&nbsp;&nbsp;`[[[[field-name]]]]`|
+|`[[message_callback]]`<br>&nbsp;&nbsp;`full_topic_fieldname = True`|`[[topics]]`<br>&nbsp;&nbsp;`[[[topic-name]]]`<br>&nbsp;&nbsp;&nbsp;&nbsp;`[[[[field-name]]]]`<br>With the field definition under the topic name clashes across topics cannoy happen and therefore this option is no longer needed.|
 |||
 |`[[message_callback]]`<br>&nbsp;&nbsp;`contains_total = field-name`|`[[topics]]`<br>&nbsp;&nbsp;`[[[topic-name]]]`<br>&nbsp;&nbsp;&nbsp;&nbsp;`[[[[field-name]]]]`<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`contains_total = True`<br>For additional information [see](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configuring#contains_total).|
 |||
