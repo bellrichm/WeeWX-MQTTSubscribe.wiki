@@ -59,6 +59,7 @@ When `true`, even if the payload has a dateTime field, ignore it and use the ser
 The maximum queue size. When the queue is larger than this value, the oldest element is removed. In general the queue should not grow large, but it might if the time between the driver creating packets is large and the MQTT broker publishes frequently. Or if subscribing to 'individual' payloads with wildcards. This results in many topic in a single queue. The default is sys.maxsize for python 3 and sys.maxint for python 2.
 
 #### use_topic_as_fieldname:
+_Note: As of 2.0.0 this option is no longer needed. MQTTSubscribe will automatically create a field configuration for topics with no `[[[field]]]` sections and at least one field configuration option (`name`, `contains_total`, etc.)_
 
 This is purely a convenience option that can be used with payloads of type ‘individual’ to flatten the configuration. Configuring a field in a ‘individual’ payload (the topic is the fieldname and the value is the message) would look something like this.
 ```
