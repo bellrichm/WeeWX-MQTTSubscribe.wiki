@@ -9,3 +9,5 @@ Optionally, the MQTT options can be passed in as parameters. These will override
 A couple of key parameters are --type and --records. The --type contols which stanza, MQTTSubscribeDriver or MQTTSubscribeService is read. The --records controls how many MQTT 'records' are processed. The default is to loop forever.
 
 Invoke the utility with --help to see all the parameters.
+
+**Note:** when using the plugin as a service, ensure to pass the commandline option --type=service when invoking the test script to ensure that the configuration options are parsed correctly from the configuration file.
