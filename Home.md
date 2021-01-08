@@ -61,11 +61,15 @@ Prior to making any updates/changes, always make a backup.
 See the [current MQTTSubscribe build/test matrix](https://ci.appveyor.com/project/bellrichm/weewx-mqttsubscribe)
 for the current WeeWX and python versions being tested.
 
-Paho MQTT python client.
+Install the Paho MQTT python client.
 
-    ```
-    pip install paho-mqtt
-    ```
+* For python 2
+
+    `pip install paho-mqtt`
+
+* For python 3
+
+    `pip install paho-mqtt`
 
 ## Installation
 
@@ -110,10 +114,10 @@ Paho MQTT python client.
         MQTTSubscribe_install_type=SERVICE $BIN_ROOT/wee_extension --install=$DOWNLOAD_DIR/v.X.Y.Z.tar.gz
         ```
 
-        In either case, edit the [MQTTSubscribeService] stanza as required.
-        At the very least the [\[topics\]] stanza must be configured to the topics to subscribe to.
-        Other settings such as host and port may need to be changed.
-        See, [configuring MQTTSubscribe](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configuring)
+    In either case, **edit the [MQTTSubscribeDriver] or [MQTTSubscribeService] stanza as required**.
+    At the very least the [\[topics\]] stanza must be configured to the topics to subscribe to.
+    Other settings such as host and port may need to be changed.
+    See, [configuring MQTTSubscribe](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configuring).
 
 3. Restart WeeWX
 
@@ -135,4 +139,16 @@ Paho MQTT python client.
 
 ## Manual Installation
 
-See, [manual installation](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Manual-installation)
+See, [manual installation](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Manual-installation).
+
+## Debugging
+
+See, [debugging](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Debugging).
+
+## Getting Help
+
+Feel free to [open an issue](https://github.com/bellrichm/WeeWX-MQTTSubscribe/issues/new),
+[start a discussion in github](https://github.com/bellrichm/WeeWX-MQTTSubscribe/discussions/new),
+or [post on WeeWX google group](https://groups.google.com/g/weewx-user).
+When doing so, see [Help! Posting to weewx user](https://github.com/weewx/weewx/wiki/Help!-Posting-to-weewx-user)
+for information on capturing the log.

@@ -1,4 +1,42 @@
-# Manual installation instructions
+# Manual Installation
+
+## Installation notes
+
+**Note:** It is rare that MQTTSubscribe should be configured to run as both a `service` and `driver`.
+If you are augmenting an existing driver's data, run MQTTSubscribe as a `service`. Otherwise, run it as a `driver`.
+
+Because there are [multiple methods to install WeeWX](http://weewx.com/docs/usersguide.htm#installation_methods), location of files can vary.
+See [where to find things](http://weewx.com/docs/usersguide.htm#Where_to_find_things)
+in the WeeWX [User's Guide](http://weewx.com/docs/usersguide.htm") for the definitive information.
+The following symbolic names are used to define the various locations:
+
+* *$DOWNLOAD_ROOT* - The directory containing the downloaded *MQTTSubscribe* extension.
+* *$BIN_ROOT* - The directory where WeeWX executables are located.
+* *$CONFIG_ROOT* - The directory where the configuration (typically, weewx.conf) is located.
+
+Prior to making any updates/changes, always make a backup.
+
+## Preqrequisites
+
+|WeeWX version   |Python version                               |
+|----------------|---------------------------------------------|
+|3.7.1 or greater|Python 2.7.x                                 |
+|4.0.0 or greater|Python 2.7.x <br>or<br> Python 3.5 or greater|
+
+See the [current MQTTSubscribe build/test matrix](https://ci.appveyor.com/project/bellrichm/weewx-mqttsubscribe)
+for the current WeeWX and python versions being tested.
+
+Install the Paho MQTT python client.
+
+* For python 2
+
+    `pip install paho-mqtt`
+
+* For python 3
+
+    `pip install paho-mqtt`
+
+## Instructions
 
 1. Download MQTTSubscribe
 
@@ -40,7 +78,11 @@
                 data_services = user.MQTTSubscribe.MQTTSubscribeService
          ```
 
-        See, [configuring MQTTSubscribe](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configuring)
+    In either case, **edit the [MQTTSubscribeDriver] or [MQTTSubscribeService] stanza as required**.
+    At the very least the [\[topics\]] stanza must be configured to the topics to subscribe to.
+    Other settings such as host and port may need to be changed.
+    See, [configuring MQTTSubscribe](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configuring).
+
 5. Restart WeeWX
 
     ```
