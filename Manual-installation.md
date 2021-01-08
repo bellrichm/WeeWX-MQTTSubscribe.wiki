@@ -34,7 +34,7 @@ Install the Paho MQTT python client.
 
 * For python 3
 
-    `pip install paho-mqtt`
+    `pip3 install paho-mqtt`
 
 ## Instructions
 
