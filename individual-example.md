@@ -1,0 +1,79 @@
+# individual examples
+
+If the value `1` is published to a topic of `topic/id`,
+and the value `26.7` is published to a topic of `topic/temp1`,
+and the value `80` is published to a topic of `topic/outTemp`.
+
+Then the configuration would look something like this.
+
+```
+[MQTTSubscribeService] or [MQTTSubscribeDriver]
+    # The MQTT server.
+    # Default is: localhost
+    host = localhost
+
+    # The port to connect to.
+    # Default is: 1883
+    port = 1883
+
+    # Maximum period in seconds allowed between communications with the broker.
+    # Default is: 60
+    keepalive = 60
+
+    # username for broker authentication.
+    # Default is: None
+    username = None
+
+    # password for broker authentication.
+    # Default is: None
+    password = None
+
+    # Configuration for the message callback.
+    [[message_callback]]
+        # The format of the MQTT payload.
+        # Currently support: individual, json, keyword
+        # Must be specified.
+        type = individual
+
+    [[topics]]
+        # Units for MQTT payloads without unit value.
+        # Valid values: US, METRIC, METRICWX
+        # For more information see, http://weewx.com/docs/customizing.htm#units
+        # Default is US
+        unit_system = US
+
+        # When true, the fieldname is set to the topic and therefore [[[[fieldname]]]] cannot be used.
+        # This allows the [[[[fieldname]]]] configuration to be specified directly under the [[[topic]]].
+        # Default is False.
+        use_topic_as_fieldname = True
+
+        # The first topic to subscribe to. 
+        [[[topic/temp1]]]
+            # The WeeWX name.
+            # Default is the name from MQTT.
+            name = extraTemp1
+
+            # True if the incoming data should not be processed into WeeWX.
+            # Valid values: True, False
+            # Default is False
+            ignore = False
+
+            # True if the incoming data is cumulative.
+            # Valid values: True, False
+            # Default is False
+            contains_total = False
+
+            # The conversion type necessary for WeeWX compatibility
+            # Valid values: bool, float, int, none
+            # Default is float
+            conversion_type = float
+
+            # The units of the incoming data.
+            # Useful if this field's units differ from the topic's unit_system's units.
+            # Valid values: see, http://www.weewx.com/docs/customizing.htm#units
+            # Default is not set
+            units = degree_C             
+
+        # The second topic to subscribe to
+        [[[topic/outTemp]]]
+```
