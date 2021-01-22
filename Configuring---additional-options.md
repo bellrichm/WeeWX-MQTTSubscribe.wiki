@@ -178,7 +178,7 @@ Then the configuration would look like this:
 
 [[Topics]]
   [[[topic name]]]
-  msg_id = id
+  msg_id_field = id
   [[[[temperature_C_73]]]]
     name = extraTemp1
   [[[[temperature_C_42]]]]
