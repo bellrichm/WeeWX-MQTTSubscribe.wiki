@@ -14,6 +14,11 @@ The following symbolic names are used to define the various locations:
 * *$BIN_ROOT* - The directory where WeeWX executables are located.
 * *$CONFIG_ROOT* - The directory where the configuration (typically, weewx.conf) is located.
 
+The notation vX.Y.Z designates the version being installed.
+X.Y.Z is the release.
+
+Prior to making any updates/changes, always make a backup.
+
 Prior to making any updates/changes, always make a backup.
 
 ## Preqrequisites
@@ -41,19 +46,21 @@ Install the Paho MQTT python client.
 1. Download MQTTSubscribe
 
     ```
-    wget -P $DOWNLOAD_ROOT https://github.com/bellrichm/WeeWX-MQTTSubscribe/archive/v.X.Y.Z.tar.gz
+    wget -P $DOWNLOAD_ROOT https://github.com/bellrichm/WeeWX-MQTTSubscribe/archive/vX.Y.Z.tar.gz
     ```
+
+    All of the releases can be found [here](https://github.com/bellrichm/WeeWX-MQTTSubscribe/releases) and this is the [latest](https://github.com/bellrichm/WeeWX-MQTTSubscribe/releases/latest).
 
 2. Unpack MQTTSubscribe
 
     ```
-    tar xvfz v.X.Y.Z.tar.gz
+    tar xvfz vX.Y.Z.tar.gz
     ```
 
 3. Copy the file
 
     ```
-    cp $DOWNLOAD_ROOT/v.X.Y.X/bin/user/MQTTSubscribe.py $BIN_ROOT/user
+    cp $DOWNLOAD_ROOT/vX.Y.X/bin/user/MQTTSubscribe.py $BIN_ROOT/user
     ```
 
 4. Configure

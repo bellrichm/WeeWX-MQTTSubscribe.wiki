@@ -49,6 +49,9 @@ The following symbolic names are used to define the various locations:
 * *$BIN_ROOT* - The directory where WeeWX executables are located.
 * *$CONFIG_ROOT* - The directory where the configuration (typically, weewx.conf) is located.
 
+The notation vX.Y.Z designates the version being installed.
+X.Y.Z is the release.
+
 Prior to making any updates/changes, always make a backup.
 
 ## Preqrequisites
@@ -76,14 +79,16 @@ Install the Paho MQTT python client.
 1. Download MQTTSubscribe
 
     ```
-    wget -P $DOWNLOAD_ROOT https://github.com/bellrichm/WeeWX-MQTTSubscribe/archive/v.X.Y.Z.tar.gz
+    wget -P $DOWNLOAD_ROOT https://github.com/bellrichm/WeeWX-MQTTSubscribe/archive/vX.Y.Z.tar.gz
     ```
+
+    All of the releases can be found [here](https://github.com/bellrichm/WeeWX-MQTTSubscribe/releases) and this is the [latest](https://github.com/bellrichm/WeeWX-MQTTSubscribe/releases/latest).
 
 2. Install MQTTSubscribe
     * As a driver
 
         ```
-        $BIN_ROOT/wee_extension --install=$DOWNLOAD_ROOT/v.X.Y.Z.tar.gz
+        $BIN_ROOT/wee_extension --install=$DOWNLOAD_ROOT/vX.Y.Z.tar.gz
         $BIN_ROOT/wee_config --reconfig
         ```
 
@@ -92,7 +97,7 @@ Install the Paho MQTT python client.
         set the environment variable MQTTSubscribe_install_type to DRIVER. For example,
 
         ```
-        MQTTSubscribe_install_type=DRIVER $BIN_ROOT/wee_extension --install=$DOWNLOAD_ROOT/v.X.Y.Z.tar.gz
+        MQTTSubscribe_install_type=DRIVER $BIN_ROOT/wee_extension --install=$DOWNLOAD_ROOT/vX.Y.Z.tar.gz
         ```
 
         And then configure the driver.
@@ -104,14 +109,14 @@ Install the Paho MQTT python client.
     * As a service
 
         ```
-        $BIN_ROOT/wee_extension --install=$DOWNLOAD_DIR/v.X.Y.Z.tar.gz
+        $BIN_ROOT/wee_extension --install=$DOWNLOAD_DIR/vX.Y.Z.tar.gz
         ```
 
         **Note:** By default when installing, the service is installed and configured, but not enabled.
         To enable, set the environment variable MQTTSubscribe_install_type to SERVICE. For example,
 
         ```
-        MQTTSubscribe_install_type=SERVICE $BIN_ROOT/wee_extension --install=$DOWNLOAD_DIR/v.X.Y.Z.tar.gz
+        MQTTSubscribe_install_type=SERVICE $BIN_ROOT/wee_extension --install=$DOWNLOAD_DIR/vX.Y.Z.tar.gz
         ```
 
     In either case, **edit the [MQTTSubscribeDriver] or [MQTTSubscribeService] stanza as required**.
