@@ -1,13 +1,26 @@
 # The mqtt_test.py utility
 
-This is a small utility that can help debug problems when running MQTTSubscribe. It reads the WeeWX configuration file (typically weewx.conf) for the necessary MQTT options to connect and subscribe to the topics.  As the topic data is received it is written to the console.
+This can be retrieved via the command, `wget https://github.com/bellrichm/WeeWX-MQTTSubscribe/blob/master/mqtt_test.py`
 
-The configuration file can actually be stripped down to just the MQTTSubscribeDriver or MQTTSubscribeService stanzas. This allows one to get the MQTT configuration correct prior to configuring WeeWX.
+This is a small utility that can help debug problems when running MQTTSubscribe.
+It reads the WeeWX configuration file (typically weewx.conf) for the necessary MQTT options to connect and subscribe to the topics.
+As the topic data is received it is written to the console.
 
-Optionally, the MQTT options can be passed in as parameters. These will override the options in the configuration file. This enables one to quickly and easily determine the correct MQTT options needed.
+The configuration file can actually be stripped down to just the MQTTSubscribeDriver or MQTTSubscribeService stanzas.
+This allows one to get the MQTT configuration correct prior to configuring WeeWX.
 
-A couple of key parameters are --type and --records. The --type contols which stanza, MQTTSubscribeDriver or MQTTSubscribeService is read. The --records controls how many MQTT 'records' are processed. The default is to loop forever.
+Optionally, the MQTT options can be passed in as parameters.
+These will override the options in the configuration file.
+This enables one to quickly and easily determine the correct MQTT options needed.
+
+A few key parameters are `--type`, `--records`, and `--quiet`.
+The --type controls which stanza, `[MQTTSubscribeDriver]` or [`MQTTSubscribeService]` is read.
+The default us to read from the `[MQTTSubscribeDriver]` section.
+The --records controls how many MQTT 'records' are processed.
+The default is to loop forever.
+The `--quiet` option turns off MQTT logging.
 
 Invoke the utility with --help to see all the parameters.
 
-**Note:** when using the plugin as a service, ensure to pass the commandline option --type=service when invoking the test script to ensure that the configuration options are parsed correctly from the configuration file.
+**Note:** when using the plugin as a service, be sure to pass the commandline option `--type=service` when invoking the test script.
+ This ensures that the configuration options are parsed from the `[MQTTSubscribeService]` section.
