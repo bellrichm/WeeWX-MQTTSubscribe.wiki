@@ -1,6 +1,7 @@
 {
     "md013": {
-        "line_length": 150
+        "line_length": 150,
+        "code_blocks": false
     },
     "md040": false,
     "md046": false
