@@ -83,3 +83,9 @@ Only used when type is `keyword`. The delimiter between fieldname and value pair
 #### keyword_separator
 
 Only used when type is `keyword`. The separator between fieldname and value pairs. (field1=value1, field2=value2). The default is `,`.
+
+## Additional information
+
+- Information on configuring the less common options can be found [here](Configuring-additional-options.md).
+- Complete examples for [json](json-example.md), [keyword](keyword-example.md), and [individual](individual-example.md) payloads.
+- An in depth explaination of date/time 'filtering' is [here](Date-Time-processing.md).
