@@ -10,8 +10,8 @@ http://www.weewx.com/docs/customizing.htm#Creating_a_new_unit_group
             force = group_force
 
         [[[units]]]
+            # Specify what unit is used to measure force in the three standard unit systems used by weewx. (Step 2)
             [[[[pound]]]]
-                # Specify what unit is used to measure force in the three standard unit systems used by weewx. (Step 2)
                 unit_system = us
                 group = group_force
 
@@ -23,8 +23,8 @@ http://www.weewx.com/docs/customizing.htm#Creating_a_new_unit_group
                 [[[[[conversion]]]]]
                     newton = lambda x : x * 4.44822
             
+            # Specify what unit is used to measure force in the three standard unit systems used by weewx. (Step 2)
             [[[[newton]]]]
-                # Specify what unit is used to measure force in the three standard unit systems used by weewx. (Step 2)
                 unit_system = metric, metricwx
                 group = group_force
 
