@@ -1,4 +1,4 @@
-
+Assumes understanding of this part of customizing WeewX
 http://www.weewx.com/docs/customizing.htm#Creating_a_new_unit_group
 
 ```
@@ -21,7 +21,8 @@ http://www.weewx.com/docs/customizing.htm#Creating_a_new_unit_group
                 label = pound
                 # Specify how to convert. (Step 4)
                 [[[[[conversion]]]]]
-                    cubic_meter_per_second = lambda x : x / 35.3147
+                    newton = lambda x : x * 4.44822
+            
             [[[[newton]]]]
                 # Specify what unit is used to measure force in the three standard unit systems used by weewx. (Step 2)
                 unit_system = metric, metricwx
@@ -33,5 +34,5 @@ http://www.weewx.com/docs/customizing.htm#Creating_a_new_unit_group
                 label = newton
                 [[[[[conversion]]]]]
                     # Specify how to convert. (Step 4)
-                    pound = lambda x : x * 4.44822
+                    pound = lambda x : x * 0. 224809
 ```
