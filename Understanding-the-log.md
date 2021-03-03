@@ -2,6 +2,8 @@
 
 ## Configuration
 
+The following configuration was used to create the log to be examined.
+
 ```
 
 [MQTTSubscribeDriver]
