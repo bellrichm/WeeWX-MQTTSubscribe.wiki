@@ -96,10 +96,6 @@ The default is sys.maxsize for python 3 and sys.maxint for python 2.
 
 ### use_topic_as_fieldname
 
-_Note: As of 2.0.0 this option is no longer needed
-MQTTSubscribe will automatically create a field configuration for topics
-with no `[[[[field]]]]` sections and at least one field configuration option (`name`, `contains_total`, etc.)_
-
 This is purely a convenience option that can be used with payloads of type ‘individual’ to flatten the configuration.
 Configuring a field in a ‘individual’ payload (the topic is the fieldname and the value is the message) would look something like this.
 
@@ -123,7 +119,42 @@ Leveraging the use_topic_as_fieldname, we can now write it like this.
 
 Either method is valid. The default setting is ‘false’.
 
+### `[[[Message]]]`
+
+**Coming soon.**
+
+This contains the information necessary to parse the MQTT message into a WeeWX name/value dictionary.
+Out of the box MQTTSubscribe supports JSON formatted messages, name=value format, or a topic for each individual data element.
+Replaces the `[[message_callback]]` section.
+
+### type
+
+Selects the parser to use. valid values are, `json`, `keyword`, or `individual`.
+
+#### flatten_delimiter
+
+Only used when type is `json`. When the json is nested, the delimiter between the hierarchies. The default is `_`.
+
+#### keyword_delimiter
+
+Only used when type is `keyword`. The delimiter between fieldname and value pairs. (field1=value1, field2=value2). The default is `=`.
+
+#### keyword_separator
+
+Only used when type is `keyword`. The separator between fieldname and value pairs. (field1=value1, field2=value2). The default is `,`.
+
 ### For each `[[[topic]]]`
+
+#### subscribe
+
+Controls if an actual subscription request is made to the broker for this topic.
+The default is `True`.
+
+#### collect_wind_across_loops
+
+By default wind data is collected together across generation of loop packets.
+Setting to false results in the data only being collected together within a loop packet.
+The default is `True`.
 
 #### msg_id_field
 
@@ -205,6 +236,22 @@ The units for this field.
 This is useful if this field's units differ from the topic's unit_system's units.
 For valid values see, http://www.weewx.com/docs/customizing.htm#units
 The default is not set.
+
+#### conversion_error_to_none
+
+Controls what to do when an error occurs converting the data to the desired type.
+When set to `True`, if there is an exception converting the data type, the value is set to None.
+When set to `False` if there is an exception converting the data type, an error is logged and the MQTT msg is skipped.
+Valid values are `True` and `False`.
+The default is `False`.
+
+#### filter_out_message_when
+
+When the field has any of the listed values, the MQTT message is not processed.
+Any set of values separated by a comma is valid. For example: v1, v2, v3.
+The default is empty.
+Only used for json payloads.
+Note, conversion_type will most likely have to be set.
 
 #### expires_after
 

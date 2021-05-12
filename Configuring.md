@@ -68,6 +68,8 @@ Set to `true` if the incoming data is cumulative value (for example, rain total)
 This contains the information necessary to parse the MQTT message into a WeeWX name/value dictionary.
 Out of the box MQTTSubscribe supports JSON formatted messages, name=value format, or a topic for each individual data element.
 
+**Coming soon:** Deprecated, use `[[[Message]]]` under the `[[topics]]` section.
+
 ### type
 
 Selects the parser to use. valid values are, `json`, `keyword`, or `individual`.
@@ -86,6 +88,8 @@ Only used when type is `keyword`. The separator between fieldname and value pair
 
 ## Additional information
 
-- Information on configuring the less common options can be found [here](Configuring-additional-options.md).
-- Complete examples for [json](json-example.md), [keyword](keyword-example.md), and [individual](individual-example.md) payloads.
-- An in depth explaination of date/time 'filtering' is [here](Date-Time-processing.md).
+- Information on configuring the less common options can be found [here]((https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configuring-additional-options).
+- Complete examples for [json]((https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/json-example),
+[keyword]((https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/keyword-example),
+and [individual]((https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/individual-example) payloads.
+- An in depth explaination of date/time 'filtering' is [here]((https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Date-Time-processing).
