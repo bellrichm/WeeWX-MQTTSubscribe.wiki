@@ -216,7 +216,7 @@ The default is not set.
 #### conversion_func
 
 A Python expression that when evaluated returns a valid value.
-Example, conversion_func = lambda x: True if x == 'ON' else False
+Example, `conversion_func = lambda x: True if x == 'ON' else False`
 This takes precedence over the `conversion_type` option.
 The default is not set.
 
