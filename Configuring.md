@@ -88,8 +88,8 @@ Only used when type is `keyword`. The separator between fieldname and value pair
 
 ## Additional information
 
-- Information on configuring the less common options can be found [here]((https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configuring-additional-options).
-- Complete examples for [json]((https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/json-example),
-[keyword]((https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/keyword-example),
-and [individual]((https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/individual-example) payloads.
-- An in depth explaination of date/time 'filtering' is [here]((https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Date-Time-processing).
+- Information on configuring the less common options can be found [here](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configuring-additional-options).
+- Complete examples for [json](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/json-example),
+[keyword](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/keyword-example),
+and [individual](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/individual-example) payloads.
+- An in depth explaination of date/time 'filtering' is [here](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Date-Time-processing).
