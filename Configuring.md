@@ -18,11 +18,11 @@ The port to connect to. The default  is `1883`.
 
 Maximum period in seconds allowed between communications with the broker. The default is `60`.
 
-#### username
+### username
 
 username for broker authentication. The default is `None`.
 
-#### password
+### password
 
 password for broker authentication. The default is `None`.
 
@@ -98,15 +98,15 @@ Out of the box MQTTSubscribe supports JSON formatted messages, name=value format
 
 Selects the parser to use. valid values are, `json`, `keyword`, or `individual`.
 
-#### flatten_delimiter
+### flatten_delimiter
 
 Only used when type is `json`. When the json is nested, the delimiter between the hierarchies. The default is `_`.
 
-#### keyword_delimiter
+### keyword_delimiter
 
 Only used when type is `keyword`. The delimiter between fieldname and value pairs. (field1=value1, field2=value2). The default is `=`.
 
-#### keyword_separator
+### keyword_separator
 
 Only used when type is `keyword`. The separator between fieldname and value pairs. (field1=value1, field2=value2). The default is `,`.
 
