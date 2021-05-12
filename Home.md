@@ -5,6 +5,10 @@ A Weewx service and driver that receives data from multiple MQTT topics.
 Currently MQTT payloads of json, keyword (field1=value, field2=value..),
 and individual (each topic contains a single observation) are supported.
 
+## Getting started
+
+Not sure where to start? Read the [getting start notes](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Getting-started).
+
 ## Description
 
 ### **Driver**
