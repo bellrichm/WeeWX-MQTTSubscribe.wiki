@@ -44,7 +44,7 @@ This contains the information necessary to parse the MQTT message into a WeeWX n
 Out of the box MQTTSubscribe supports JSON formatted messages, name=value format, or a topic for each individual data element.
 Replaces the `[[message_callback]]` section.
 
-### type
+#### type
 
 Selects the parser to use. valid values are, `json`, `keyword`, or `individual`.
 
