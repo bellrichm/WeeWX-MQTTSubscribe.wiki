@@ -36,7 +36,7 @@ See the [Date Time Processing](Date-Time-processing.md) page for a detailed expl
 
 used to set the unit system for messages that do not specify units. The default is `US`.
 
-### `[[[Message]]]`
+### `[[[message]]]`
 
 **Coming soon.**
 
