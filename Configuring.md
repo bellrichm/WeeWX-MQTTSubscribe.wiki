@@ -10,21 +10,21 @@ This configures the MQTT connection and any necessary WeeWX options.
 
 The MQTT server. The default is `localhost`.
 
-### port
-
-The port to connect to. The default  is `1883`.
-
 ### keepalive
 
 Maximum period in seconds allowed between communications with the broker. The default is `60`.
 
-### username
-
-username for broker authentication. The default is `None`.
-
 ### password
 
 password for broker authentication. The default is `None`.
+
+### port
+
+The port to connect to. The default  is `1883`.
+
+### username
+
+username for broker authentication. The default is `None`.
 
 ## The `[[topics]]` section
 
@@ -34,7 +34,7 @@ See the [Date Time Processing](Date-Time-processing.md) page for a detailed expl
 
 ### unit_system
 
-used to set the unit system for messages that do not specify units. The default is `US`.
+used to set the unit system. The default is `US`.
 
 ### `[[[message]]]`
 
@@ -43,10 +43,6 @@ used to set the unit system for messages that do not specify units. The default 
 This contains the information necessary to parse the MQTT message into a WeeWX name/value dictionary.
 Out of the box MQTTSubscribe supports JSON formatted messages, name=value format, or a topic for each individual data element.
 Replaces the `[[message_callback]]` section.
-
-#### type
-
-Selects the parser to use. valid values are, `json`, `keyword`, or `individual`.
 
 #### flatten_delimiter
 
@@ -60,6 +56,10 @@ Only used when type is `keyword`. The delimiter between fieldname and value pair
 
 Only used when type is `keyword`. The separator between fieldname and value pairs. (field1=value1, field2=value2). The default is `,`.
 
+#### type
+
+Selects the parser to use. valid values are, `json`, `keyword`, or `individual`.
+
 ### The `[[[topic-name]]]` sections
 
 Each topic to subscribe to has its own section that is the name of the topic to subscribe to.
@@ -71,21 +71,21 @@ This information maybe in a `sensor-map`, `label-map`, etc. in other drivers or 
 
 Some common configuration options for a field are:
 
-#### name
+#### contains_total
 
-The WeeWX name.
-
-#### ignore
-
-Set to `true` if the field should be ignored. The default is `false`.
+Set to `true` if the incoming data is cumulative value (for example, rain total) and the WeeWX field expects an increment value.. The default is `false`.
 
 #### conversion_type
 
 The conversion type (bool, float, or int) necessary for WeeWX compatibility.  The default is `float`.
 
-#### contains_total
+#### ignore
 
-Set to `true` if the incoming data is cumulative value (for example, rain total) and the WeeWX field expects an increment value.. The default is `false`.
+Set to `true` if the field should be ignored. The default is `false`.
+
+#### name
+
+The WeeWX name.
 
 ## The `[[message_callback]]` section
 
@@ -93,10 +93,6 @@ This contains the information necessary to parse the MQTT message into a WeeWX n
 Out of the box MQTTSubscribe supports JSON formatted messages, name=value format, or a topic for each individual data element.
 
 **Coming soon:** Deprecated, use `[[[Message]]]` under the `[[topics]]` section.
-
-### type
-
-Selects the parser to use. valid values are, `json`, `keyword`, or `individual`.
 
 ### flatten_delimiter
 
@@ -109,6 +105,10 @@ Only used when type is `keyword`. The delimiter between fieldname and value pair
 ### keyword_separator
 
 Only used when type is `keyword`. The separator between fieldname and value pairs. (field1=value1, field2=value2). The default is `,`.
+
+### type
+
+Selects the parser to use. valid values are, `json`, `keyword`, or `individual`.
 
 ## Additional information
 

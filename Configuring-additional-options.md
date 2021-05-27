@@ -4,9 +4,15 @@
 
 This configures the MQTT connection and any necessary WeeWX options.
 
-### log
+### binding
 
-Set to `true` to turn on MQTT logging. The default is `false`.
+Whether to bind to the `loop` or the `archive`.
+This is only used by the service.
+The default is `loop`.
+
+### clean_session
+
+The clean_session parameter that is passed into the creation of the MQTT client. The default is `true`.
 
 ### clientid
 
@@ -15,19 +21,13 @@ When running as a service, the default is MQTTSubscribeService-xxxx.
 When running as a driver, the default is MQTTSubscribeDriver-xxxx.
 Where xxxx is a random number between 1000 and 9999.
 
-### clean_session
-
-The clean_session parameter that is passed into the creation of the MQTT client. The default is `true`.
-
-### binding
-
-Whether to bind to the `loop` or the `archive`.
-This is only used by the service.
-The default is `loop`.
-
 ### enable
 
 Set to `false` to disable the service. This is only used by the service. The default is `true`.
+
+### log
+
+Set to `true` to turn on MQTT logging. The default is `false`.
 
 ### wait_before_retry
 
@@ -45,45 +45,31 @@ Path to the Certificate Authority certificate files that are to be treated as tr
 
 The PEM encoded client certificate and private keys. The default is `None`.
 
-### keyfile
-
-The private keys. The default is `None`.
-
 ### certs_required
 
-The certificate requirements that the client imposes on the broker. Valid values are, `none`, `optional`, `required`. The default is `required`,
-
-### tls_version
-
-The version of the SSL/TLS protocol to be used. Valid values are,`sslv2`, `sslv23`, `sslv3`, `tls`, `tlsv1`, `tlsv11`, `tlsv12`. The default is `tlsv12`.
+The certificate requirements that the client imposes on the broker. Valid values are, `none`, `optional`, `required`. The default is `required`
 
 ### ciphers
 
 The encryption ciphers that are allowable for this connection. Specify `None` to use the defaults. The default is `None`.
 
+### keyfile
+
+The private keys. The default is `None`.
+
+### tls_version
+
+The version of the SSL/TLS protocol to be used. Valid values are,`sslv2`, `sslv23`, `sslv3`, `tls`, `tlsv1`, `tlsv11`, `tlsv12`. The default is `tlsv12`.
+
 ## The `[[topics]]` section
 
 This has the the MQTT topics that are to be subscribed to along with options used to control processing of the
-
-### qos
-
-The QOS level to subscribe to. The default is `0`.
 
 ### datetime_format
 
 The formatting string for converting a timestamp to an epoch datetime.
 For additional information see, https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes
 The default is `None`.
-
-### offset_format
-
-The formatting string for converting the time offset when converting a timestamp to an epoch datetime.
-Example values are, `-hhmm`, `+hhmm`, and `hh:mm`.
-The default is `None`.
-
-### use_server_datetime
-
-When `true`, even if the payload has a dateTime field, ignore it and use the server’s datetime. The default is `false`.
 
 ### max_queue
 
@@ -93,6 +79,20 @@ In general the queue should not grow large, but it might if the time between the
 Or if subscribing to 'individual' payloads with wildcards.
 This results in many topic in a single queue.
 The default is sys.maxsize for python 3 and sys.maxint for python 2.
+
+### offset_format
+
+The formatting string for converting the time offset when converting a timestamp to an epoch datetime.
+Example values are, `-hhmm`, `+hhmm`, and `hh:mm`.
+The default is `None`.
+
+### qos
+
+The QOS level to subscribe to. The default is `0`.
+
+### use_server_datetime
+
+When `true`, even if the payload has a dateTime field, ignore it and use the server’s datetime. The default is `false`.
 
 ### use_topic_as_fieldname
 
@@ -120,11 +120,6 @@ Leveraging the use_topic_as_fieldname, we can now write it like this.
 Either method is valid. The default setting is ‘false’.
 
 ### For each `[[[topic]]]`
-
-#### subscribe
-
-Controls if an actual subscription request is made to the broker for this topic.
-The default is `True`.
 
 #### collect_wind_across_loops
 
@@ -200,7 +195,44 @@ Then the configuration would look like this:
     name = time_stamp
 ```
 
+#### subscribe
+
+Controls if an actual subscription request is made to the broker for this topic.
+The default is `True`.
+
 ### For each `[[[[Fieldname]]]`
+
+#### conversion_error_to_none
+
+Controls what to do when an error occurs converting the data to the desired type.
+When set to `True`, if there is an exception converting the data type, the value is set to None.
+When set to `False` if there is an exception converting the data type, an error is logged and the MQTT msg is skipped.
+Valid values are `True` and `False`.
+The default is `False`.
+
+#### conversion_func
+
+A Python expression that when evaluated returns a valid value.
+Example, `conversion_func = lambda x: True if x == 'ON' else False`
+This takes precedence over the `conversion_type` option.
+The default is not set.
+
+#### expires_after
+
+Controls the ‘archive record cache’.
+The ‘archive record cache’ caches values that may not be published in every archive interval.
+This specifies in seconds how long the cache is valid. A value of `0` means the cache is always expired.
+This is useful if the missing field should have a value of `None` instead of the previous value’.
+Setting `expires_after` to `None` means the cache never expires.
+The default is not set
+
+#### filter_out_message_when
+
+When the field has any of the listed values, the MQTT message is not processed.
+Any set of values separated by a comma is valid. For example: v1, v2, v3.
+The default is empty.
+Only used for json payloads.
+Note, conversion_type will most likely have to be set.
 
 #### ignore_msg_id_field
 
@@ -212,35 +244,3 @@ The units for this field.
 This is useful if this field's units differ from the topic's unit_system's units.
 For valid values see, http://www.weewx.com/docs/customizing.htm#units
 The default is not set.
-
-#### conversion_func
-
-A Python expression that when evaluated returns a valid value.
-Example, `conversion_func = lambda x: True if x == 'ON' else False`
-This takes precedence over the `conversion_type` option.
-The default is not set.
-
-#### conversion_error_to_none
-
-Controls what to do when an error occurs converting the data to the desired type.
-When set to `True`, if there is an exception converting the data type, the value is set to None.
-When set to `False` if there is an exception converting the data type, an error is logged and the MQTT msg is skipped.
-Valid values are `True` and `False`.
-The default is `False`.
-
-#### filter_out_message_when
-
-When the field has any of the listed values, the MQTT message is not processed.
-Any set of values separated by a comma is valid. For example: v1, v2, v3.
-The default is empty.
-Only used for json payloads.
-Note, conversion_type will most likely have to be set.
-
-#### expires_after
-
-Controls the ‘archive record cache’.
-The ‘archive record cache’ caches values that may not be published in every archive interval.
-This specifies in seconds how long the cache is valid. A value of `0` means the cache is always expired.
-This is useful if the missing field should have a value of `None` instead of the previous value’.
-Setting `expires_after` to `None` means the cache never expires.
-The default is not set
