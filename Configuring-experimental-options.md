@@ -6,13 +6,6 @@ These may change or go away.
 
 This configures the MQTT connection and any necessary WeeWX options.
 
-### max_loop_interval
-
-When no loop packet has been generated in max_loop_interval, MQTTSubscribeDriver will generate an 'empty' packet.
-This can be useful to ensure that archive processing regulary happens when the MQTT payload arrives very irregularly.
-Only used by the driver.
-The default is 0 (off).
-
 ### archive_interval
 
 The WeeWX archive interval. Only used when the `archive_topic` is set and MQTTSubscribe is running in ‘hardware generation’ mode. The default is ‘300’.
@@ -35,6 +28,15 @@ In addition to any WeeWX logging setup, MQTTSubscribe will also log to the speci
 Overrides the WeeWX ‘debug’ setting. Valid values are Python’s logging levels, `CRITICAL`, `ERROR`, `WARNING`, `INFO`, `DEBUG`, and `NOTSET`.
 An additional value `TRACE` is also supported. This logs even more detail than `DEBUG`. The default value is `NOTSET`.
 But in this case `NOTSET` means to use the WeeWX ‘debug’ setting.
+
+### max_loop_interval
+
+**Coming soon.**
+
+When no loop packet has been generated in max_loop_interval, MQTTSubscribeDriver will generate an 'empty' packet.
+This can be useful to ensure that archive processing regulary happens when the MQTT payload arrives very irregularly.
+Only used by the driver.
+The default is 0 (off).
 
 ## The `[[topics]]` section
 

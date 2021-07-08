@@ -14,6 +14,18 @@ The MQTT server. The default is `localhost`.
 
 Maximum period in seconds allowed between communications with the broker. The default is `60`.
 
+### max_delay
+
+**Coming soon.**
+The maximum time in seconds that the client will wait before trying to reconnect.
+The default is 120.
+
+### min_delay
+
+**Coming soon.**
+The minimum time in seconds that the client will wait before trying to reconnect.
+The default is 1.
+
 ### password
 
 password for broker authentication. The default is `None`.
