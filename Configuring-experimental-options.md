@@ -1,10 +1,17 @@
 # Configuring experimental options
 
-These may go away.
+These may change or go away.
 
 ## The `[MQTTSubscribeDriver]/[MQTTSubscribeSection]` section
 
 This configures the MQTT connection and any necessary WeeWX options.
+
+### max_loop_interval
+
+When no loop packet has been generated in max_loop_interval, MQTTSubscribeDriver will generate an 'empty' packet.
+This can be useful to ensure that archive processing regulary happens when the MQTT payload arrives very irregularly.
+Only used by the driver.
+The default is 0 (off).
 
 ### archive_interval
 
@@ -28,6 +35,32 @@ In addition to any WeeWX logging setup, MQTTSubscribe will also log to the speci
 Overrides the WeeWX ‘debug’ setting. Valid values are Python’s logging levels, `CRITICAL`, `ERROR`, `WARNING`, `INFO`, `DEBUG`, and `NOTSET`.
 An additional value `TRACE` is also supported. This logs even more detail than `DEBUG`. The default value is `NOTSET`.
 But in this case `NOTSET` means to use the WeeWX ‘debug’ setting.
+
+## The `[[topics]]` section
+
+### `[[[message]]]`
+
+**Coming soon.**
+
+This contains the information necessary to parse the MQTT message into a WeeWX name/value dictionary.
+Out of the box MQTTSubscribe supports JSON formatted messages, name=value format, or a topic for each individual data element.
+Replaces the `[[message_callback]]` section.
+
+#### flatten_delimiter
+
+Only used when type is `json`. When the json is nested, the delimiter between the hierarchies. The default is `_`.
+
+#### keyword_delimiter
+
+Only used when type is `keyword`. The delimiter between fieldname and value pairs. (field1=value1, field2=value2). The default is `=`.
+
+#### keyword_separator
+
+Only used when type is `keyword`. The separator between fieldname and value pairs. (field1=value1, field2=value2). The default is `,`.
+
+#### type
+
+Selects the parser to use. valid values are, `json`, `keyword`, or `individual`.
 
 ## The `[[weewx]]` section
 
