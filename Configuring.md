@@ -75,6 +75,12 @@ Set to `true` if the field should be ignored. The default is `false`.
 
 The WeeWX name.
 
+### total_wrap_around
+
+To be used in conjunction with `contains_total`.
+
+Set to `true` if the incoming cumulative value can wrap around (yearly rain for example). The default is `false`.
+
 ## The `[[message_callback]]` section
 
 This contains the information necessary to parse the MQTT message into a WeeWX name/value dictionary.
