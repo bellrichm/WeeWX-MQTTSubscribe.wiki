@@ -75,7 +75,7 @@ Set to `true` if the field should be ignored. The default is `false`.
 
 The WeeWX name.
 
-### total_wrap_around
+#### total_wrap_around
 
 To be used in conjunction with `contains_total`.
 
