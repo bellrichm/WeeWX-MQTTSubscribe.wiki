@@ -71,7 +71,7 @@ Install the Paho MQTT python client.
     * As a driver
 
         ```
-        $BIN_ROOT/wee_config --reconfig
+        wee_config --reconfig
         ```
 
     * As a service
@@ -93,6 +93,8 @@ Install the Paho MQTT python client.
     At the very least the [\[topics\]] stanza must be configured to the topics to subscribe to.
     Other settings such as host and port may need to be changed.
     See, [configuring MQTTSubscribe](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configuring).
+
+    **Note:* For some WeeWX install types the wee_config cmmand will neeed its path prepended to it.
 
 5. Restart WeeWX
 
