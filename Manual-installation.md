@@ -94,7 +94,7 @@ Install the Paho MQTT python client.
     Other settings such as host and port may need to be changed.
     See, [configuring MQTTSubscribe](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configuring).
 
-    **Note:* For some WeeWX install types the wee_config cmmand will neeed its path prepended to it.
+    **Note:** For some WeeWX install types, the wee_config command will neeed its path prepended to it.
 
 5. Restart WeeWX
 
