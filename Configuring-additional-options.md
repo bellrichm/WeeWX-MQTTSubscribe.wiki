@@ -244,3 +244,12 @@ The units for this field.
 This is useful if this field's units differ from the topic's unit_system's units.
 For valid values see, http://www.weewx.com/docs/customizing.htm#units
 The default is not set.
+
+#### `[[[[[subfields]]]]]`
+
+This is only valid when the fieldname is an array.
+Each subsection 'names' the element in the array.
+
+##### For each `[[[[SubFieldname]]]`
+
+Each subfield can be configured like a [field](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configuring#the-field-name-sections) in the json.
