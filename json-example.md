@@ -177,3 +177,91 @@ Then the configuration would look something like this.
                 # Default is the name from MQTT.
                 name = windGustDir                           
 ```
+
+## Complex json
+
+If the following is published to a topic of `first/topic`.
+
+```
+{
+    'temps': [
+        {
+            'temp1': 70,
+            'temp2': 60,
+        },
+    ],
+}
+```
+
+Then the configuration would look something like this.
+
+```
+[MQTTSubscribeService] or [MQTTSubscribeDriver]
+    # The MQTT server.
+    # Default is: localhost
+    host = localhost
+
+    # The port to connect to.
+    # Default is: 1883
+    port = 1883
+
+    # Maximum period in seconds allowed between communications with the broker.
+    # Default is: 60
+    keepalive = 60
+
+    # username for broker authentication.
+    # Default is: None
+    username = None
+
+    # password for broker authentication.
+    # Default is: None
+    password = None
+
+    # Configuration for the message callback.
+    [[message_callback]]
+
+
+    [[topics]]
+        # Units for MQTT payloads without unit value.
+        # Valid values: US, METRIC, METRICWX
+        # For more information see, http://weewx.com/docs/customizing.htm#units
+        # Default is US
+        unit_system = US
+
+        [[first/topic]]]
+            [[[[message]]]]
+                # The format of the MQTT payload.
+                # Currently support: individual, json, keyword
+                # Must be specified.
+                type = json
+
+                # When the json is nested, the delimiter between the hierarchies.
+                # Default is _.
+                flatten_delimiter = "_"
+
+            # The incoming field name from MQTT.
+            [[[[temps]]]]
+                # 'temps' is actually array. 
+                # 'subfields' will provide a name to each element in the array.
+                [[[[[subfields]]]]]
+                    # There is only one element in the array.
+                    #We will name it 'temp'.
+                    [[[[[[temp]]]]]]
+
+            # The single element in the array named 'temp' in object.
+            # This object has two properties, 'temp1' and 'temp2'.
+            # MQTTSubscribe will take the array element name, 'temp' 
+            # and concatenate the object properties to it.
+            # This will result in two fields named, 'temp_temp1', and 'temp_temp2'.
+            # These fields can configured like any other field i the json.
+            [[[[temp_temp1]]]]
+                # The WeeWX name.
+                # Default is the name from MQTT.
+                # In thus case it would have been 'temp_temp1'.         
+                name = temp1
+            [[[[temp_temp2]]]]
+                # The WeeWX name.
+                # Default is the name from MQTT. 
+                # In thus case it would have been 'temp_temp2'.            
+                name = temp2                              
+'''
