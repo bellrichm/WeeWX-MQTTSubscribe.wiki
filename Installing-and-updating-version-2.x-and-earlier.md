@@ -25,7 +25,75 @@ Prior to making any updates/changes, always make a backup.
 
 ## Installing with WeeWX Version 5.x
 
-### WeeWX Version 4.x pip Install
+### WeeWX Version 5.x Package Install
+
+1. Set download directory.
+
+    ```
+    DOWNLOAD_DIR=/tmp
+    ```
+
+2. Download MQTTSubscribe
+
+    ```bash
+    wget -P $DOWNLOAD_DIR https://github.com/bellrichm/WeeWX-MQTTSubscribe/archive/vX.Y.Z.tar.gz
+    ```
+
+    All of the releases can be found [here](https://github.com/bellrichm/WeeWX-MQTTSubscribe/releases) and this is the [latest](https://github.com/bellrichm/WeeWX-MQTTSubscribe/releases/latest).
+
+3. Install and Configure MQTTSubscribe
+    * As a driver
+
+        ```
+        weectl extension install $DOWNLOAD_DIR/vX.Y.Z.tar.gz
+        weectl station reconfig
+        ```
+
+        **Note:** By default when installing, the service is installed and configured, but not enabled.
+        To not install and configure the service (only install the file(s)),
+        set the environment variable MQTTSubscribe_install_type to DRIVER. For example,
+
+        ```
+        MQTTSubscribe_install_type=DRIVER weectl extension install $DOWNLOAD_DIR/vX.Y.Z.tar.gz
+        ```
+
+        And then configure the driver.
+
+        ```
+        weectl station reconfig
+        ```
+
+    * As a service
+
+        ```
+        weectl extension install $DOWNLOAD_DIR/vX.Y.Z.tar.gz
+        ```
+
+        **Note:** By default when installing, the service is installed and configured, but not enabled.
+        To enable, set the environment variable MQTTSubscribe_install_type to SERVICE. For example,
+
+        ```
+        MQTTSubscribe_install_type=SERVICE weectl extension install $DOWNLOAD_DIR/vX.Y.Z.tar.gz
+        ```
+
+        In either case, **edit the [MQTTSubscribeDriver] or [MQTTSubscribeService] stanza as required**.
+        At the very least the [\[topics\]] stanza must be configured to the topics to subscribe to.
+        Other settings such as host and port may need to be changed.
+        See, [configuring MQTTSubscribe](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configuring).
+
+4. Restart WeeWX
+
+    ```
+    sudo /etc/init.d/weewx restart
+    ```
+
+    or
+
+    ```
+    sudo systemctl restart weewx
+    ```
+
+### WeeWX Version 5.x pip Install
 
 1. Set download directory and WeeWX bin directory.
 
