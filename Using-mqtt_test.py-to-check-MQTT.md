@@ -1,5 +1,7 @@
 # The mqtt_test.py utility
 
+Deprecated in version 3.0, use https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/MQTTSubscribe-Simulator-mode.
+
 This can be retrieved via the command, `wget https://github.com/bellrichm/WeeWX-MQTTSubscribe/blob/master/mqtt_test.py`
 
 This is a small utility that can help debug problems when running MQTTSubscribe.
