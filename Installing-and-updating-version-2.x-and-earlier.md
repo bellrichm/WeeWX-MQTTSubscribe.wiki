@@ -95,7 +95,7 @@ Prior to making any updates/changes, always make a backup.
 
 ### WeeWX Version 5.x pip Install
 
-1. Set download directory and WeeWX bin directory.
+1. Set download directory and WeeWX
 
     ```
     DOWNLOAD_DIR=/tmp
