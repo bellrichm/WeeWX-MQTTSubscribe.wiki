@@ -35,7 +35,7 @@ When the MQTT queue becomes empty, how long in seconds before checking it. This 
 
 ## The `[[tls]]` section
 
-The TLS options that are passed to tls_set method of the MQTT client. For additional information see, https://eclipse.org/paho/clients/python/docs/strptime-format-codes
+The TLS options that are passed to tls_set method of the MQTT client. For additional information see, [https://eclipse.org/paho/clients/python/docs/strptime-format-codes](https://eclipse.org/paho/clients/python/docs/strptime-format-codes)
 
 ### ca_certs
 
