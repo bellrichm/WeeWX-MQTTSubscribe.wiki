@@ -114,7 +114,7 @@ In addition to logging to the system log location, log messages are written to t
 
 When the binding is `loop` the MQTTSubscribe simulator continuously calls MQTTSubscribeDriver's genLoopPackets.
 The generated packet is then displayed in the console and written to the log.
-The number of records to generate is controlled by the `--reords` option.
+The number of records to generate is controlled by the `--records` option.
 
 ### Binding to archive records
 
@@ -145,7 +145,7 @@ This simulates running MQTTSubscribe as WeeWX service.
 
 ### Common options
 
-The following options are valid with either `--binding=loop` or `--loop=archive`.
+The following options are valid with either `--binding=loop` or `--binding=archive`.
 
 #### --binding
 
@@ -163,16 +163,45 @@ This is a required option.
 This is the unit value in the record or packet that MQTTSubcribe is augmenting with data from MQTT.
 Valid values are `US`, `METRIC`, or `METRICWX`.
 
+#### --frequency
+
+The frequency that a new record or packet is received by MQTTSubscribeService.
+The default value is `10`.
+
 #### -records
+
+The number of loop packets to emit.
+The default value is `10`.
 
 #### --verbose
 
+By default when running in simulation mode, the default logging level is INFO (debug=0) in the WeeWX configuration).
+Adding the option, `--verbose`, increases the logging level to DEBUG (debug=1) in the WeeWX configuration).
+
 #### --console
+
+In addition to logging to the sytem log location, log messages are written to the console.
 
 #### --log-file
 
+In addition to logging to the system log location, log messages are written to the specified file.
+
 ### Binding to loop packets
 
-### Binding to archve records
+When the binding is `loop` the MQTTSubscribe simulator dispatches a new `NEW_LOOP_PACKET` event.
+This event contains a packet that has only the fields required by WeeWX, `dateTime` and `usUnits`.
+The rate that this event is dispatched is controlled by the `--frequency` option.
+MQTTSubscribe receives the event and augments the packet with any MQTT data it has received.
+The augmented packet is displayed in the console and written to the log.
+The number of packet to augment is controlled by the `--records` option.
+
+### Binding to archive records
+
+When the binding is `archive` the MQTTSubscribe simulator dispatches a new `NEW_ARCHIVE_RECORD` event.
+This event contains a record that has only the fields required by WeeWX, `dateTime` and `usUnits`.
+The rate that this event is dispatched is controlled by the `--frequency` option.
+MQTTSubscribe receives the event and augments the record with any MQTT data it has received.
+The augmented record is displayed in the console and written to the log.
+The number of records to augment is controlled by the `--records` option.
 
 <!-- markdownlint-enable MD024 -->
