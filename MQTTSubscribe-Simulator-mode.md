@@ -79,7 +79,7 @@ This simulates running MQTTSubscribe as a WeeWX driver.
 
 ### Common options
 
-The following options are valid with either `--binding=loop` or `--loop=archive`.
+The following options are valid with either `--binding=loop` or `--binding=archive`.
 
 #### --binding
 
@@ -99,8 +99,8 @@ The default value is `10`.
 
 #### --verbose
 
-By default when running in simulation mode, the default logging level is INFO (debug=0 in the WeeWX configuration).
-Adding the option, `--verbose`, increases the logging level to DEBUG (debug=1 in the WeeWX configuration).
+By default when running in simulation mode, the default logging level is INFO (debug=0) in the WeeWX configuration).
+Adding the option, `--verbose`, increases the logging level to DEBUG (debug=1) in the WeeWX configuration).
 
 #### --console
 
@@ -110,10 +110,10 @@ In addition to logging to the sytem log location, log messages are written to th
 
 In addition to logging to the system log location, log messages are written to the specified file.
 
-### Binding the loop packets
+### Binding to loop packets
 
-When the binding is `loop` the MQTTSubscribe simulator continuosuly calls MQTTSubscribeDriver's genLoopPackets.
-The generated packet is the displayed in the console and written to the log.
+When the binding is `loop` the MQTTSubscribe simulator continuously calls MQTTSubscribeDriver's genLoopPackets.
+The generated packet is then displayed in the console and written to the log.
 The number of records to generate is controlled by the `--reords` option.
 
 ### Binding to archive records
@@ -129,13 +129,13 @@ The number of records to generate is controlled by the `--records` option.
 
 ##### `--archive-interval
 
-How frequent the genArchiveRecrods method will be called.
+The interval on which the genArchiveRecrods method will be called.
 For more information [see](https://weewx.com/docs/5.0/reference/weewx-options/stdarchive/?h=archive_in#archive_interval) in the WeeWX customization guide.
 The default value is `300`,  WeeWX's default value.
 
 ##### `--archive-delay`
 
-How long to wait after the `archive interval` has been reaced.
+How long to wait after the `archive interval` has been reached.
 For more information [see](https://weewx.com/docs/5.0/reference/weewx-options/stdarchive/?h=archive_in#archive_delay) in the WeeWX customization guide.
 The default value is `15`, WeeWX's default value.
 
