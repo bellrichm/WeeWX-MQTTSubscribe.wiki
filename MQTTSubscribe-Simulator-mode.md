@@ -86,37 +86,58 @@ The following options are valid with either `--binding=loop` or `--loop=archive`
 Type of binding. Valid values are `loop` or `archive`.
 The default value is `loop`.
 
-### --conf
+#### --conf
 
 The MQTTSubscribe configuration to use. This file must contain a `MQTTSubscribeDriver` section.
 All other sections are not necessary and are ignored.
 This is a required option.
 
-### -records
+#### -records
 
 The number of loop packets to emit.
 The default value is `10`.
 
-### --verbose
+#### --verbose
 
 By default when running in simulation mode, the default logging level is INFO (debug=0 in the WeeWX configuration).
 Adding the option, `--verbose`, increases the logging level to DEBUG (debug=1 in the WeeWX configuration).
 
-### --console
+#### --console
 
 In addition to logging to the sytem log location, log messages are written to the console.
 
-### --log-file
+#### --log-file
 
 In addition to logging to the system log location, log messages are written to the specified file.
 
 ### Binding the loop packets
 
+When the binding is `loop` the MQTTSubscribe simulator continuosuly calls MQTTSubscribeDriver's genLoopPackets.
+The generated packet is the displayed in the console and written to the log.
+The number of records to generate is controlled by the `--reords` option.
+
 ### Binding to archive records
+
+**Note, this is an experimental option and may be removed in the future.**
+
+When the binding is `archive` the MQTTSubscribe simulator calls MQTTSubscribeDriver's genArchiveRecords method.
+The generated record is then displayed in the console and written to the log.
+The frequency of the call to genArchiveRecords is controlled by the `--archive-interval` and `--archive-delay` options.
+The number of records to generate is controlled by the `--records` option.
 
 #### Options specific to `--binding=archive`
 
-**Note, this is an experimental option and may be removed in the future.**
+##### `--archive-interval
+
+How frequent the genArchiveRecrods method will be called.
+For more information [see](https://weewx.com/docs/5.0/reference/weewx-options/stdarchive/?h=archive_in#archive_interval) in the WeeWX customization guide.
+The default value is `300`,  WeeWX's default value.
+
+##### `--archive-delay`
+
+How long to wait after the `archive interval` has been reaced.
+For more information [see](https://weewx.com/docs/5.0/reference/weewx-options/stdarchive/?h=archive_in#archive_delay) in the WeeWX customization guide.
+The default value is `15`, WeeWX's default value.
 
 ## Service Simulation
 
@@ -131,24 +152,24 @@ The following options are valid with either `--binding=loop` or `--loop=archive`
 Type of binding. Valid values are `loop` or `archive`.
 The default value is `loop`.
 
-### --conf
+#### --conf
 
 The MQTTSubscribe configuration to use. This file must contain a `MQTTSubscribeDriver` section.
 All other sections are not necessary and are ignored.
 This is a required option.
 
-### --units
+#### --units
 
 This is the unit value in the record or packet that MQTTSubcribe is augmenting with data from MQTT.
 Valid values are `US`, `METRIC`, or `METRICWX`.
 
-### -records
+#### -records
 
-### --verbose
+#### --verbose
 
-### --console
+#### --console
 
-### --log-file
+#### --log-file
 
 ### Binding to loop packets
 
