@@ -191,7 +191,7 @@ In addition to logging to the system log location, log messages are written to t
 When the binding is `loop` the MQTTSubscribe simulator dispatches a new `NEW_LOOP_PACKET` event.
 This event contains a packet that has only the fields required by WeeWX, `dateTime` and `usUnits`.
 The rate that this event is dispatched is controlled by the `--frequency` option.
-MQTTSubscribe receives the event and augments the packet with any MQTT data it has received.
+MQTTSubscribeService receives the event and augments the packet with any MQTT data it has received.
 The augmented packet is displayed in the console and written to the log.
 The number of packet to augment is controlled by the `--records` option.
 
@@ -200,7 +200,7 @@ The number of packet to augment is controlled by the `--records` option.
 When the binding is `archive` the MQTTSubscribe simulator dispatches a new `NEW_ARCHIVE_RECORD` event.
 This event contains a record that has only the fields required by WeeWX, `dateTime` and `usUnits`.
 The rate that this event is dispatched is controlled by the `--frequency` option.
-MQTTSubscribe receives the event and augments the record with any MQTT data it has received.
+MQTTSubscribeService receives the event and augments the record with any MQTT data it has received.
 The augmented record is displayed in the console and written to the log.
 The number of records to augment is controlled by the `--records` option.
 
