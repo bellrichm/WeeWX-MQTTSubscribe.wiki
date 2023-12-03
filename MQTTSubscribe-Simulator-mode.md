@@ -60,17 +60,13 @@ If WeeWX was installed using the package method, the following is how MQTTSubscr
     a. As a driver
 
         ```
-        PYTHONPATH=$BIN_DIR python3 $USER_DIR/MQTTSubscribe.py configure driver --help
-        ```
-
-        ```
-        PYTHONPATH=$BIN_DIR:$USERBIN_DIR python3 $USER_DIR/MQTTSubscribe.py simulate driver --conf mqttsubscribe.template.conf
+        PYTHONPATH=$BIN_DIR python3 $USER_DIR/MQTTSubscribe.py simulate driver --help
         ```
 
     b. As a service
 
         ```
-        PYTHONPATH=$BIN_DIR python3 $USER_DIR/MQTTSubscribe.py configure service --help
+        PYTHONPATH=$BIN_DIR python3 $USER_DIR/MQTTSubscribe.py simulate service --help
         ```
 
 ## Driver Simulation
