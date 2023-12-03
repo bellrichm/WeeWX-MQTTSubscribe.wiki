@@ -1,6 +1,6 @@
 # The mqtt_test.py utility
 
-Deprecated in version 3.0, use [simulation mode)[https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/MQTTSubscribe-Simulator-mode].
+**Deprecated in version 3.0, use [simulation mode](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/MQTTSubscribe-Simulator-mode).**
 
 This can be retrieved via the command, `wget https://github.com/bellrichm/WeeWX-MQTTSubscribe/blob/master/mqtt_test.py`
 
