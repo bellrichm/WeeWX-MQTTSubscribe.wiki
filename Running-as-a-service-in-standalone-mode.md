@@ -1,6 +1,6 @@
 # Running MQTTSubscribeService "standalone"
 
-**Removed in version 3**
+**Removed in version 3**<br>
 
 The service can be run in "standalone" mode. In this mode, the MQTT data is processed but not written to the database.
 This enables one to debug without corrupting the data in the database.

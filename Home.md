@@ -39,6 +39,9 @@ Also by default, when the MQTT datetime is greater than the packet's datetime, t
 This check can be ignored by setting ignore_end_time to True.
 It can be controlled more granularly by setting adjust_end_time to the number of seconds after the packet's datetime is allowed to be processed.
 
+**Note:** It is rare that MQTTSubscribe should be configured to run as both a `service` and `driver`.
+If you are augmenting an existing driver's data, run MQTTSubscribe as a `service`. Otherwise, run it as a `driver`.
+
 ## Prerequisites
 
 * Python 3.7 or higher
@@ -46,17 +49,14 @@ It can be controlled more granularly by setting adjust_end_time to the number of
 
 ## Installing
 
-**To install version 2.x and prior see,
-[Installing and Updating Version 2.X and Earlier](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Installing-and-updating-version-2.x-and-earlier).**
+* To install version 2.x and prior see,
+[Installing and Updating Version 2.X and Earlier](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Installing-and-updating-version-2.x-and-earlier).
 
-**To install version 3.x with WeeWX 4.x see,
-[Installing and updating version 3.x with WeeWX 4.x](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Installing-and-updating-version-3.x--with-WeeWX-4.x)**
+* To install version 3.x with WeeWX 4.x see,
+[Installing and updating version 3.x with WeeWX 4.x](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Installing-and-updating-version-3.x--with-WeeWX-4.x)
 
-**To install version 3.x with WeeWX 5.x and later see,
+* To install version 3.x with WeeWX 5.x and later see,
 [Installing MQTTSubscribe](https://github.com/bellrichm/WeeWX-MQTTSubscribe/tree/latest#installation)
-
-**Note:** It is rare that MQTTSubscribe should be configured to run as both a `service` and `driver`.
-If you are augmenting an existing driver's data, run MQTTSubscribe as a `service`. Otherwise, run it as a `driver`.
 
 ## Debugging
 
