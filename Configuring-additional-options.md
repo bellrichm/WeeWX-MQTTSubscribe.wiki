@@ -68,7 +68,7 @@ This has the the MQTT topics that are to be subscribed to along with options use
 ### datetime_format
 
 The formatting string for converting a timestamp to an epoch datetime.
-For additional information see, https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes
+For additional information see, [https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes)
 The default is `None`.
 
 ### max_queue
@@ -242,7 +242,7 @@ When `True`, the value in the field specified in msg_id_field is not appended to
 
 The units for this field.
 This is useful if this field's units differ from the topic's unit_system's units.
-For valid values see, http://www.weewx.com/docs/customizing.htm#units
+For valid values see, [http://www.weewx.com/docs/customizing.htm#units](http://www.weewx.com/docs/customizing.htm#units)
 The default is not set.
 
 #### `[[[[[subfields]]]]]`

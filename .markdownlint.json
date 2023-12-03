@@ -3,6 +3,9 @@
         "line_length": 150,
         "code_blocks": false
     },
+    "MD033": {
+        "allowed_elements": [ "br"]
+    },
     "md040": false,
     "md046": false
 }

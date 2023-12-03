@@ -67,7 +67,7 @@ Selects the parser to use. valid values are, `json`, `keyword`, or `individual`.
 ## The `[[weewx]]` section
 
 Used to configure additional observations and units for WeeWX to use.
-See, http://weewx.com/docs/customizing.htm#Creating_a_new_unit_group
+See, [http://weewx.com/docs/customizing.htm#Creating_a_new_unit_group](http://weewx.com/docs/customizing.htm#Creating_a_new_unit_group)
 This assumes a good knowledge of customizing WeeWX.
 An example can be found [here](Customizing-units-and-unit-groups.md).
 
