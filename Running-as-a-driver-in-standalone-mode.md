@@ -1,6 +1,6 @@
 # Running MQTTSubscribeDriver "standalone"
 
-**Removed in version 3***
+**Removed in version 3**
 
 The driver can be run in "standalone" mode.
 In this mode, the MQTT data is processed but not written to the database.
