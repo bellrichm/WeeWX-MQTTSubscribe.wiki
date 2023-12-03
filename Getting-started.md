@@ -58,7 +58,7 @@ First up is to ensure that you can subscribe to the MQTT topics independent of W
 
 ## WeeWX
 
-Next up is to determine the necessary information to configure MQTTSubscribe 
+Next up is to determine the necessary information to configure MQTTSubscribe
 
 1. Determine if MQTTSubscribe should be run as a driver or service.
 
@@ -104,7 +104,8 @@ Some of the most common are:
 
 The following are some things that can be done to help narrow down where the problem is:
 
-- Run WeeWX [directly from the command line](http://www.weewx.com/docs/usersguide.htm#Running_directly). This allows one to see the values in the WeeWX loop packets and archive records.
+- Run WeeWX [directly from the command line](http://www.weewx.com/docs/usersguide.htm#Running_directly).
+This allows one to see the values in the WeeWX loop packets and archive records.
 If the values are correct, the problem is probably something in the WeeWX pipeline that runs after MQTTSubscribe.
 If they are incorrect or missing, the problem is probably related to MQTTSubscribe.
 - Query the WeeWX database. If the value is correct in the database, the problem is probably skin related.
