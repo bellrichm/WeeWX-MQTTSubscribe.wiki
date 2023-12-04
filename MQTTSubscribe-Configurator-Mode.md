@@ -66,7 +66,10 @@ If WeeWX was installed using the package method, the following is how MQTTSubscr
 
 ## Create an example/template MQTTSubscribe configuration
 
-### --create-example
+### --create-example CREATE_EXAMPLE
+
+Create an example MQTTSubscribe vonfiguration.
+The CREATE_EXAMPLE file can be used as a starting point for configuring MQTTSubscribe.
 
 ## Configuring MQTTSubscribe
 
