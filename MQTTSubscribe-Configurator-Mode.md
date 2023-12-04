@@ -2,7 +2,8 @@
 
 Note, this function was intoduced in MQTTSubscribe version 3.0.
 
-ToDo
+The MQTTSubscribe `configure` mode provides functions to make it easier to configure MQTTSubscribe.
+It also provides functions to validate and test the vonfiguration without having to update a running WeeWX instance.
 
 If WeeWX was installed using pip, the following is how MQTTSubscribe would be run to perform configuration functions.
 
@@ -69,43 +70,125 @@ If WeeWX was installed using the package method, the following is how MQTTSubscr
 
 ## Configuring MQTTSubscribe
 
-### --conf
+### --conf CONFIG_FILE
 
-The MQTTSubscribe configuration to use. This file must contain a `MQTTSubscribeDriver` section.
+The MQTTSubscribe configuration to use. This file must contain a `MQTTSubscribeDriver` or `MQTTSubscribeService` section.
 All other sections are not necessary and are ignored.
 This is a required option.
 
-### --validate VALIDATE
+### --validate
 
-Validate the configuration file.
+Validate the configuration file, CONFIG_FILE.
   
 ### --export EXPORT
 
-Export the existing configuration.
+Export the `MQTTSubscribDriver` or `MQTTSubscribeSection` of CONFIG_FILE to the file, EXPORT.
 
 ### --replace-with REPLACE_WITH
 
-The configuration that will replace the existing configuration.
+The MQTTSubscribe configuration in the file REPLACE_WITH will be added to the configuration in CONFIG_FILE.
+For example, if the configuration in CONFIG_FILE is
+
+```
+[[topic]]
+    [[[field-1]]]
+        name = rename-1a
+    [[[field-2]]]
+```
+
+And the configuration in REPLACE_WITH is
+
+```
+[[topic]]
+    [[[field-1]]]
+        name = rename-1b
+    [[[field-3]]]
+```
+
+The resulting configuration will be
+
+```
+[[topic]]
+    [[[field-1]]]
+        name = rename-1b
+    [[[field-3]]]
+```
 
 ### --update-from UPDATE_FROM
   
-The configuration that will update (and add to) the existing configuration.
+The MQTTSubscribe configuration in the file UPDATE_FROM will update and add to the configuration in CONFIG_FILE.
+For example, if the configuration in CONFIG_FILE is
+
+```
+[[topic]]
+    [[[field-1]]]
+        name = rename-1a
+    [[[field-2]]]
+```
+
+And the configuration in UPDATE_FROM is
+
+```
+[[topic]]
+    [[[field-1]]]
+        name = rename-1b
+    [[[field-3]]]
+```
+
+The resulting configuration will be
+
+```
+[[topic]]
+    [[[field-1]]]
+        name = rename-1b
+    [[[field-2]]]
+    [[[field-3]]]
+```
   
 ### --add-from ADD_FROM
 
-The configuration that will and add to (but not update existing settings) the existing configuration.
+The MQTTSubscribe configuration in the file ADD_FROM will be added to (but not update) the configuration in CONFIG_FILE.
+For example, if the configuration in CONFIG_FILE is
+
+```
+[[topic]]
+    [[[field-1]]]
+        name = rename-1a
+    [[[field-2]]]
+```
+
+And the configuration in ADD_FRON is
+
+```
+[[topic]]
+    [[[field-1]]]
+        name = rename-1b
+    [[[field-3]]]
+```
+
+The resulting configuration will be
+
+```
+[[topic]]
+    [[[field-1]]]
+        name = rename-1a
+    [[[field-2]]]
+    [[[field-3]]]
+```
   
 ### --print-configspec PRINT_CONFIGSPEC
 
-Write the configspec to a file.
+Write the configspec to the file PRINT_CONFIGSPEC.
+The configspec file is used to generate the example file and validate configuration.
+This one way to see all the valid options in one place.
 
 ### --no-backup
 
-When updating the WeeWX configuration (--conf), do not back it up.
+When updating the WeeWX configuration, CONFIG_FILE, do not back it up.
   
 ### --output OUTPUT
 
-Instead of updating the WeeWX configuration (--conf), write it to this file
+Instead of updating the WeeWX configuration, CONFIG-FILE, write it to the file, OUTPUT.
 
 ### --enable ENABLE
 
