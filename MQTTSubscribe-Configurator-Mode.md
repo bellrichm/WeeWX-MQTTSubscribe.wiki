@@ -85,7 +85,12 @@ Validate the configuration file, CONFIG_FILE.
   
 ### --export EXPORT
 
-Export the `MQTTSubscribDriver` or `MQTTSubscribeSection` of CONFIG_FILE to the file, EXPORT.
+Export the `MQTTSubscribDriver` or `MQTTSubscribeService` of CONFIG_FILE to the file, EXPORT.
+
+### --remove
+
+Removes the `MQTTSubscribDriver` or `MQTTSubscribeService` from CONFIG_FILE.
+
 
 ### --replace-with REPLACE_WITH
 
