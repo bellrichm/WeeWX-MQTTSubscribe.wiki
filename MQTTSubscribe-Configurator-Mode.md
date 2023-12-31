@@ -91,7 +91,6 @@ Export the `MQTTSubscribDriver` or `MQTTSubscribeService` of CONFIG_FILE to the 
 
 Removes the `MQTTSubscribDriver` or `MQTTSubscribeService` from CONFIG_FILE.
 
-
 ### --replace-with REPLACE_WITH
 
 The MQTTSubscribe configuration in the file REPLACE_WITH will be added to the configuration in CONFIG_FILE.
