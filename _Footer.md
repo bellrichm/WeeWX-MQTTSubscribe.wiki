@@ -1,4 +1,4 @@
-## Getting Help
+**Getting Help**
 
 Feel free to [open an issue](https://github.com/bellrichm/WeeWX-MQTTSubscribe/issues/new),
 [start a discussion in github](https://github.com/bellrichm/WeeWX-MQTTSubscribe/discussions/new),
