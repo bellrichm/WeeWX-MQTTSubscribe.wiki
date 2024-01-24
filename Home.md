@@ -110,3 +110,7 @@ If the values are correct, the problem is probably something in the WeeWX pipeli
 If they are incorrect or missing, the problem is probably related to MQTTSubscribe.
 - Query the WeeWX database. If the value is correct in the database, the problem is probably skin related.
 - If all else fails, set `debug = 1`, restart WeeWX, capture the log from startup and ask for help.
+
+## Debugging
+
+See, [debugging](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Debugging).
