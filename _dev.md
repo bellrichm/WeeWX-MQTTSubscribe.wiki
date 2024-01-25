@@ -2,14 +2,9 @@
 <!-- markdownlint-configure-file { "no-inline-html": { "allowed_elements": ["a", "details", "summary"]} } -->
 
 <details>
-<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki">Getting Started</a></summary>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Home">Getting Started</a></summary>
 
-</details>
-
-<details>
-<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Getting-started">Getting Started</a></summary>
-
-[Prerequisites]https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Getting-started#prerequisites)
+[Prerequisites](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Getting-started#prerequisites)
 
 Required MQTT information
 
