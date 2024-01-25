@@ -27,7 +27,7 @@ First up is to ensure that you can subscribe to the MQTT topics independent of W
 
         The advantage of using MQTTSubscribe Simulator is that it can be used to also test the MQTTSubscribe section of the WeeWX configuration.
 
-        This does require MQTTSubscribe to be [installed]() *TODO* and configured.
+        This does require MQTTSubscribe to be [installed](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#installing-mqttsubscribe) and [configured](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#installing-mqttsubscribe).
 
 3. Determine the MQTT message 'type'.
 
