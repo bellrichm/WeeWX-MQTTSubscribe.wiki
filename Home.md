@@ -6,7 +6,7 @@ A basic understanding of WeeWX and MQTT is required.
 
 A MQTT broker publishing the desired data to one or more topics.
 
-## MQTT
+## Required MQTT information
 
 First up is to ensure that you can subscribe to the MQTT topics independent of WeeWX and obtain a basic understanding of the data being published.
 
@@ -23,9 +23,11 @@ First up is to ensure that you can subscribe to the MQTT topics independent of W
 
         The advantage of using mosquitto_sub, it is a widely used utility and therefore a lot of information can be found on the web.
 
-    2. [mqtt_test.py](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Using-mqtt_test.py-to-check-MQTT)
+    2. [MQTTSubscribe Simulator](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/MQTTSubscribe-Simulator-mode)
 
-        The advantabe of using mqtt_test.py is that it can be used to also test the MQTTSubscribe section of the WeeWX configuration.
+        The advantage of using MQTTSubscribe Simulator is that it can be used to also test the MQTTSubscribe section of the WeeWX configuration.
+
+        This does require MQTTSubscribe to be [installed]() *TODO* and configured.
 
 3. Determine the MQTT message 'type'.
 
@@ -56,7 +58,7 @@ First up is to ensure that you can subscribe to the MQTT topics independent of W
         id=1,temp1=26.7
         ```
 
-## WeeWX
+## Required WeeWX information
 
 Next up is to determine the necessary information to configure MQTTSubscribe
 
@@ -84,32 +86,36 @@ Next up is to determine the necessary information to configure MQTTSubscribe
     If the MQTT data is a running total, MQTTSubscribe can 'convert' into an increment before passing it to WeeWx.
     - And any other required transformations/conversions...
 
-## Installation
+## Installing MQTTSubscribe
 
-Follow the [instructions](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#installation) to install MQTTSubscribe.
+Installing MQTTSubscribe put placeholder sections for both MQTTSubscribeDriver and MQTTSubscribeService.
+Until additional configuration updates are made, neither of these will run when WeeWX is restarted.
+This allows one to install MQTTSubscribe and not 'break' an existing WeeWX installation.
+This allows the running MQTTSubscribe in simulation mode to debug prior to running it under WeeWX.
 
-## Configuration
+To install version 3.x with WeeWX 5.x see, [Installing and updating version 3.x with WeeWX 5.x](https://github.com/bellrichm/WeeWX-MQTTSubscribe/blob/master/README.md#initial-installation).
 
-Using the information that has been gathered, [configure](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configuring) MQTTSubscribe.
+To install version 3.x with WeeWX 4.x see,
+[Installing and updating version 3.x with WeeWX 4.x](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Installing-and-updating-version-3.x--with-WeeWX-4.x).
 
-## Test/Confirm that MQTTSubscribe is running as expected
+To install version 2.x and prior see,
+[Installing and Updating Version 2.X and Earlier](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Installing-and-updating-version-2.x-and-earlier).
 
-The easiest is to verify the expected values are displayed in one of WeeWX skins.
-If it is displaying incorrect data, there are multiple places where an error might have occurred.
-Some of the most common are:
+## Configuring MQTTSubscribe
 
-1. Data is not received from MQTT.
-2. Incorrect transformation.
-3. Incorrect skin configuration.
+It is highly recommended that these
+[steps](https://github.com/bellrichm/WeeWX-MQTTSubscribe/blob/master/README.md#configure-mqttsubscribe) are used to configure MQTTSubscribe.
+Following these steps configures MQTTSubscribe and tests the configuration without impacting an existing WeeWX installation.
 
-The following are some things that can be done to help narrow down where the problem is:
+## Running MQTTSubscribe with WeeWX
 
-- Run WeeWX [directly from the command line](http://www.weewx.com/docs/usersguide.htm#Running_directly).
-This allows one to see the values in the WeeWX loop packets and archive records.
-If the values are correct, the problem is probably something in the WeeWX pipeline that runs after MQTTSubscribe.
-If they are incorrect or missing, the problem is probably related to MQTTSubscribe.
-- Query the WeeWX database. If the value is correct in the database, the problem is probably skin related.
-- If all else fails, set `debug = 1`, restart WeeWX, capture the log from startup and ask for help.
+If running as a driver follow [these instructions]($WEECTL station reconfigure --driver=user.MQTTSubscribe --no-prompt)
+to set the driver to `MQTTSubscribe`.
+
+If running as a service, follow [these](https://github.com/bellrichm/WeeWX-MQTTSubscribe#if-running-as-a-service-enable-it) to enable it.
+
+Then update WeeWX's configuration via [these instructions](https://github.com/bellrichm/WeeWX-MQTTSubscribe#update-weewx-with-mqttsubscribes-configuration).
+
 
 ## Debugging
 
