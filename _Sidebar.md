@@ -4,7 +4,7 @@
 <details open>
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Home">Getting Started</a></summary>
 
-[Prerequisites](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Getting-started#prerequisites)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Prerequisites](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Getting-started#prerequisites)<br>
 [Required MQTT information](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#required-mqtt-information)<br>
 [Required WeeWX information](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#required-weewx-information)<br>
 [Installing MQTTSubscribe](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#installing-mqttsubscribe)<br>
@@ -71,8 +71,8 @@
 <details>
 <summary>Deprecated Documentation</summary>
 
-<details>
-<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Handling-different-MQTT-message-formats">Configuring pre 1.6.0</a></summary>
+<details> &nbsp;&nbsp;&nbsp;&nbsp; 
+&nbsp;&nbsp;&nbsp;&nbsp; <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Handling-different-MQTT-message-formats">Configuring pre 1.6.0</a></summary> &nbsp;&nbsp;&nbsp;&nbsp; 
 </details>
 
 <details>
