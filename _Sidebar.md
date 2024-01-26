@@ -41,11 +41,11 @@
 </details>
 
 <details>
-<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/MQTTSubscribe-Configurator-Mode">Configurator Mode</a></summary>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configurator-Mode">Configurator Mode</a></summary>
 </details>
 
 <details>
-<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/MQTTSubscribe-Simulator-mode">Simulator Mode</a></summary>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Simulator-mode">Simulator Mode</a></summary>
 </details>
 
 <details>
