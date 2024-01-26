@@ -1,21 +1,16 @@
 <!-- markdownlint-disable first-line-heading  no-bare-urls  -->
 <!-- markdownlint-configure-file { "no-inline-html": { "allowed_elements": ["a", "details", "summary"]} } -->
 
-<details open><br>
+<details open>
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Home">Getting Started</a></summary>
 
 [Prerequisites](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Getting-started#prerequisites)<br>
-[Required MQTT information](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#required-mqtt-information)
-
-[Required WeeWX information](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#required-weewx-information)
-
-[Installing MQTTSubscribe](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#installing-mqttsubscribe)
-
-[Configuring MQTTSubscribe](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#installing-mqttsubscribe)
-
-[Running MQTTSubscribe with WeeWX](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#running-mqttsubscribe-with-weewx)
-
-[Debugging](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#running-mqttsubscribe-with-weewx)
+[Required MQTT information](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#required-mqtt-information)<br>
+[Required WeeWX information](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#required-weewx-information)<br>
+[Installing MQTTSubscribe](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#installing-mqttsubscribe)<br>
+[Configuring MQTTSubscribe](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#installing-mqttsubscribe)<br>
+[Running MQTTSubscribe with WeeWX](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#running-mqttsubscribe-with-weewx)<br>
+[Debugging](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#running-mqttsubscribe-with-weewx)<br>
 
 </details>
 
