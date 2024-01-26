@@ -116,7 +116,6 @@ If running as a service, follow [these](https://github.com/bellrichm/WeeWX-MQTTS
 
 Then update WeeWX's configuration via [these instructions](https://github.com/bellrichm/WeeWX-MQTTSubscribe#update-weewx-with-mqttsubscribes-configuration).
 
-
 ## Debugging
 
 See, [debugging](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Debugging).
