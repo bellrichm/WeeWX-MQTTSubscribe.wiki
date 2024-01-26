@@ -21,82 +21,82 @@
 </details>
 
 <details>
-<summary>Common Options</summary>
+<summary><a href="">Common Options</a></summary>
 </details>
 
 <details>
-<summary>Additional Options</summary>
+<summary><a href="">Additional Options</a></summary>
 </details>
 
 <details>
-<summary>Experimental Options</summary>
+<summary><a href="">Experimental Options</a></summary>
 </details>
 
 <details>
-<summary>Customizing units and unit groups</summary>
+<summary><a href="">Customizing units and unit groups</a></summary>
 </details>
 
 <details>
-<summary>Date/Time Processing</summary>
+<summary><a href="">Date/Time Processing</a></summary>
 </details>
 
 <details>
-<summary>Configurator Mode</summary>
+<summary><a href="">Configurator Mode</a></summary>
 </details>
 
 <details>
-<summary>Simulator Mode</summary>
+<summary><a href="">Simulator Mode</a></summary>
 </details>
 
 <details>
-<summary>Example individual Configuration</summary>
+<summary><a href="">Example individual Configuration</a></summary>
 </details>
 
 <details>
-<summary>Example json Configuration</summary>
+<summary><a href="">Example json Configuration</a></summary>
 </details>
 
 <details>
-<summary>Example keyword Configuration</summary>
+<summary><a href="">Example keyword Configuration</a></summary>
 </details>
 
 <details>
-<summary>Debugging</summary>
+<summary><a href="">Debugging</a></summary>
 </details>
 
 <details>
-<summary>Understanding The log</summary>
+<summary><a href="">Understanding The log</a></summary>
 </details>
 
 <details>
-<summary>Supporting Additional message types</summary>
+<summary><a href="">Supporting Additional message types</a></summary>
 </details>
 
 <details>
-<summary>Development Environment</summary>
+<summary><a href="">Development Environment</a></summary>
 </details>
 
 <details>
 <summary>Deprecated Documentation</summary>
 
 <details>
-<summary>Configuring pre 1.6.0</summary>
+<summary><a href="">Configuring pre 1.6.0</a></summary>
 </details>
 
 <details>
-<summary>Options Removed In 2.0.0</summary>
+<summary><a href="">Options Removed In 2.0.0</a></summary>
 </details>
 
 <details>
-<summary>Using test_mqtt.py To Check MQTT</summary>
+<summary><a href="">Using test_mqtt.py To Check MQTT</a></summary>
 </details>
 
 <details>
-<summary>Running As A driver In Standalone Mode</summary>
+<summary><a href="">Running As A driver In Standalone Mode</a></summary>
 </details>
 
 <details>
-<summary>Running As A service In Standalone Mode</summary>
+<summary><a href="">Running As A service In Standalone Mode</a></summary>
 </details>
 
 </details>
