@@ -28,9 +28,7 @@
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Additional-Options">Additional Options</a></summary>
 </details>
 
-<details>
-  <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Date-Time-processing">Date/Time Processing Options</a></summary>
-</details>
+&nbsp;<a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Date-Time-processing">Date/Time Processing Options</a>
 
 <details>
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Experimental-Options">Experimental Options</a></summary>
