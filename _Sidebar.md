@@ -1,11 +1,10 @@
 <!-- markdownlint-disable first-line-heading  no-bare-urls  -->
 <!-- markdownlint-configure-file { "no-inline-html": { "allowed_elements": ["a", "details", "summary"]} } -->
 
-<details open>
+<details open><br>
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Home">Getting Started</a></summary>
 
-[Prerequisites](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Getting-started#prerequisites)
-
+[Prerequisites](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Getting-started#prerequisites)<br>
 [Required MQTT information](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#required-mqtt-information)
 
 [Required WeeWX information](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#required-weewx-information)
