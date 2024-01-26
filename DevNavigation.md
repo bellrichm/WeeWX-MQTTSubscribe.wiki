@@ -21,55 +21,55 @@
 </details>
 
 <details>
-<summary><a href="">Common Options</a></summary>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configuring">Common Options</a></summary>
 </details>
 
 <details>
-<summary><a href="">Additional Options</a></summary>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configuring-additional-options">Additional Options</a></summary>
 </details>
 
 <details>
-<summary><a href="">Experimental Options</a></summary>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configuring-experimental-options">Experimental Options</a></summary>
 </details>
 
 <details>
-<summary><a href="">Customizing units and unit groups</a></summary>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Customizing-units-and-unit-groups">Customizing units and unit groups</a></summary>
 </details>
 
 <details>
-<summary><a href="">Date/Time Processing</a></summary>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Date-Time-processing">Date/Time Processing</a></summary>
 </details>
 
 <details>
-<summary><a href="">Configurator Mode</a></summary>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/MQTTSubscribe-Configurator-Mode">Configurator Mode</a></summary>
 </details>
 
 <details>
-<summary><a href="">Simulator Mode</a></summary>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/MQTTSubscribe-Simulator-mode">Simulator Mode</a></summary>
 </details>
 
 <details>
-<summary><a href="">Example individual Configuration</a></summary>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/individual-example">Example individual Configuration</a></summary>
 </details>
 
 <details>
-<summary><a href="">Example json Configuration</a></summary>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/json-example">Example json Configuration</a></summary>
 </details>
 
 <details>
-<summary><a href="">Example keyword Configuration</a></summary>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/keyword-example">Example keyword Configuration</a></summary>
 </details>
 
 <details>
-<summary><a href="">Debugging</a></summary>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Debugging">Debugging</a></summary>
 </details>
 
 <details>
-<summary><a href="">Understanding The log</a></summary>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log">Understanding The log</a></summary>
 </details>
 
 <details>
-<summary><a href="">Supporting Additional message types</a></summary>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Handling-different-MQTT-message-formats">Supporting Additional message types</a></summary>
 </details>
 
 <details>
@@ -80,23 +80,19 @@
 <summary>Deprecated Documentation</summary>
 
 <details>
-<summary><a href="">Configuring pre 1.6.0</a></summary>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Handling-different-MQTT-message-formats">Configuring pre 1.6.0</a></summary>
 </details>
 
 <details>
-<summary><a href="">Options Removed In 2.0.0</a></summary>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Options-removed-in-2.0.0">Options Removed In 2.0.0</a></summary>
 </details>
 
 <details>
-<summary><a href="">Using test_mqtt.py To Check MQTT</a></summary>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Using-mqtt_test.py-to-check-MQTT">Using test_mqtt.py To Check MQTT</a></summary>
 </details>
 
-<details>
-<summary><a href="">Running As A driver In Standalone Mode</a></summary>
-</details>
+&nbsp;<a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Running-as-a-driver-in-standalone-mode">Running As A driver In Standalone Mode</a>
 
-<details>
-<summary><a href="">Running As A service In Standalone Mode</a></summary>
-</details>
+&nbsp;<a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Running-as-a-service-in-standalone-mode">Running As A service In Standalone Mode</a>
 
 </details>
