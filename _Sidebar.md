@@ -21,15 +21,15 @@
 </details>
 
 <details>
-<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configuring">Common Options</a></summary>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Common-Options">Common Options</a></summary>
 </details>
 
 <details>
-<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configuring-additional-options">Additional Options</a></summary>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Additional-Options">Additional Options</a></summary>
 </details>
 
 <details>
-<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configuring-experimental-options">Experimental Options</a></summary>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Experimental-Options">Experimental Options</a></summary>
 </details>
 
 <details>
