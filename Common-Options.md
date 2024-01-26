@@ -6,6 +6,10 @@ There are three major pieces to the MQTTSubscribe configuration.
 
 This configures the MQTT connection and any necessary WeeWX options.
 
+### enable
+
+Set to `false` to disable the service. This is only used by the service. The default is `true`.
+
 ### host
 
 The MQTT server. The default is `localhost`.
@@ -13,6 +17,11 @@ The MQTT server. The default is `localhost`.
 ### keepalive
 
 Maximum period in seconds allowed between communications with the broker. The default is `60`.
+
+### log_validation_errors
+
+Controls if validation errors raise an exception (stopping WeeWX from starting) or only logged.
+The default is true.
 
 ### max_delay
 

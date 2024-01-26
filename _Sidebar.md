@@ -29,15 +29,15 @@
 </details>
 
 <details>
+  <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Date-Time-processing">Date/Time Processing Options</a></summary>
+</details>
+
+<details>
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Experimental-Options">Experimental Options</a></summary>
 </details>
 
 <details>
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Customizing-units-and-unit-groups">Customizing units and unit groups</a></summary>
-</details>
-
-<details>
-<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Date-Time-processing">Date/Time Processing</a></summary>
 </details>
 
 <details>

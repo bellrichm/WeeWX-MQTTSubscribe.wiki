@@ -21,10 +21,6 @@ When running as a service, the default is MQTTSubscribeService-xxxx.
 When running as a driver, the default is MQTTSubscribeDriver-xxxx.
 Where xxxx is a random number between 1000 and 9999.
 
-### enable
-
-Set to `false` to disable the service. This is only used by the service. The default is `true`.
-
 ### log
 
 Set to `true` to turn on MQTT logging. The default is `false`.
