@@ -36,7 +36,7 @@
 
 </details>
 
-&nbsp;&nbsp;<a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Date-Time-processing">Date/Time Processing Options</a>
+&nbsp;&nbsp;&nbsp;<a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Date-Time-processing">Date/Time Processing Options</a>
 
 <a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Experimental-Options">Experimental Options</a>
 
