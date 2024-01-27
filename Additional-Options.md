@@ -93,7 +93,7 @@ The default is `None`.
 
 The QOS level to subscribe to. The default is `0`.
 
-#### subscribe
+### subscribe
 
 Controls if an actual subscription request is made to the broker for this topic.
 The default is `True`.

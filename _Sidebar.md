@@ -20,6 +20,13 @@
 
 <details>
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Additional-Options">Additional Options</a></summary>
+
+&nbsp;&nbsp;&nbsp;&nbsp;[Main section](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Additional-Options#the-mqttsubscribedrivermqttsubscribesection-section)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[The `[[tls]]` section](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Additional-Options#the-tls-section)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[The `[[topics]]` section](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Additional-Options#the-topics-section)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[The `[[[topic-name]]]` section](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Additional-Options#for-each-topic)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[The `[[[[field-name]]]]` section](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Additional-Options#for-each-fieldname)<br>
+
 </details>
 
 &nbsp;<a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Date-Time-processing">Date/Time Processing Options</a>
