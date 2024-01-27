@@ -72,7 +72,9 @@
 &nbsp;&nbsp;&nbsp;&nbsp; <a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Handling-different-MQTT-message-formats">Configuring pre 1.6.0</a><br>
 &nbsp;&nbsp;&nbsp;&nbsp; <a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Options-removed-in-2.0.0">Options Removed In 2.0.0</a><br>
 &nbsp;&nbsp;&nbsp;&nbsp; <a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Using-mqtt_test.py-to-check-MQTT">Using test_mqtt.py To Check MQTT</a><br>
-&nbsp;&nbsp;&nbsp;&nbsp; <a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Running-as-a-driver-in-standalone-mode">Running As A driver In Standalone Mode</a><br>
-&nbsp;&nbsp;&nbsp;&nbsp; <a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Running-as-a-service-in-standalone-mode">Running As A service In Standalone Mode</a><br>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Running-as-a-driver-in-standalone-mode">Running As A driver In Standalone Mode</a><br>
+&nbsp;&nbsp;&nbsp;&nbsp;
+<a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Running-as-a-service-in-standalone-mode">Running As A service In Standalone Mode</a><br>
 
 </details>
