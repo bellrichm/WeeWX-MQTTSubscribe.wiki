@@ -21,7 +21,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[The `[[topics]]` section](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Common-Options#the-topics-section)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[The `[[[message]]]` section](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Common-Options#message)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[The `[[[topic-name]]]` section](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Common-Options#the-topic-name-sections)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[The `[[[[field-name]]]]` section](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Additional-Options#the-field-name-sections)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[The `[[[[field-name]]]]` section](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Common-Options#the-field-name-sections)<br>
 
 </details>
 
@@ -36,7 +36,7 @@
 
 </details>
 
-&nbsp;<a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Date-Time-processing">Date/Time Processing Options</a>
+&nbsp;&nbsp;<a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Date-Time-processing">Date/Time Processing Options</a>
 
 <a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Experimental-Options">Experimental Options</a>
 
