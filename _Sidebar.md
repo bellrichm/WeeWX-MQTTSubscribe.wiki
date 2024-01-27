@@ -42,10 +42,26 @@
 
 <details>
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configurator-Mode">Configurator Mode</a></summary>
+
+Environment setup
+
+Invocations
+
+Options
+
 </details>
 
 <details>
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Simulator-mode">Simulator Mode</a></summary>
+
+Environment setup
+
+invocation
+
+driver simulation options
+
+service simulation options
+
 </details>
 
 <details>

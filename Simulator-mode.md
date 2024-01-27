@@ -10,6 +10,14 @@ This serves the following purposes.
 1. The MQTTSubscribe configuration can be tested prior to updating the configuration (weewx.conf) being used by WeeWX.
 2. The MQTTSubscribe configuration can be debugged without having to update the configuration (weewx.conf) being used by WeeWX.
 
+## Environment setup
+
+## invocation
+
+## driver simulation options
+
+## service simulation options
+
 If WeeWX was installed using pip, the following is how MQTTSubscribe would be run in simulation mode.
 
 1. Activate the environment
