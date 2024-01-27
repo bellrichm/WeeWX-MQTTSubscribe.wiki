@@ -5,12 +5,12 @@
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Home">Getting Started</a></summary>
 
 &nbsp;&nbsp;&nbsp;&nbsp;[Prerequisites](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Getting-started#prerequisites)<br>
-[Required MQTT information](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#required-mqtt-information)<br>
-[Required WeeWX information](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#required-weewx-information)<br>
-[Installing MQTTSubscribe](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#installing-mqttsubscribe)<br>
-[Configuring MQTTSubscribe](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#installing-mqttsubscribe)<br>
-[Running MQTTSubscribe with WeeWX](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#running-mqttsubscribe-with-weewx)<br>
-[Debugging](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#running-mqttsubscribe-with-weewx)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Required MQTT information](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#required-mqtt-information)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Required WeeWX information](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#required-weewx-information)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Installing MQTTSubscribe](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#installing-mqttsubscribe)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Configuring MQTTSubscribe](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#installing-mqttsubscribe)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Running MQTTSubscribe with WeeWX](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#running-mqttsubscribe-with-weewx)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Debugging](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki#running-mqttsubscribe-with-weewx)<br>
 
 </details>
 
@@ -24,9 +24,7 @@
 
 &nbsp;<a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Date-Time-processing">Date/Time Processing Options</a>
 
-<details>
-<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Experimental-Options">Experimental Options</a></summary>
-</details>
+<a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Experimental-Options">Experimental Options</a>
 
 <details>
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Customizing-units-and-unit-groups">Customizing units and unit groups</a></summary>
