@@ -27,10 +27,6 @@
 <a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Experimental-Options">Experimental Options</a>
 
 <details>
-<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Customizing-units-and-unit-groups">Customizing units and unit groups</a></summary>
-</details>
-
-<details>
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configurator-Mode">Configurator Mode</a></summary>
 </details>
 
@@ -48,6 +44,10 @@
 
 <details>
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/keyword-example">Example keyword Configuration</a></summary>
+</details>
+
+<details>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Example-unit-and-unit-customization">Example unit and unit group customization</a></summary>
 </details>
 
 <details>
