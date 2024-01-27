@@ -38,6 +38,39 @@ This can be useful to ensure that archive processing regulary happens when the M
 Only used by the driver.
 The default is 0 (off).
 
+### message_callback_provider
+
+Experimental option to specify different message parsers.
+
+## The `[[topics]]` section
+
+### collect_observations = False
+
+With the exception of wind data, by default a packet is created for every MQTT message received.
+When this is true, MQTTSubscribe attempts to collect observations across messages into a packet.
+Default is False.
+
+### collect_wind_across_loops = True
+
+By default wind data is collected together across generation of loop packets.
+Setting to false results in the data only being collected together within a loop packet.
+Default is True.
+
+### single_queue = False
+
+With the exception of wind data, by default a queue is created for every MQTT topic.
+When this is true, MQTTSubsribe uses a single queue for all non wind data.
+This is useful when 'collect_observations = True'.
+Default is False.
+
+### The `[[[topic-name]]]` sections
+
+#### topic_tail_is_fieldname = False
+
+When true, the last segment of the topic is used as the fieldname.
+Only used for individual payloads.
+Default is False.
+
 ## The `[[weewx]]` section
 
 Used to configure additional observations and units for WeeWX to use.

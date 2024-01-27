@@ -61,6 +61,12 @@ The version of the SSL/TLS protocol to be used. Valid values are,`sslv2`, `sslv2
 
 This has the the MQTT topics that are to be subscribed to along with options used to control processing of the
 
+### callback_config_name
+
+The name of the MQTT on_message callback configuration section.
+This should only be changed if a topic named ‘message’ is being subscribed to.
+Default is 'message'.
+
 ### datetime_format
 
 The formatting string for converting a timestamp to an epoch datetime.
@@ -86,42 +92,22 @@ The default is `None`.
 
 The QOS level to subscribe to. The default is `0`.
 
+#### subscribe
+
+Controls if an actual subscription request is made to the broker for this topic.
+The default is `True`.
+
 ### use_server_datetime
 
 When `true`, even if the payload has a dateTime field, ignore it and use the server’s datetime. The default is `false`.
 
-### use_topic_as_fieldname
-
-This is purely a convenience option that can be used with payloads of type ‘individual’ to flatten the configuration.
-Configuring a field in a ‘individual’ payload (the topic is the fieldname and the value is the message) would look something like this.
-
-```
-[[topics]]
-  [[[weather/rain]]]
-    [[[[weather/rain]]]]
-      name = rain
-      contains_total = true
-```
-
-Leveraging the use_topic_as_fieldname, we can now write it like this.
-
-```
-[[topics]]
-  use_topic_as_fieldname = true
-  [[[weather/rain]]]
-    name = rain
-    contains_total = true
-```
-
-Either method is valid. The default setting is ‘false’.
-
 ### For each `[[[topic]]]`
 
-#### collect_wind_across_loops
+### callback_config_name
 
-By default wind data is collected together across generation of loop packets.
-Setting to false results in the data only being collected together within a loop packet.
-The default is `True`.
+The name of the MQTT on_message callback configuration section.
+This should only be changed if a topic named ‘message’ is being subscribed to.
+Overrides the value set for all [[topics]].
 
 #### msg_id_field
 
@@ -240,6 +226,10 @@ The units for this field.
 This is useful if this field's units differ from the topic's unit_system's units.
 For valid values see, [http://www.weewx.com/docs/customizing.htm#units](http://www.weewx.com/docs/customizing.htm#units)
 The default is not set.
+
+### use_server_datetime
+
+When `true`, even if the payload has a dateTime field, ignore it and use the server’s datetime. The default is `false`.
 
 #### `[[[[[subfields]]]]]`
 

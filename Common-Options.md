@@ -53,6 +53,10 @@ This has the the MQTT topics that are to be subscribed to along with options use
 Most of the options control if the message should be ignored due to its timestamp.
 See the [Date Time Processing](Date-Time-processing.md) page for a detailed explanation of these.
 
+### ignore
+
+Set to `true` if the field should be ignored. The default is `false`.
+
 ### unit_system
 
 used to set the unit system. The default is `US`.
@@ -61,7 +65,6 @@ used to set the unit system. The default is `US`.
 
 This contains the information necessary to parse the MQTT message into a WeeWX name/value dictionary.
 Out of the box MQTTSubscribe supports JSON formatted messages, name=value format, or a topic for each individual data element.
-Replaces the `[[message_callback]]` section.
 
 #### flatten_delimiter
 
@@ -82,6 +85,14 @@ Selects the parser to use. valid values are, `json`, `keyword`, or `individual`.
 ### The `[[[topic-name]]]` sections
 
 Each topic to subscribe to has its own section that is the name of the topic to subscribe to.
+
+#### ignore
+
+Set to `true` if the field should be ignored. The default is `false`.
+
+### The `[[[[message]]]]` sections
+
+TODO - overrides the default, add link
 
 ### The `[[[[field-name]]]]` sections
 
@@ -111,10 +122,6 @@ The WeeWX name.
 To be used in conjunction with `contains_total`.
 
 Set to `true` if the incoming cumulative value can wrap around (yearly rain for example). The default is `false`.
-
-## The `[[message_callback]]` section
-
-Deprecated, use [[topics]][[[message]]]
 
 ## Additional information
 
