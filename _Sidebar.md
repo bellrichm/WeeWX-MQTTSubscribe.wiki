@@ -1,5 +1,5 @@
 <!-- markdownlint-disable first-line-heading  no-bare-urls  -->
-<!-- markdownlint-configure-file { "no-inline-html": { "allowed_elements": ["a", "details", "summary"]} } -->
+<!-- markdownlint-configure-file { "no-inline-html": { "allowed_elements": ["a", "br", "details", "summary"]} } -->
 
 <details open>
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Home">Getting Started</a></summary>
@@ -69,8 +69,9 @@
 <details>
 <summary>Deprecated Documentation</summary>
 
-<details> &nbsp;&nbsp;&nbsp;&nbsp; 
-&nbsp;&nbsp;&nbsp;&nbsp; <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Handling-different-MQTT-message-formats">Configuring pre 1.6.0</a></summary> &nbsp;&nbsp;&nbsp;&nbsp; 
+<details><summary>
+<a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Handling-different-MQTT-message-formats">Configuring pre 1.6.0</a>
+</summary>
 </details>
 
 <details>

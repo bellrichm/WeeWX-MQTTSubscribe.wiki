@@ -1,3 +1,4 @@
+<!-- markdownlint-disable no-duplicate-heading  -->
 # Configuring additional options
 
 ## The `[MQTTSubscribeDriver]/[MQTTSubscribeSection]` section

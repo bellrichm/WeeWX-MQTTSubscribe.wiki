@@ -1,3 +1,4 @@
+<!-- markdownlint-disable no-duplicate-heading  -->
 # Introduction to configuring MQTTSubscribe
 
 There are three major pieces to the MQTTSubscribe configuration.
