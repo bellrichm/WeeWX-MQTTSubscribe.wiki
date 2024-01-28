@@ -15,12 +15,9 @@ Because there are multiple methods to install [WeeWX V5](https://weewx.com/docs/
 [See](https://weewx.com/docs/5.0/usersguide/where/) for the definitive information.
 The following symbolic names are used to define the various locations:
 
-* *$WEEWX_REPO*  - For git 'installs', the location of the repository (This is not typically in the WEEWX documentation)
-* *$WEEWX_ROOT*  - WeeWX root directory
 * *$BIN_ROOT*    - Executables
 * *$USER_ROOT*   - User directory
 * *$CONFIG_FILE* - The WeeWX configuration file (This is not typically in the WEEWX documentation)
-* *$WEECTL*      - The `weectl` program (This is not typically in the WEEWX documentation)
 
 The notation vX.Y.Z designates the version of MQTTSubscribe being installed.
 
@@ -57,12 +54,15 @@ DOWNLOAD_DIR=/tmp
 BIN_ROOT=/home/weewx/bin
 USER_ROOT=/home/weewx/bin/user
 CONFIG_FILE=/home/weewx/weewx.conf
+
+DOWNLOAD_DIR=/tmp
+
 ```
 
 ## Install MQTTSubscribe
 
 ```
-$BIN_ROOT/wee_extension --install=Downloads/WeeWX-MQTTSubscribe-master.zip
+$BIN_ROOT/wee_extension --install=$DOWNLOAD_DIR/WeeWX-MQTTSubscribe-master.zip
 ```
 
 **Note:** For package installs, the above command needs to be prefixed with `sudo` (sudo $BIN_ROOT/wee_extension ...)
@@ -92,11 +92,11 @@ Note, MQTTSubscribeDriver can also be configured and weewx.conf updated interact
 2. Validate and test the `mqttsubscribe.template.conf` file
 
     ```
-    PYTHONPATH=$BIN_ROOT python3 $USER_ROOT/MQTTSubscribe.py configure driver --validate --conf mqttsubscribe.template.conf
+    PYTHONPATH=$BIN_ROOT python3 $USER_ROOT/MQTTSubscribe.py configure $RUN_MODE --validate --conf mqttsubscribe.template.conf
     ```
 
     ```
-    PYTHONPATH=$BIN_ROOT python3 $USER_ROOT/MQTTSubscribe.py simulate driver --conf mqttsubscribe.template.conf
+    PYTHONPATH=$BIN_ROOT python3 $USER_ROOT/MQTTSubscribe.py simulate $RUN_MODE --conf mqttsubscribe.template.conf
     ```
     
   Additional information on running MQTTSubscribe in configuration mode can be found at this [wiki page](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/MQTTSubscribe-Configurator-Mode).
@@ -114,7 +114,7 @@ python3 $BIN_ROOT/wee_config --reconfigure --driver=user.MQTTSubscribe --no-prom
 ## Update WeeWX with MQTTSubscribe's configuration
 
 ```
-sudo PYTHONPATH=$BIN_ROOT python3 $USER_ROOT/MQTTSubscribe.py configure driver --replace-with mqttsubscribe.template.conf --conf $CONFIG_FILE
+sudo PYTHONPATH=$BIN_ROOT python3 $USER_ROOT/MQTTSubscribe.py configure $RUN_MODE --replace-with mqttsubscribe.template.conf --conf $CONFIG_FILE
 ```
 
 **Note:** For package installs, the above command needs to be prefixed with `sudo` (sudo PYTHONPATH=$BIN_ROOT python3 ...)
