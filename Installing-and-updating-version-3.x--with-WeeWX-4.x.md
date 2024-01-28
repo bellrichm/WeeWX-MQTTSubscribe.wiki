@@ -104,7 +104,7 @@ Note, MQTTSubscribeDriver can also be configured and weewx.conf updated interact
 ## If running as a driver, set driver to MQTTSubcribe
 
 ```
-python3 $BIN_ROOT/wee_config --reconfigure --driver=user.MQTTSubscribe --no-prompt
+$BIN_ROOT/wee_config --reconfigure --driver=user.MQTTSubscribe --no-prompt
 ```
 
 **Note:** For package installs, the above command needs to be prefixed with `sudo` (sudo $BIN_ROOT/wee_config ...)
