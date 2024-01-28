@@ -7,161 +7,71 @@ It also provides functions to validate and test the vonfiguration without having
 
 ## Environment setup
 
-## Invocations
+### Set the mode that MQTTSubscribe will be running in
+
+If running as a driver,
+
+```
+RUN_MODE=driver
+```
+
+If running as a service,
+
+```
+RUN_MODE=service
+```
+
+### For pip and git installs - activate the environment
+
+```
+source ~/weewx-venv/bin/activate
+```
+
+### Set the file locations
+
+#### For pip installs
+
+```
+WEEWX_ROOT=~/weewx-data
+export USER_ROOT=$WEEWX_ROOT/bin/user
+CONFIG_FILE=$WEEWX_ROOT/weewx.conf
+WEECTL=weectl
+```
+
+#### For package installs
+
+```
+WEEWX_ROOT=/etc/weewx/
+export BIN_ROOT=/usr/share/weewx/
+export USER_ROOT=$WEEWX_ROOT/bin/user
+CONFIG_FILE=$WEEWX_ROOT/weewx.conf
+WEECTL=weectl
+```
+
+#### For git 'installs'
+
+```
+WEEWX_REPO=~/weewx
+WEEWX_ROOT=~/weewx-data
+export BIN_ROOT=$WEEWX_REPO/src
+export USER_ROOT=$WEEWX_ROOT/bin/user
+CONFIG_FILE=$WEEWX_ROOT/weewx.conf
+WEECTL=$WEEWX_REPO/bin/weectl
+```
+
+## Invocation
+
+    ```
+    python3 $USER_ROOT/MQTTSubscribe.py configure $RUN_MODE --help 
+    ```
 
 ## Options
 
-If WeeWX was installed using pip, the following is how MQTTSubscribe would be run to perform configuration functions.
-
-1. Activate the environment
-
-    ```
-    source ~/weewx-venv/bin/activate
-    ```
-
-2. Set the file locations
-
-    Adjust these as necessary.
-
-    ```
-    BIN_DIR=~/weewx-data/bin
-    CONFIG_FILE=~/weewx-data/weewx.conf
-    USER_DIR=~/weewx-data/bin/user
-    USERBIN_DIR=~/weewx-data/bin
-    ```
-
-3. Invoke MQTTSubscribe
-
-    a. As a driver
-
-        ```
-        python3 $USER_DIR/MQTTSubscribe.py configure driver --help 
-        ```
-    b. As a service
-
-        ```
-        python3 $USER_DIR/MQTTSubscribe.py configure service --help
-        ```
-
-If WeeWX was installed using the package method, the following is how MQTTSubscribe would be run to perform configuration functions.
-
-1. Set the file locations
-
-    Adjust these as necessary.
-
-    ```
-    BIN_DIR=/usr/share/weewx
-    CONFIG_FILE=/etc/weewx/weewx.conf
-    USER_DIR=/etc/weewx/bin/user
-    USERBIN_DIR=/etc/weewx/bin
-    ```
-
-2. Invoke MQTTSubscribe
-
-    a. As a driver
-
-        ```
-        PYTHONPATH=$BIN_DIR python3 $USER_DIR/MQTTSubscribe.py configure driver --help
-        ```
-
-    b. As a service
-
-        ```
-        PYTHONPATH=$BIN_DIR python3 $USER_DIR/MQTTSubscribe.py configure service --help
-        ```
-
-## Create an example/template MQTTSubscribe configuration
-
-### --create-example CREATE_EXAMPLE
-
-Create an example MQTTSubscribe vonfiguration.
-The CREATE_EXAMPLE file can be used as a starting point for configuring MQTTSubscribe.
-
-## Configuring MQTTSubscribe
-
-### --conf CONFIG_FILE
-
-The MQTTSubscribe configuration to use. This file must contain a `MQTTSubscribeDriver` or `MQTTSubscribeService` section.
-All other sections are not necessary and are ignored.
-This is a required option.
-
-### --validate
-
-Validate the configuration file, CONFIG_FILE.
-  
-### --export EXPORT
-
-Export the `MQTTSubscribDriver` or `MQTTSubscribeService` of CONFIG_FILE to the file, EXPORT.
-
-### --remove
-
-Removes the `MQTTSubscribDriver` or `MQTTSubscribeService` from CONFIG_FILE.
-
-### --replace-with REPLACE_WITH
-
-The MQTTSubscribe configuration in the file REPLACE_WITH will be added to the configuration in CONFIG_FILE.
-For example, if the configuration in CONFIG_FILE is
-
-```
-[[topic]]
-    [[[field-1]]]
-        name = rename-1a
-    [[[field-2]]]
-```
-
-And the configuration in REPLACE_WITH is
-
-```
-[[topic]]
-    [[[field-1]]]
-        name = rename-1b
-    [[[field-3]]]
-```
-
-The resulting configuration will be
-
-```
-[[topic]]
-    [[[field-1]]]
-        name = rename-1b
-    [[[field-3]]]
-```
-
-### --update-from UPDATE_FROM
-  
-The MQTTSubscribe configuration in the file UPDATE_FROM will update and add to the configuration in CONFIG_FILE.
-For example, if the configuration in CONFIG_FILE is
-
-```
-[[topic]]
-    [[[field-1]]]
-        name = rename-1a
-    [[[field-2]]]
-```
-
-And the configuration in UPDATE_FROM is
-
-```
-[[topic]]
-    [[[field-1]]]
-        name = rename-1b
-    [[[field-3]]]
-```
-
-The resulting configuration will be
-
-```
-[[topic]]
-    [[[field-1]]]
-        name = rename-1b
-    [[[field-2]]]
-    [[[field-3]]]
-```
-  
 ### --add-from ADD_FROM
 
-The MQTTSubscribe configuration in the file ADD_FROM will be added to (but not update) the configuration in CONFIG_FILE.
-For example, if the configuration in CONFIG_FILE is
+The configuration that will and add to (but not update existing settings) the configuration specified with --conf.
+
+For example, the configuration specified with --conf is:
 
 ```
 [[topic]]
@@ -188,22 +98,94 @@ The resulting configuration will be
     [[[field-2]]]
     [[[field-3]]]
 ```
-  
-### --print-configspec PRINT_CONFIGSPEC
 
-Write the configspec to the file PRINT_CONFIGSPEC.
-The configspec file is used to generate the example file and validate configuration.
-This one way to see all the valid options in one place.
+## --conf CONF
 
-### --no-backup
+The WeeWX configuration file. Typically weewx.conf.
 
-When updating the WeeWX configuration, CONFIG_FILE, do not back it up.
-  
-### --output OUTPUT
+## --export EXPORT_CONF
 
-Instead of updating the WeeWX configuration, CONFIG-FILE, write it to the file, OUTPUT.
+Export the configuration in EXPORT_CONF.
 
-### --enable ENABLE
+## --no-backup
 
-Enable/Disable the service.
-coming soon
+When updating the configuration specified with --conf, do not back it up.
+
+## --output OUTPUT
+
+Instead of updating the WeeWX configuration the configuration specified with --conf write it to OUTPUT.
+
+## --print-configspec PRINT_CONFIGSPEC
+
+Write the configspec to a file.
+
+## --replace-with REPLACE_WITH
+
+The configuration that will replace the configuration specified with --conf.
+
+For example, if the configuration specified with --conf is:
+
+```
+[[topic]]
+    [[[field-1]]]
+        name = rename-1a
+    [[[field-2]]]
+```
+
+And the configuration in REPLACE_WITH is
+
+```
+[[topic]]
+    [[[field-1]]]
+        name = rename-1b
+    [[[field-3]]]
+```
+
+The resulting configuration will be
+
+```
+[[topic]]
+    [[[field-1]]]
+        name = rename-1b
+    [[[field-3]]]
+```
+
+## --remove
+
+Remove the configuration from the configuration specified with --conf.
+
+## --update-from UPDATE_FROM
+
+The configuration that will update and add to the configuration specified with --conf.
+
+For example, if the configuration specified with --conf is:
+
+```
+[[topic]]
+    [[[field-1]]]
+        name = rename-1a
+    [[[field-2]]]
+```
+
+And the configuration in UPDATE_FROM is
+
+```
+[[topic]]
+    [[[field-1]]]
+        name = rename-1b
+    [[[field-3]]]
+```
+
+The resulting configuration will be
+
+```
+[[topic]]
+    [[[field-1]]]
+        name = rename-1b
+    [[[field-2]]]
+    [[[field-3]]]
+```
+
+## --validate
+
+Validate the configuration specified with --conf.
