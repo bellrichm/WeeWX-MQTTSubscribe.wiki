@@ -60,7 +60,7 @@ DOWNLOAD_DIR=/tmp
 ## Install MQTTSubscribe
 
 ```
-$BIN_ROOT/wee_extension --install=$DOWNLOAD_DIR/WeeWX-MQTTSubscribe-master.zip
+$BIN_ROOT/wee_extension --install=$DOWNLOAD_DIR/vX.Y.Z.tar.gz
 ```
 
 **Note:** For package installs, the above command needs to be prefixed with `sudo` (sudo $BIN_ROOT/wee_extension ...)
@@ -68,7 +68,7 @@ $BIN_ROOT/wee_extension --install=$DOWNLOAD_DIR/WeeWX-MQTTSubscribe-master.zip
 ## Create an example configuration
 
 ```
-PYTHONPATH=$BIN_ROOT python3 $USER_ROOT/MQTTSubscribe.py configure --create-example  mqttsubscribe.template.conf
+PYTHONPATH=$BIN_ROOT python3 $USER_ROOT/MQTTSubscribe.py configure --create-example mqttsubscribe.template.conf
 ```
 
 ### Configure MQTTSubscribe
