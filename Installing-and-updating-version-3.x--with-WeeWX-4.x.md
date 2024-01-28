@@ -112,7 +112,7 @@ python3 $BIN_ROOT/wee_config --reconfigure --driver=user.MQTTSubscribe --no-prom
 ## Update WeeWX with MQTTSubscribe's configuration
 
 ```
-sudo PYTHONPATH=$BIN_ROOT python3 $USER_ROOT/MQTTSubscribe.py configure $RUN_MODE --replace-with mqttsubscribe.template.conf --conf $CONFIG_FILE
+PYTHONPATH=$BIN_ROOT python3 $USER_ROOT/MQTTSubscribe.py configure $RUN_MODE --replace-with mqttsubscribe.template.conf --conf $CONFIG_FILE
 ```
 
 **Note:** For package installs, the above command needs to be prefixed with `sudo` (sudo PYTHONPATH=$BIN_ROOT python3 ...)
