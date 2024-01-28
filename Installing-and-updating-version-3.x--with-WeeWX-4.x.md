@@ -55,7 +55,6 @@ BIN_ROOT=/home/weewx/bin
 USER_ROOT=/home/weewx/bin/user
 CONFIG_FILE=/home/weewx/weewx.conf
 DOWNLOAD_DIR=/tmp
-
 ```
 
 ## Install MQTTSubscribe
