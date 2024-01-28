@@ -22,7 +22,7 @@ This resulted in different test results and therefore technically MQTTSubscribe 
     ```
     BIN_DIR=/usr/share/weewx
     CONFIG_FILE=/etc/weewx/weewx.conf
-    DOWNLOAD_DIR =/tmp
+    DOWNLOAD_DIR=/tmp
     USER_DIR=/usr/share/weewx/user
     USERBIN_DIR=/usr/share/weewx
     ```
@@ -125,7 +125,7 @@ wee_config reconfigure --driver=user.MQTTSubscribe --no-prompt
     ```
     BIN_DIR=/home/weewx/bin
     CONFIG_FILE=/home/weewx/weewx.conf
-    DOWNLOAD_DIR = /tmp
+    DOWNLOAD_DIR=/tmp
     USER_DIR=/home/weewx/bin/user
     USERBIN_DIR=/home/weewx/bin
     ```
