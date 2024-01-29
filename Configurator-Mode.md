@@ -186,6 +186,10 @@ The resulting configuration will be
     [[[field-3]]]
 ```
 
+## --top-level
+
+Use the complete input configuration as the MQTTSubscribeDriver/MQTTSubscribeService configuration section.
+
 ## --validate
 
 Validate the configuration specified with --conf.
