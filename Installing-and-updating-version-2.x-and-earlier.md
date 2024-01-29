@@ -198,4 +198,7 @@ For example,
 nano $CONFIG_FILE
 ```
 
+**Note:** For package installs, the above commands needs to be prefixed with `sudo`.
+
+
 ### Restart WeeWX
