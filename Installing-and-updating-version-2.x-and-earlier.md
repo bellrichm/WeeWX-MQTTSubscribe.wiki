@@ -41,6 +41,7 @@ source ~/weewx-venv/bin/activate
 WEEWX_ROOT=~/weewx-data
 export USER_ROOT=$WEEWX_ROOT/bin/user
 CONFIG_FILE=$WEEWX_ROOT/weewx.conf
+DOWNLOAD_DIR=/tmp
 WEECTL=weectl
 ```
 
@@ -51,6 +52,7 @@ WEEWX_ROOT=/etc/weewx/
 export BIN_ROOT=/usr/share/weewx/
 export USER_ROOT=$WEEWX_ROOT/bin/user
 CONFIG_FILE=$WEEWX_ROOT/weewx.conf
+DOWNLOAD_DIR=/tmp
 WEECTL=weectl
 ```
 
@@ -62,6 +64,7 @@ WEEWX_ROOT=~/weewx-data
 export BIN_ROOT=$WEEWX_REPO/src
 export USER_ROOT=$WEEWX_ROOT/bin/user
 CONFIG_FILE=$WEEWX_ROOT/weewx.conf
+DOWNLOAD_DIR=/tmp
 WEECTL=$WEEWX_REPO/bin/weectl
 ```
 
