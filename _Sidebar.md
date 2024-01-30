@@ -64,9 +64,7 @@ service simulation options
 
 </details>
 
-<details>
-<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/individual-example">Example individual Configuration</a></summary>
-</details>
+<a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/individual-example">Example individual Configuration</a>
 
 <details>
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/json-example">Example json Configuration</a></summary>

@@ -1,13 +1,38 @@
 # individual examples
 
-If the value `1` is published to a topic of `topic/id`,
-and the value `26.7` is published to a topic of `topic/temp1`,
-and the value `80` is published to a topic of `topic/outTemp`.
+In this example there are 3 topics, `topic/id`, `topic/temp1`, and `topic/outTemp`.
 
-Then the configuration would look something like this.
+1. On `topic/id`, a single value is published.
+It is desired to ignore this data.
+This is easily accomplished by not configuring this topic.
+
+2. On `topic/temp1`, a temperature is published.
+This tempurature is measured in Celsius.
+This value should be stored in the WeeWX field `extraTemp1`.
+
+3. On `topic/outTemp`, a temperature is published.
+This temperature is measured in Fahrenheit.
+This value should be stored in the WeeWX field `outTemp`.
+
+The configuration below accomplishes this.
+This example leverages MQTTSubscribe's default values.
+To see a more complete template see,
+[https://github.com/bellrichm/WeeWX-MQTTSubscribe/blob/master/mqttsubscribe.example.conf](https://github.com/bellrichm/WeeWX-MQTTSubscribe/blob/master/mqttsubscribe.example.conf).
+
+[Common options](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Common-Options)
+is a reference of the most common options.
 
 ```
-[MQTTSubscribeService] or [MQTTSubscribeDriver]
+[MQTTSubscribeService or MQTTSubscribeDriver]
+    # The driver to use.
+    # Only used by the driver.
+    driver = user.MQTTSubscribe
+    
+    # Turn the service on and off.
+    # Default is true.
+    # Only used by the service.
+    enable = true
+
     # The MQTT server.
     # Default is: localhost
     host = localhost
@@ -16,64 +41,24 @@ Then the configuration would look something like this.
     # Default is: 1883
     port = 1883
 
-    # Maximum period in seconds allowed between communications with the broker.
-    # Default is: 60
-    keepalive = 60
-
-    # username for broker authentication.
-    # Default is: None
-    username = None
-
-    # password for broker authentication.
-    # Default is: None
-    password = None
-
-    # Configuration for the message callback.
-    [[message_callback]]
-        # The format of the MQTT payload.
-        # Currently support: individual, json, keyword
-        # Must be specified.
-        type = individual
-
     [[topics]]
-        # Units for MQTT payloads without unit value.
-        # Valid values: US, METRIC, METRICWX
-        # For more information see, http://weewx.com/docs/customizing.htm#units
-        # Default is US
-        unit_system = US
+        # Configuration for the message callback.
+        [[[message]]]
+            # The format of the MQTT payload.
+            # Currently support: individual, json, keyword
+            # Must be specified.
+            type = keyword
 
-        # When true, the fieldname is set to the topic and therefore [[[[fieldname]]]] cannot be used.
-        # This allows the [[[[fieldname]]]] configuration to be specified directly under the [[[topic]]].
-        # Default is False.
-        use_topic_as_fieldname = True
-
-        # The first topic to subscribe to. 
         [[[topic/temp1]]]
             # The WeeWX name.
-            # Default is the name from MQTT.
+            # Default is the section value/name.
             name = extraTemp1
-
-            # True if the incoming data should not be processed into WeeWX.
-            # Valid values: True, False
-            # Default is False
-            ignore = False
-
-            # True if the incoming data is cumulative.
-            # Valid values: True, False
-            # Default is False
-            contains_total = False
-
-            # The conversion type necessary for WeeWX compatibility
-            # Valid values: bool, float, int, none
-            # Default is float
-            conversion_type = float
 
             # The units of the incoming data.
             # Useful if this field's units differ from the topic's unit_system's units.
             # Valid values: see, http://www.weewx.com/docs/customizing.htm#units
             # Default is not set
-            units = degree_C             
+            units = degree_C
 
-        # The second topic to subscribe to
         [[[topic/outTemp]]]
 ```
