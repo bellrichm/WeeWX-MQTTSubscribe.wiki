@@ -43,24 +43,19 @@
 <details>
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configurator-Mode">Configurator Mode</a></summary>
 
-[Environment setup](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configurator-Mode#configure-mqttsubscribe)
-
-[Invocation](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configurator-Mode#invocation)
-
-[(Options)](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configurator-Mode#options)
+&nbsp;&nbsp;&nbsp;&nbsp;[Environment setup](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configurator-Mode#configure-mqttsubscribe)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Invocation](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configurator-Mode#invocation)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[(Options)](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configurator-Mode#options)<br>
 
 </details>
 
 <details>
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Simulator-mode">Simulator Mode</a></summary>
 
-[Environment setup](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Simulator-mode#environment-setup)
-
-[Invocation](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Simulator-mode#invocation)
-
-[driver simulation options](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Simulator-mode#driver-simulation-options)
-
-[service simulation options](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Simulator-mode#service-simulation-options)
+&nbsp;&nbsp;&nbsp;&nbsp;[Environment setup](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Simulator-mode#environment-setup)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Invocation](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Simulator-mode#invocation)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[driver simulation options](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Simulator-mode#driver-simulation-options)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[service simulation options](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Simulator-mode#service-simulation-options)<br>
 
 </details>
 
