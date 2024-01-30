@@ -45,7 +45,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;[Environment setup](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configurator-Mode#configure-mqttsubscribe)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Invocation](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configurator-Mode#invocation)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[(Options)](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configurator-Mode#options)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Options](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configurator-Mode#options)<br>
 
 </details>
 
