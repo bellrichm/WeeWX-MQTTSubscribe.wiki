@@ -72,68 +72,68 @@ python3 $USER_ROOT/MQTTSubscribe.py simulate $RUN_MODE --help
 
 ## driver simulation options
 
-## --archive-delay ARCHIVE_DELAY
+### --archive-delay ARCHIVE_DELAY
 
 The simulated archive delay in seconds.
 
-## --archive-interval ARCHIVE_INTERVAL
+### --archive-interval ARCHIVE_INTERVAL
 
 The simulated archive interval in seconds.
 
-## --binding {archive,loop}
+### --binding {archive,loop}
 
 The type of binding.
 
-## --conf CONF
+### --conf CONF
 
 The WeeWX configuration file. Typicall weewx.conf.
 
-## --console
+### --console
 
 Log to console in addition to syslog.
   
-## --log-file LOG_FILE
+### --log-file LOG_FILE
 
-4Log to specified file.
+Log to specified file.
 
-## --records RECORD_COUNT
+### --records RECORD_COUNT
 
 The number of archive records to create.
   
-## --verbose
+### --verbose
 
 Log extra output (debug=1).  
 
 ## service simulation options
 
-## --binding {archive,loop}
+### --binding {archive,loop}
 
 The type of binding.
 
-## --conf CONF
+### --conf CONF
 
 The WeeWX configuration file. Typically weewx.conf.
   
-## --console
+### --console
 
 Log to console in addition to syslog.
 
-## --frequency FREQUENCY
+### --frequency FREQUENCY
 
 The frequency that the simulated loop packets/archive records arrive.
 
-## --log-file LOG_FILE
+### --log-file LOG_FILE
 
 Log to specified file.
 
-## --records RECORD_COUNT
+### --records RECORD_COUNT
 
 The number of archive records to create.
   
-## --units {US,METRIC,METRICWX}
+### --units {US,METRIC,METRICWX}
 
 The default units if not in MQTT payload.
 
-## --verbose
+### --verbose
 
 Log extra output (debug=1).

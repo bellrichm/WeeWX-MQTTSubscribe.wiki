@@ -43,24 +43,24 @@
 <details>
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configurator-Mode">Configurator Mode</a></summary>
 
-Environment setup
+[Environment setup](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configurator-Mode#configure-mqttsubscribe)
 
-Invocations
+[Invocation](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configurator-Mode#invocation)
 
-Options
+[(Options)](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Configurator-Mode#options)
 
 </details>
 
 <details>
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Simulator-mode">Simulator Mode</a></summary>
 
-Environment setup
+[Environment setup](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Simulator-mode#environment-setup)
 
-invocation
+[Invocation](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Simulator-mode#invocation)
 
-driver simulation options
+[driver simulation options](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Simulator-mode#driver-simulation-options)
 
-service simulation options
+[service simulation options](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Simulator-mode#service-simulation-options)
 
 </details>
 
