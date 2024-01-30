@@ -1,6 +1,6 @@
 # json examples
 
-## Simple json payload
+## Simple json message
 
 If the following is published to a topic of `first/topic`.
 
@@ -96,7 +96,7 @@ Then the configuration would look something like this.
         [[[second/topic]]]
 ```
 
-## Nested json
+## 'Nested' json message
 
 If the following is published to a topic of `first/topic`.
 
@@ -178,7 +178,7 @@ Then the configuration would look something like this.
                 name = windGustDir                           
 ```
 
-## Complex json
+## json message with arrays
 
 If the following is published to a topic of `first/topic`.
 

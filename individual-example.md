@@ -2,7 +2,7 @@
 
 In this example there are 3 topics, `topic/id`, `topic/temp1`, and `topic/outTemp`.
 
-1. On `topic/id`, a single value is published in tne message.
+1. On `topic/id`, a single value is published in the message.
 It is desired to ignore this data.
 This is easily accomplished by not configuring this topic.
 
@@ -10,7 +10,7 @@ This is easily accomplished by not configuring this topic.
 This tempurature is measured in Celsius, but needs to stored as Farenheit.
 This value should be stored in the WeeWX field `extraTemp1`.
 
-3. On `topic/outTemp`, a temperature is published in the meesahe.
+3. On `topic/outTemp`, a temperature is published in the message.
 This temperature is measured in Fahrenheit, the unit of measurement it should be saved as.
 This value should be stored in the WeeWX field `outTemp`.
 
