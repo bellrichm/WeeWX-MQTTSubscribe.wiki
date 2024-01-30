@@ -178,7 +178,7 @@ Then the configuration would look something like this.
                 name = windGustDir                           
 ```
 
-## json message with arrays
+## json message with array
 
 If the following is published to a topic of `first/topic`.
 

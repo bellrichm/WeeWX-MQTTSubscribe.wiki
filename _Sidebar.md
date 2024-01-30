@@ -68,6 +68,11 @@ service simulation options
 
 <details>
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/json-example">Example json Configuration</a></summary>
+
+&nbsp;&nbsp;&nbsp;&nbsp;[Simple json message](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/json-example#json-examples)
+&nbsp;&nbsp;&nbsp;&nbsp;['Nested' json message](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/json-example#nested-json-message)
+&nbsp;&nbsp;&nbsp;&nbsp;[json message with array](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/json-example#json-message-with-arrays)
+
 </details>
 
 <a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/keyword-example">Example keyword Configuration</a><br>
