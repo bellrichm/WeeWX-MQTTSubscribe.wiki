@@ -70,7 +70,7 @@ service simulation options
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/json-example">Example json Configuration</a></summary>
 </details>
 
-><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/keyword-example">Example keyword Configuration</a><br>
+<a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/keyword-example">Example keyword Configuration</a><br>
 
 <a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Example-unit-and-unit-customization">Example unit and unit group customization</a><br>
 
