@@ -71,7 +71,7 @@ service simulation options
 
 &nbsp;&nbsp;&nbsp;&nbsp;[Simple json message](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/json-example#json-examples)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;['Nested' json message](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/json-example#nested-json-message)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[json message with array](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/json-example#json-message-with-arrays)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[json message with array](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/json-example#json-message-with-array)<br>
 
 </details>
 
