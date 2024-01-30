@@ -2,16 +2,16 @@
 
 In this example there are 3 topics, `topic/id`, `topic/temp1`, and `topic/outTemp`.
 
-1. On `topic/id`, a single value is published.
+1. On `topic/id`, a single value is published in tne message.
 It is desired to ignore this data.
 This is easily accomplished by not configuring this topic.
 
-2. On `topic/temp1`, a temperature is published.
-This tempurature is measured in Celsius.
+2. On `topic/temp1`, a temperature is published in the message.
+This tempurature is measured in Celsius, but needs to stored as Farenheit.
 This value should be stored in the WeeWX field `extraTemp1`.
 
-3. On `topic/outTemp`, a temperature is published.
-This temperature is measured in Fahrenheit.
+3. On `topic/outTemp`, a temperature is published in the meesahe.
+This temperature is measured in Fahrenheit, the unit of measurement it should be saved as.
 This value should be stored in the WeeWX field `outTemp`.
 
 The configuration below accomplishes this.
@@ -47,11 +47,11 @@ is a reference of the most common options.
             # The format of the MQTT payload.
             # Currently support: individual, json, keyword
             # Must be specified.
-            type = keyword
+            type = individual
 
         [[[topic/temp1]]]
             # The WeeWX name.
-            # Default is the section value/name.
+            # Default is the name from MQTT.
             name = extraTemp1
 
             # The units of the incoming data.

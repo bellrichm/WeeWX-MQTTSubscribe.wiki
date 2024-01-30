@@ -1,23 +1,45 @@
 # keyword examples
 
-If the following is published to a topic of `first/topic`.
+In this example there are 2 topics, `first/topic` and `second/topic`.
 
-```
-id=1,temp1=26.7
-```
+1. On `first/topic` the message consists of two keyword/value pairs, `id` and `temp1`.
+The `id` value should be ignored.
+The `temp1` value should be converted from Celsius to Farenheit and stored in WeeWx field, `extraTemp1`.
+The message would look something like this.
 
-And the following to a topic of `second/topic`.
+    ```
+    id=1,temp1=26.7
+    ```
 
-```
-{
-  outTemp=80
-}
-```
+2. On `second/topic` the message consists of a single keyword/value, `outTemp`.
+The `outTemp` value does not need to be converted and should be stored in WeeWx field, `outTemp`.
+The message would look something like this.
+
+    ```
+        {
+        outTemp=80
+        }
+    ```
   
-Then the configuration would look something like this.
+The configuration below accomplishes this.
+This example leverages MQTTSubscribe's default values.
+To see a more complete template see,
+[https://github.com/bellrichm/WeeWX-MQTTSubscribe/blob/master/mqttsubscribe.example.conf](https://github.com/bellrichm/WeeWX-MQTTSubscribe/blob/master/mqttsubscribe.example.conf).
+
+[Common options](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Common-Options)
+is a reference of the most common options.
 
 ```
-[MQTTSubscribeService] or [MQTTSubscribeDriver]
+[MQTTSubscribeService or MQTTSubscribeDriver]
+    # The driver to use.
+    # Only used by the driver.
+    driver = user.MQTTSubscribe
+
+    # Turn the service on and off.
+    # Default is true.
+    # Only used by the service.
+    enable = true
+
     # The MQTT server.
     # Default is: localhost
     host = localhost
@@ -26,41 +48,15 @@ Then the configuration would look something like this.
     # Default is: 1883
     port = 1883
 
-    # Maximum period in seconds allowed between communications with the broker.
-    # Default is: 60
-    keepalive = 60
-
-    # username for broker authentication.
-    # Default is: None
-    username = None
-
-    # password for broker authentication.
-    # Default is: None
-    password = None
-
-    # Configuration for the message callback.
-    [[message_callback]]
-        # The format of the MQTT payload.
-        # Currently support: individual, json, keyword
-        # Must be specified.
-        type = keyword
-
-        # The delimiter between fieldname and value pairs. (field1=value1, field2=value2).
-        # Default is is ",".
-        keyword_delimiter = ","
-
-        # The separator between fieldname and value pairs. (field1=value1, field2=value2).
-        # Default is "=".
-        keyword_separator = "="
-
     [[topics]]
-        # Units for MQTT payloads without unit value.
-        # Valid values: US, METRIC, METRICWX
-        # For more information see, http://weewx.com/docs/customizing.htm#units
-        # Default is US
-        unit_system = US
+        # Configuration for the message callback.
+        [[[message]]]
+            # The format of the MQTT payload.
+            # Currently support: individual, json, keyword
+            # Must be specified.
+            type = keyword
 
-        # The first topic to subscribe to. 
+        # The first topic to subscribe to.
         [[[first/topic]]]
             # The incoming field name from MQTT.
             [[[[temp1]]]]
@@ -68,26 +64,11 @@ Then the configuration would look something like this.
                 # Default is the name from MQTT.
                 name = extraTemp1
 
-                # True if the incoming data should not be processed into WeeWX.
-                # Valid values: True, False
-                # Default is False
-                ignore = False
-
-                # True if the incoming data is cumulative.
-                # Valid values: True, False
-                # Default is False
-                contains_total = False
-
-                # The conversion type necessary for WeeWX compatibility
-                # Valid values: bool, float, int, none
-                # Default is float
-                conversion_type = float
-
                 # The units of the incoming data.
                 # Useful if this field's units differ from the topic's unit_system's units.
                 # Valid values: see, http://www.weewx.com/docs/customizing.htm#units
                 # Default is not set
-                units = degree_C             
+                units = degree_C
         
             [[[[id]]]]
                 # True if the incoming data should not be processed into WeeWX.
