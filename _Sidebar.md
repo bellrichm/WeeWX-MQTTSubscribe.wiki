@@ -80,6 +80,12 @@
 
 <details>
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log">Understanding The log</a></summary>
+
+&nbsp;&nbsp;&nbsp;&nbsp;[Initialization](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#initialization)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[MQTT Initialization](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#mqtt-initialization)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Processing](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#processing)<br>
+
+
 </details>
 
 <details>
