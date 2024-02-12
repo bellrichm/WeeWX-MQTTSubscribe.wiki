@@ -1,206 +1,128 @@
 # Understanding the log
 
-## Configuration
-
-The following configuration was used to create the log to be examined.
-
-```
-
-[MQTTSubscribeDriver]
-    driver = user.MQTTSubscribe
-    host = weather-data.local
-
-    [[message_callback]]
-        type = individual
-    
-    [[topics]]
-        topic_tail_is_fieldname = True
-        #[[[weather/archive]]]
-        [[[Xweather/loop]]]
-        [[[X3weather/individual-test/#]]]
-            topic_tail_is_fieldname = True
-        [[[X2weather/individual-test/#]]]
-            ignore = True
-            [[[[weather/individual-test/windSpeed]]]]
-                ignore = False
-                name = windSpeed
-            [[[[weather/individual-test/windDir]]]]
-                ignore = False
-                name = windDir
-            [[[[weather/individual-test/windGust]]]]
-                ignore = False
-                name = windGust
-            [[[[weather/individual-test/windGustDir]]]]
-                ignore = False
-                name = windGustDir
-            [[[[weather/individual-test/altimeter]]]]
-                ignore = False
-                name = altimeter 
-            [[[[weather/individual-test/outHumidity]]]]
-                ignore = False
-                name = outHumidity
-            [[[[weather/individual-test/barometer]]]]
-                ignore = False
-                name = barometer
-            [[[[weather/individual-test/windchill]]]]
-                ignore = False
-                name = windchill
-            [[[[weather/individual-test/dewpoint]]]]
-                ignore = False
-                name = dewpoint 
-            [[[[weather/individual-test/rain]]]]
-                ignore = False
-                name = rain
-            [[[[weather/individual-test/pressure]]]]
-                ignore = False
-                name = pressure
-            [[[[weather/individual-test/appTemp]]]]
-                ignore = False
-                name = appTemp
-            [[[[weather/individual-test/UV]]]]
-                ignore = False
-                name = UV
-            [[[[weather/individual-test/outTemp]]]]
-                ignore = False
-                name = outTemp
-            [[[[weather/individual-test/cloudbase]]]] 
-                ignore = False
-                name = cloudbase 
-
-            [[[weather/individual-test/windSpeed]]]
-            [[[weather/individual-test/windDir]]]
-            [[[weather/individual-test/windGust]]]
-            [[[weather/individual-test/windGustDir]]]
-            [[[weather/individual-test/outHumidity]]]
-            [[[weather/individual-test/barometer]]]
-            [[[weather/individual-test/windchill]]]
-            [[[weather/individual-test/dewpoint]]]
-            [[[weather/individual-test/appTemp]]]
-            [[[weather/individual-test/outTemp]]]
-```
+There are four main sections of the log; `Initialization`, `MQTT Initialization`, and `Processing`.
+This example uses the log from MQTTSubscribeDriver, MQTTSubscribeService would be very similar.
 
 ## Initialization
 
 ### Important information about the environment
 
-```
-2020-12-17 16:46:21 DEBUG (Driver) Using weewx version 4.1.1
-2020-12-17 16:46:21 DEBUG (Driver) Using Python 3.8.2 (default, May  3 2020, 08:25:13) 
-[GCC 7.5.0]
-2020-12-17 16:46:21 DEBUG (Driver) Platform Linux-5.4.0-58-generic-x86_64-with-glibc2.27
-2020-12-17 16:46:21 DEBUG (Driver) Locale is 'en_US.UTF-8'
-2020-12-17 16:46:21 INFO (Driver) Version is 2.0.0-rc03
-2020-12-17 16:46:21 INFO (Driver) Log level: 0
-2020-12-17 16:46:21 INFO (Driver) Log debug setting: 1
-2020-12-17 16:46:21 INFO (Driver) Log console: False
-2020-12-17 16:46:21 INFO (Driver) Log file: weewx-log.txt
-```
-
-### The 'raw' configuration information
+This logs basic information like versions of software, the MQTTSubscribe configuration, etc.
 
 ```
-2020-12-17 16:46:21 DEBUG (Driver) sanitized configuration removed ['password']
-2020-12-17 16:46:21 DEBUG (Driver) MQTTSUBscriber sanitized_service_dict is {'logging_filename': 'weewx-log.txt', 'topics': {'collect_observations': 'False', 'topic_tail_is_fieldname': 'True', 'Xweather/loop': {}, 'X3weather/individual-test/#': {'topic_tail_is_fieldname': 'True'}, 'X2weather/individual-test/#': {'ignore': 'True', 'weather/individual-test/windSpeed': {'ignore': 'False', 'name': 'windSpeed'}, 'weather/individual-test/windDir': {'ignore': 'False', 'name': 'windDir'}, 'weather/individual-test/windGust': {'ignore': 'False', 'name': 'windGust'}, 'weather/individual-test/windGustDir': {'ignore': 'False', 'name': 'windGustDir'}, 'weather/individual-test/altimeter': {'ignore': 'False', 'name': 'altimeter'}, 'weather/individual-test/outHumidity': {'ignore': 'False', 'name': 'outHumidity'}, 'weather/individual-test/barometer': {'ignore': 'False', 'name': 'barometer'}, 'weather/individual-test/windchill': {'ignore': 'False', 'name': 'windchill'}, 'weather/individual-test/dewpoint': {'ignore': 'False', 'name': 'dewpoint'}, 'weather/individual-test/rain': {'ignore': 'False', 'name': 'rain'}, 'weather/individual-test/pressure': {'ignore': 'False', 'name': 'pressure'}, 'weather/individual-test/appTemp': {'ignore': 'False', 'name': 'appTemp'}, 'weather/individual-test/UV': {'ignore': 'False', 'name': 'UV'}, 'weather/individual-test/outTemp': {'ignore': 'False', 'name': 'outTemp'}, 'weather/individual-test/cloudbase': {'ignore': 'False', 'name': 'cloudbase'}}, 'weather/individual-test/windSpeed': {}, 'weather/individual-test/windDir': {}, 'weather/individual-test/windGust': {}, 'weather/individual-test/windGustDir': {}, 'weather/individual-test/outHumidity': {}, 'weather/individual-test/barometer': {}, 'weather/individual-test/windchill': {}, 'weather/individual-test/dewpoint': {}, 'weather/individual-test/appTemp': {}, 'weather/individual-test/outTemp': {}}, 'host': 'weather-data.local', 'port': '1883', 'keepalive': '60', 'console': 'False', 'message_callback': {'type': 'individual'}, 'contains_total': 'True', 'driver': 'user.MQTTSubscribe'}
-```
-
-### Important configuration information
-
-```
-2020-12-17 16:46:21 DEBUG (Driver) TopicManager self.collect_wind_across_loops is True
-2020-12-17 16:46:21 DEBUG (Driver) TopicManager self.collect_observations is False
-2020-12-17 16:46:21 DEBUG (Driver) TopicManager self.subscribed_topics is {'Xweather/loop': {'type': 'normal', 'unit_system': 1, 'msg_id_field': None, 'qos': 0, 'topic_tail_is_fieldname': True, 'use_server_datetime': False, 'ignore_start_time': False, 'ignore_end_time': False, 'adjust_start_time': 0.0, 'adjust_end_time': 0.0, 'datetime_format': None, 'offset_format': None, 'ignore': False, 'max_queue': 9223372036854775807, 'queue': deque([]), 'ignore_msg_id_field': [], 'fields': {}}, 'X3weather/individual-test/#': {'type': 'normal', 'unit_system': 1, 'msg_id_field': None, 'qos': 0, 'topic_tail_is_fieldname': True, 'use_server_datetime': False, 'ignore_start_time': False, 'ignore_end_time': False, 'adjust_start_time': 0.0, 'adjust_end_time': 0.0, 'datetime_format': None, 'offset_format': None, 'ignore': False, 'max_queue': 9223372036854775807, 'queue': deque([]), 'ignore_msg_id_field': [], 'fields': {}}, 'X2weather/individual-test/#': {'type': 'normal', 'unit_system': 1, 'msg_id_field': None, 'qos': 0, 'topic_tail_is_fieldname': True, 'use_server_datetime': False, 'ignore_start_time': False, 'ignore_end_time': False, 'adjust_start_time': 0.0, 'adjust_end_time': 0.0, 'datetime_format': None, 'offset_format': None, 'ignore': True, 'max_queue': 9223372036854775807, 'queue': deque([]), 'ignore_msg_id_field': [], 'fields': {'weather/individual-test/windSpeed': {'name': 'windSpeed', 'ignore': False, 'contains_total': False, 'conversion_type': 'float'}, 'weather/individual-test/windDir': {'name': 'windDir', 'ignore': False, 'contains_total': False, 'conversion_type': 'float'}, 'weather/individual-test/windGust': {'name': 'windGust', 'ignore': False, 'contains_total': False, 'conversion_type': 'float'}, 'weather/individual-test/windGustDir': {'name': 'windGustDir', 'ignore': False, 'contains_total': False, 'conversion_type': 'float'}, 'weather/individual-test/altimeter': {'name': 'altimeter', 'ignore': False, 'contains_total': False, 'conversion_type': 'float'}, 'weather/individual-test/outHumidity': {'name': 'outHumidity', 'ignore': False, 'contains_total': False, 'conversion_type': 'float'}, 'weather/individual-test/barometer': {'name': 'barometer', 'ignore': False, 'contains_total': False, 'conversion_type': 'float'}, 'weather/individual-test/windchill': {'name': 'windchill', 'ignore': False, 'contains_total': False, 'conversion_type': 'float'}, 'weather/individual-test/dewpoint': {'name': 'dewpoint', 'ignore': False, 'contains_total': False, 'conversion_type': 'float'}, 'weather/individual-test/rain': {'name': 'rain', 'ignore': False, 'contains_total': False, 'conversion_type': 'float'}, 'weather/individual-test/pressure': {'name': 'pressure', 'ignore': False, 'contains_total': False, 'conversion_type': 'float'}, 'weather/individual-test/appTemp': {'name': 'appTemp', 'ignore': False, 'contains_total': False, 'conversion_type': 'float'}, 'weather/individual-test/UV': {'name': 'UV', 'ignore': False, 'contains_total': False, 'conversion_type': 'float'}, 'weather/individual-test/outTemp': {'name': 'outTemp', 'ignore': False, 'contains_total': False, 'conversion_type': 'float'}, 'weather/individual-test/cloudbase': {'name': 'cloudbase', 'ignore': False, 'contains_total': False, 'conversion_type': 'float'}}}, 'weather/individual-test/windSpeed': {'type': 'normal', 'unit_system': 1, 'msg_id_field': None, 'qos': 0, 'topic_tail_is_fieldname': True, 'use_server_datetime': False, 'ignore_start_time': False, 'ignore_end_time': False, 'adjust_start_time': 0.0, 'adjust_end_time': 0.0, 'datetime_format': None, 'offset_format': None, 'ignore': False, 'max_queue': 9223372036854775807, 'queue': deque([]), 'ignore_msg_id_field': [], 'fields': {}}, 'weather/individual-test/windDir': {'type': 'normal', 'unit_system': 1, 'msg_id_field': None, 'qos': 0, 'topic_tail_is_fieldname': True, 'use_server_datetime': False, 'ignore_start_time': False, 'ignore_end_time': False, 'adjust_start_time': 0.0, 'adjust_end_time': 0.0, 'datetime_format': None, 'offset_format': None, 'ignore': False, 'max_queue': 9223372036854775807, 'queue': deque([]), 'ignore_msg_id_field': [], 'fields': {}}, 'weather/individual-test/windGust': {'type': 'normal', 'unit_system': 1, 'msg_id_field': None, 'qos': 0, 'topic_tail_is_fieldname': True, 'use_server_datetime': False, 'ignore_start_time': False, 'ignore_end_time': False, 'adjust_start_time': 0.0, 'adjust_end_time': 0.0, 'datetime_format': None, 'offset_format': None, 'ignore': False, 'max_queue': 9223372036854775807, 'queue': deque([]), 'ignore_msg_id_field': [], 'fields': {}}, 'weather/individual-test/windGustDir': {'type': 'normal', 'unit_system': 1, 'msg_id_field': None, 'qos': 0, 'topic_tail_is_fieldname': True, 'use_server_datetime': False, 'ignore_start_time': False, 'ignore_end_time': False, 'adjust_start_time': 0.0, 'adjust_end_time': 0.0, 'datetime_format': None, 'offset_format': None, 'ignore': False, 'max_queue': 9223372036854775807, 'queue': deque([]), 'ignore_msg_id_field': [], 'fields': {}}, 'weather/individual-test/outHumidity': {'type': 'normal', 'unit_system': 1, 'msg_id_field': None, 'qos': 0, 'topic_tail_is_fieldname': True, 'use_server_datetime': False, 'ignore_start_time': False, 'ignore_end_time': False, 'adjust_start_time': 0.0, 'adjust_end_time': 0.0, 'datetime_format': None, 'offset_format': None, 'ignore': False, 'max_queue': 9223372036854775807, 'queue': deque([]), 'ignore_msg_id_field': [], 'fields': {}}, 'weather/individual-test/barometer': {'type': 'normal', 'unit_system': 1, 'msg_id_field': None, 'qos': 0, 'topic_tail_is_fieldname': True, 'use_server_datetime': False, 'ignore_start_time': False, 'ignore_end_time': False, 'adjust_start_time': 0.0, 'adjust_end_time': 0.0, 'datetime_format': None, 'offset_format': None, 'ignore': False, 'max_queue': 9223372036854775807, 'queue': deque([]), 'ignore_msg_id_field': [], 'fields': {}}, 'weather/individual-test/windchill': {'type': 'normal', 'unit_system': 1, 'msg_id_field': None, 'qos': 0, 'topic_tail_is_fieldname': True, 'use_server_datetime': False, 'ignore_start_time': False, 'ignore_end_time': False, 'adjust_start_time': 0.0, 'adjust_end_time': 0.0, 'datetime_format': None, 'offset_format': None, 'ignore': False, 'max_queue': 9223372036854775807, 'queue': deque([]), 'ignore_msg_id_field': [], 'fields': {}}, 'weather/individual-test/dewpoint': {'type': 'normal', 'unit_system': 1, 'msg_id_field': None, 'qos': 0, 'topic_tail_is_fieldname': True, 'use_server_datetime': False, 'ignore_start_time': False, 'ignore_end_time': False, 'adjust_start_time': 0.0, 'adjust_end_time': 0.0, 'datetime_format': None, 'offset_format': None, 'ignore': False, 'max_queue': 9223372036854775807, 'queue': deque([]), 'ignore_msg_id_field': [], 'fields': {}}, 'weather/individual-test/appTemp': {'type': 'normal', 'unit_system': 1, 'msg_id_field': None, 'qos': 0, 'topic_tail_is_fieldname': True, 'use_server_datetime': False, 'ignore_start_time': False, 'ignore_end_time': False, 'adjust_start_time': 0.0, 'adjust_end_time': 0.0, 'datetime_format': None, 'offset_format': None, 'ignore': False, 'max_queue': 9223372036854775807, 'queue': deque([]), 'ignore_msg_id_field': [], 'fields': {}}, 'weather/individual-test/outTemp': {'type': 'normal', 'unit_system': 1, 'msg_id_field': None, 'qos': 0, 'topic_tail_is_fieldname': True, 'use_server_datetime': False, 'ignore_start_time': False, 'ignore_end_time': False, 'adjust_start_time': 0.0, 'adjust_end_time': 0.0, 'datetime_format': None, 'offset_format': None, 'ignore': False, 'max_queue': 9223372036854775807, 'queue': deque([]), 'ignore_msg_id_field': [], 'fields': {}}, '1608241581.458467-windGust-windGustDir-windDir-windSpeed': {'type': 'collector', 'unit_system': 1, 'qos': 0, 'topic_tail_is_fieldname': True, 'use_server_datetime': False, 'ignore_start_time': False, 'ignore_end_time': False, 'adjust_start_time': 0.0, 'adjust_end_time': 0.0, 'datetime_format': None, 'offset_format': None, 'max_queue': 9223372036854775807, 'queue': deque([])}}
-2020-12-17 16:46:21 DEBUG (Driver) TopicManager self.cached_fields is {}
-2020-12-17 16:46:21 INFO (Driver) message_callback_provider_name is user.MQTTSubscribe.MessageCallbackProvider
+weewxd[1674906] INFO weewx.engine: Loading station type MQTTSubscribeDriver (user.MQTTSubscribe)
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) Using weewx version 5.0.1
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) Using Python 3.10.13 (main, Oct 23 2023, 11:48:50) [GCC 11.4.0]
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) Platform Linux-5.15.0-92-generic-x86_64-with-glibc2.35
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) Locale is 'en_US.UTF-8'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) Record Augmentation is: None
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) Record Generation is: hardware
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Version is 3.0.0-rc06a
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Log level: 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Log debug setting: 1
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Log console: False
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Log file: None
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Max loop interval is: 0
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) sanitized configuration removed ['password']
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) MQTTSUBscriber sanitized_service_dict is {'driver': 'user.MQTTSubscribe', 'host': 'weather-data.local', 'topics': {'message': {'type': 'individual'}, 'weather/individual/altimeter_inHg': {'name': 'altimeter'}, 'weather/individual/outHumidity': {}, 'weather/individual/barometer_inHg': {'name': 'barometer'}, 'weather/individual/windchill_F': {'name': 'windchill'}, 'weather/individual/dewpoint_F': {'name': 'dewpoint'}, 'weather/individual/rain_in': {'name': 'rain'}, 'weather/individual/pressure_inHg': {'name': 'pressure'}, 'weather/individual/appTemp_F': {'name': 'appTemp_F'}, 'weather/individual/UV': {}, 'weather/individual/outTemp_F': {'name': 'outTemp'}, 'weather/individual/cloudbase_foot': {'name': 'cloudbase_foot'}}}
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) message_callback_provider_name is user.MQTTSubscribe.MessageCallbackProvider
 ```
 
 ### MQTT parameters
 
-```
-2020-12-17 16:46:21 INFO (Driver) clientid is MQTTSubscribe-3777
-2020-12-17 16:46:21 INFO (Driver) client_session is True
-2020-12-17 16:46:21 INFO (Driver) host is weather-data.local
-2020-12-17 16:46:21 INFO (Driver) port is 1883
-2020-12-17 16:46:21 INFO (Driver) keepalive is 60
-2020-12-17 16:46:21 INFO (Driver) username is None
-2020-12-17 16:46:21 INFO (Driver) password is set
-```
-
-## Startup
-
-### Connection results
+This is information used to configure the MQTT connection.
 
 ```
-2020-12-17 16:46:21 INFO (Driver) Connected with result code 0
-2020-12-17 16:46:21 INFO (Driver) Connected flags {'session present': 0}
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) clientid is MQTTSubscribe-7343
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) client_session is True
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) host is weather-data.local
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) port is 1883
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) keepalive is 60
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) username is None
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) min_delay is 1
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) max_delay is 120
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) password is not set
 ```
 
-### Subscription results
+### Final `Topic` configuration
+
+This is the configuration information in the format used by MQTTSubscribe.
 
 ```
-2020-12-17 16:46:21 INFO (Driver) Subscribing to Xweather/loop has a mid 1 and rc 0
-2020-12-17 16:46:21 INFO (Driver) Subscribing to X3weather/individual-test/# has a mid 2 and rc 0
-2020-12-17 16:46:21 INFO (Driver) Subscribing to X2weather/individual-test/# has a mid 3 and rc 0
-2020-12-17 16:46:21 INFO (Driver) Subscribing to weather/individual-test/windSpeed has a mid 4 and rc 0
-2020-12-17 16:46:21 INFO (Driver) Subscribing to weather/individual-test/windDir has a mid 5 and rc 0
-2020-12-17 16:46:21 INFO (Driver) Subscribing to weather/individual-test/windGust has a mid 6 and rc 0
-2020-12-17 16:46:21 INFO (Driver) Subscribing to weather/individual-test/windGustDir has a mid 7 and rc 0
-2020-12-17 16:46:21 INFO (Driver) Subscribing to weather/individual-test/outHumidity has a mid 8 and rc 0
-2020-12-17 16:46:21 INFO (Driver) Subscribing to weather/individual-test/barometer has a mid 9 and rc 0
-2020-12-17 16:46:21 INFO (Driver) Subscribing to weather/individual-test/windchill has a mid 10 and rc 0
-2020-12-17 16:46:21 INFO (Driver) Subscribing to weather/individual-test/dewpoint has a mid 11 and rc 0
-2020-12-17 16:46:21 INFO (Driver) Subscribing to weather/individual-test/appTemp has a mid 12 and rc 0
-2020-12-17 16:46:21 INFO (Driver) Subscribing to weather/individual-test/outTemp has a mid 13 and rc 0
-2020-12-17 16:46:21 INFO (Driver) Subscribing to 1608241581.458467-windGust-windGustDir-windDir-windSpeed has a mid 14 and rc 0
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager self.collect_wind_across_loops is True
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager self.collect_observations is False
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager single_queue is False
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager single_queue is False
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager self.subscribed_topics is {"weather/individual/altimeter_inHg": {"ignore": false, "subscribe": true, "conversion_func": {"source": "lambda x: to_float(x)", "compiled": "<function <lambda> at 0x7fee6ae7c1f0>"}, "unit_system": 1, "msg_id_field": null, "qos": 0, "topic_tail_is_fieldname": false, "use_server_datetime": false, "datetime_format": null, "offset_format": null, "fields_ignoring_msg_id": [], "fields": {"weather/individual/altimeter_inHg": {"name": "altimeter", "ignore": false, "contains_total": false, "total_wrap_around": false, "conversion_func": {"source": "lambda x: to_float(x)", "compiled": "<function <lambda> at 0x7fee6ae7c160>"}, "conversion_type": "float", "conversion_error_to_none": false}}, "queue": {"name": "weather/individual/altimeter_inHg", "type": "normal", "ignore_start_time": false, "ignore_end_time": false, "adjust_start_time": 0.0, "adjust_end_time": 0.0, "max_size": 9223372036854775807, "data": "deque([])"}, "filters": {}, "message-1707417517.298291": {"type": "individual"}}, "weather/individual/outHumidity": {"ignore": false, "subscribe": true, "conversion_func": {"source": "lambda x: to_float(x)", "compiled": "<function <lambda> at 0x7fee6ae7c310>"}, "unit_system": 1, "msg_id_field": null, "qos": 0, "topic_tail_is_fieldname": false, "use_server_datetime": false, "datetime_format": null, "offset_format": null, "fields_ignoring_msg_id": [], "fields": {}, "queue": {"name": "weather/individual/outHumidity", "type": "normal", "ignore_start_time": false, "ignore_end_time": false, "adjust_start_time": 0.0, "adjust_end_time": 0.0, "max_size": 9223372036854775807, "data": "deque([])"}, "filters": {}, "message-1707417517.298291": {"type": "individual"}}, "weather/individual/barometer_inHg": {"ignore": false, "subscribe": true, "conversion_func": {"source": "lambda x: to_float(x)", "compiled": "<function <lambda> at 0x7fee6ae7c3a0>"}, "unit_system": 1, "msg_id_field": null, "qos": 0, "topic_tail_is_fieldname": false, "use_server_datetime": false, "datetime_format": null, "offset_format": null, "fields_ignoring_msg_id": [], "fields": {"weather/individual/barometer_inHg": {"name": "barometer", "ignore": false, "contains_total": false, "total_wrap_around": false, "conversion_func": {"source": "lambda x: to_float(x)", "compiled": "<function <lambda> at 0x7fee6ae7c430>"}, "conversion_type": "float", "conversion_error_to_none": false}}, "queue": {"name": "weather/individual/barometer_inHg", "type": "normal", "ignore_start_time": false, "ignore_end_time": false, "adjust_start_time": 0.0, "adjust_end_time": 0.0, "max_size": 9223372036854775807, "data": "deque([])"}, "filters": {}, "message-1707417517.298291": {"type": "individual"}}, "weather/individual/windchill_F": {"ignore": false, "subscribe": true, "conversion_func": {"source": "lambda x: to_float(x)", "compiled": "<function <lambda> at 0x7fee6ae7c4c0>"}, "unit_system": 1, "msg_id_field": null, "qos": 0, "topic_tail_is_fieldname": false, "use_server_datetime": false, "datetime_format": null, "offset_format": null, "fields_ignoring_msg_id": [], "fields": {"weather/individual/windchill_F": {"name": "windchill", "ignore": false, "contains_total": false, "total_wrap_around": false, "conversion_func": {"source": "lambda x: to_float(x)", "compiled": "<function <lambda> at 0x7fee6ae7c550>"}, "conversion_type": "float", "conversion_error_to_none": false}}, "queue": {"name": "weather/individual/windchill_F", "type": "normal", "ignore_start_time": false, "ignore_end_time": false, "adjust_start_time": 0.0, "adjust_end_time": 0.0, "max_size": 9223372036854775807, "data": "deque([])"}, "filters": {}, "message-1707417517.298291": {"type": "individual"}}, "weather/individual/dewpoint_F": {"ignore": false, "subscribe": true, "conversion_func": {"source": "lambda x: to_float(x)", "compiled": "<function <lambda> at 0x7fee6ae7c5e0>"}, "unit_system": 1, "msg_id_field": null, "qos": 0, "topic_tail_is_fieldname": false, "use_server_datetime": false, "datetime_format": null, "offset_format": null, "fields_ignoring_msg_id": [], "fields": {"weather/individual/dewpoint_F": {"name": "dewpoint", "ignore": false, "contains_total": false, "total_wrap_around": false, "conversion_func": {"source": "lambda x: to_float(x)", "compiled": "<function <lambda> at 0x7fee6ae7c670>"}, "conversion_type": "float", "conversion_error_to_none": false}}, "queue": {"name": "weather/individual/dewpoint_F", "type": "normal", "ignore_start_time": false, "ignore_end_time": false, "adjust_start_time": 0.0, "adjust_end_time": 0.0, "max_size": 9223372036854775807, "data": "deque([])"}, "filters": {}, "message-1707417517.298291": {"type": "individual"}}, "weather/individual/rain_in": {"ignore": false, "subscribe": true, "conversion_func": {"source": "lambda x: to_float(x)", "compiled": "<function <lambda> at 0x7fee6ae7c700>"}, "unit_system": 1, "msg_id_field": null, "qos": 0, "topic_tail_is_fieldname": false, "use_server_datetime": false, "datetime_format": null, "offset_format": null, "fields_ignoring_msg_id": [], "fields": {"weather/individual/rain_in": {"name": "rain", "ignore": false, "contains_total": false, "total_wrap_around": false, "conversion_func": {"source": "lambda x: to_float(x)", "compiled": "<function <lambda> at 0x7fee6ae7c790>"}, "conversion_type": "float", "conversion_error_to_none": false}}, "queue": {"name": "weather/individual/rain_in", "type": "normal", "ignore_start_time": false, "ignore_end_time": false, "adjust_start_time": 0.0, "adjust_end_time": 0.0, "max_size": 9223372036854775807, "data": "deque([])"}, "filters": {}, "message-1707417517.298291": {"type": "individual"}}, "weather/individual/pressure_inHg": {"ignore": false, "subscribe": true, "conversion_func": {"source": "lambda x: to_float(x)", "compiled": "<function <lambda> at 0x7fee6ae7c820>"}, "unit_system": 1, "msg_id_field": null, "qos": 0, "topic_tail_is_fieldname": false, "use_server_datetime": false, "datetime_format": null, "offset_format": null, "fields_ignoring_msg_id": [], "fields": {"weather/individual/pressure_inHg": {"name": "pressure", "ignore": false, "contains_total": false, "total_wrap_around": false, "conversion_func": {"source": "lambda x: to_float(x)", "compiled": "<function <lambda> at 0x7fee6ae7c8b0>"}, "conversion_type": "float", "conversion_error_to_none": false}}, "queue": {"name": "weather/individual/pressure_inHg", "type": "normal", "ignore_start_time": false, "ignore_end_time": false, "adjust_start_time": 0.0, "adjust_end_time": 0.0, "max_size": 9223372036854775807, "data": "deque([])"}, "filters": {}, "message-1707417517.298291": {"type": "individual"}}, "weather/individual/appTemp_F": {"ignore": false, "subscribe": true, "conversion_func": {"source": "lambda x: to_float(x)", "compiled": "<function <lambda> at 0x7fee6ae7c940>"}, "unit_system": 1, "msg_id_field": null, "qos": 0, "topic_tail_is_fieldname": false, "use_server_datetime": false, "datetime_format": null, "offset_format": null, "fields_ignoring_msg_id": [], "fields": {"weather/individual/appTemp_F": {"name": "appTemp_F", "ignore": false, "contains_total": false, "total_wrap_around": false, "conversion_func": {"source": "lambda x: to_float(x)", "compiled": "<function <lambda> at 0x7fee6ae7c9d0>"}, "conversion_type": "float", "conversion_error_to_none": false}}, "queue": {"name": "weather/individual/appTemp_F", "type": "normal", "ignore_start_time": false, "ignore_end_time": false, "adjust_start_time": 0.0, "adjust_end_time": 0.0, "max_size": 9223372036854775807, "data": "deque([])"}, "filters": {}, "message-1707417517.298291": {"type": "individual"}}, "weather/individual/UV": {"ignore": false, "subscribe": true, "conversion_func": {"source": "lambda x: to_float(x)", "compiled": "<function <lambda> at 0x7fee6ae7ca60>"}, "unit_system": 1, "msg_id_field": null, "qos": 0, "topic_tail_is_fieldname": false, "use_server_datetime": false, "datetime_format": null, "offset_format": null, "fields_ignoring_msg_id": [], "fields": {}, "queue": {"name": "weather/individual/UV", "type": "normal", "ignore_start_ti
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager self.cached_fields is {}
 ```
 
-### Information from the on_subscribe callback
+## MQTT Initialization
+
+This is the information related to establishing the MQTT connection.
 
 ```
-2020-12-17 16:46:21 INFO (Driver) Subscribed to mid: 1 is size 1 has a QOS of 0
-2020-12-17 16:46:21 INFO (Driver) Subscribed to mid: 2 is size 1 has a QOS of 0
-2020-12-17 16:46:21 INFO (Driver) Subscribed to mid: 3 is size 1 has a QOS of 0
-2020-12-17 16:46:21 INFO (Driver) Subscribed to mid: 4 is size 1 has a QOS of 0
-2020-12-17 16:46:21 INFO (Driver) Subscribed to mid: 5 is size 1 has a QOS of 0
-2020-12-17 16:46:21 INFO (Driver) Subscribed to mid: 6 is size 1 has a QOS of 0
-2020-12-17 16:46:21 INFO (Driver) Subscribed to mid: 7 is size 1 has a QOS of 0
-2020-12-17 16:46:21 INFO (Driver) Subscribed to mid: 8 is size 1 has a QOS of 0
-2020-12-17 16:46:21 INFO (Driver) Subscribed to mid: 9 is size 1 has a QOS of 0
-2020-12-17 16:46:21 INFO (Driver) Subscribed to mid: 10 is size 1 has a QOS of 0
-2020-12-17 16:46:21 INFO (Driver) Subscribed to mid: 11 is size 1 has a QOS of 0
-2020-12-17 16:46:21 INFO (Driver) Subscribed to mid: 12 is size 1 has a QOS of 0
-2020-12-17 16:46:21 INFO (Driver) Subscribed to mid: 13 is size 1 has a QOS of 0
-2020-12-17 16:46:21 INFO (Driver) Subscribed to mid: 14 is size 1 has a QOS of 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Wait before retry is 2
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) Starting loop
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Waiting for MQTT connection.
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Connected with result code 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Connected flags {'session present': 0}
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribing to weather/individual/altimeter_inHg has a mid 1 and rc 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribing to weather/individual/outHumidity has a mid 2 and rc 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribing to weather/individual/barometer_inHg has a mid 3 and rc 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribing to weather/individual/windchill_F has a mid 4 and rc 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribing to weather/individual/dewpoint_F has a mid 5 and rc 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribing to weather/individual/rain_in has a mid 6 and rc 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribing to weather/individual/pressure_inHg has a mid 7 and rc 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribing to weather/individual/appTemp_F has a mid 8 and rc 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribing to weather/individual/UV has a mid 9 and rc 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribing to weather/individual/outTemp_F has a mid 10 and rc 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribing to weather/individual/cloudbase_foot has a mid 11 and rc 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribed to mid: 1 is size 1 has a QOS of 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribed to mid: 2 is size 1 has a QOS of 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribed to mid: 3 is size 1 has a QOS of 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribed to mid: 4 is size 1 has a QOS of 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribed to mid: 5 is size 1 has a QOS of 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribed to mid: 6 is size 1 has a QOS of 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribed to mid: 7 is size 1 has a QOS of 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribed to mid: 8 is size 1 has a QOS of 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribed to mid: 9 is size 1 has a QOS of 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribed to mid: 10 is size 1 has a QOS of 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribed to mid: 11 is size 1 has a QOS of 0
+weewxd[1674906] INFO user.MQTTSubscribe: (Driver) MQTT initialization complete.
 ```
 
 ## Processing
 
-### Second thread
-
-The line with the prefix `MessageCallbackProvider data-> incoming` is the 'raw' topic, qos, reatain value, and message received from MQTT.
-The line with the prefix `TopicManager data-> incoming` is the data as it is being placed on a queue to be processed in the main thread.
-If necessary, the field has been renamed, converted to the appropriate units, etc.
+### Secondary thread
 
 ```
-2020-12-17 16:46:22 DEBUG (Driver) MessageCallbackProvider data-> incoming topic: weather/individual-test/outHumidity, QOS: 0, retain: 0, payload: b'86.0'
-2020-12-17 16:46:22 DEBUG (Driver) TopicManager data-> incoming weather/individual-test/outHumidity: outHumidity: 86.0
-2020-12-17 16:46:22 DEBUG (Driver) MessageCallbackProvider data-> incoming topic: weather/individual-test/barometer, QOS: 0, retain: 0, payload: b'29.635'
-2020-12-17 16:46:22 DEBUG (Driver) TopicManager data-> incoming weather/individual-test/barometer: barometer: 29.635
-2020-12-17 16:46:22 DEBUG (Driver) MessageCallbackProvider data-> incoming topic: weather/individual-test/windchill, QOS: 0, retain: 0, payload: b'15.4'
-2020-12-17 16:46:22 DEBUG (Driver) TopicManager data-> incoming weather/individual-test/windchill: windchill: 15.4
-2020-12-17 16:46:22 DEBUG (Driver) MessageCallbackProvider data-> incoming topic: weather/individual-test/dewpoint, QOS: 0, retain: 0, payload: b'11.9764572925'
-2020-12-17 16:46:22 DEBUG (Driver) TopicManager data-> incoming weather/individual-test/dewpoint: dewpoint: 11.9764572925
-2020-12-17 16:46:22 DEBUG (Driver) MessageCallbackProvider data-> incoming topic: weather/individual-test/appTemp, QOS: 0, retain: 0, payload: b'9.75321522378'
-2020-12-17 16:46:22 DEBUG (Driver) TopicManager data-> incoming weather/individual-test/appTemp: appTemp: 9.75321522378
-2020-12-17 16:46:22 DEBUG (Driver) MessageCallbackProvider data-> incoming topic: weather/individual-test/windDir, QOS: 0, retain: 0, payload: b'None'
-2020-12-17 16:46:22 DEBUG (Driver) TopicManager data-> incoming weather/individual-test/windDir: windDir: None
-2020-12-17 16:46:22 DEBUG (Driver) MessageCallbackProvider data-> incoming topic: weather/individual-test/outTemp, QOS: 0, retain: 0, payload: b'15.4'
-2020-12-17 16:46:22 DEBUG (Driver) TopicManager data-> incoming weather/individual-test/outTemp: outTemp: 15.4
-2020-12-17 16:46:22 DEBUG (Driver) MessageCallbackProvider data-> incoming topic: weather/individual-test/windSpeed, QOS: 0, retain: 0, payload: b'0.0'
-2020-12-17 16:46:22 DEBUG (Driver) TopicManager data-> incoming weather/individual-test/windSpeed: windSpeed: 0.0
-2020-12-17 16:46:22 DEBUG (Driver) MessageCallbackProvider data-> incoming topic: weather/individual-test/windGust, QOS: 0, retain: 0, payload: b'0.0'
-2020-12-17 16:46:22 DEBUG (Driver) TopicManager data-> incoming weather/individual-test/windGust: windGust: 0.0
-2020-12-17 16:46:22 DEBUG (Driver) MessageCallbackProvider data-> incoming topic: weather/individual-test/windGustDir, QOS: 0, retain: 0, payload: b'None'
-2020-12-17 16:46:22 DEBUG (Driver) TopicManager data-> incoming weather/individual-test/windGustDir: windGustDir: None
+The line with the prefix `MessageCallbackProvider data-> incoming` is the 'raw' topic, qos, reatain value, and message received from MQTT.
+The line with the prefix `TopicManager data-> incoming` is the data as it is being placed on a queue to be processed in the primary thread.
+If necessary, the field has been renamed, converted to the appropriate units, etc.
+
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) MessageCallbackProvider data-> incoming topic: weather/individual/barometer_inHg, QOS: 0, retain: 0, payload: b'29.683'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> incoming weather/individual/barometer_inHg: 'barometer': '29.683'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) MessageCallbackProvider data-> incoming topic: weather/individual/outTemp_F, QOS: 0, retain: 0, payload: b'48.7'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> incoming weather/individual/outTemp_F: 'outTemp': '48.7'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) MessageCallbackProvider data-> incoming topic: weather/individual/outHumidity, QOS: 0, retain: 0, payload: b'44.0'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> incoming weather/individual/outHumidity: 'weather/individual/outHumidity': '44.0'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) MessageCallbackProvider data-> incoming topic: weather/individual/UV, QOS: 0, retain: 0, payload: b'1.3'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> incoming weather/individual/UV: 'weather/individual/UV': '1.3'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) MessageCallbackProvider data-> incoming topic: weather/individual/rain_in, QOS: 0, retain: 0, payload: b'0.0'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> incoming weather/individual/rain_in: 'rain': '0.0'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) MessageCallbackProvider data-> incoming topic: weather/individual/pressure_inHg, QOS: 0, retain: 0, payload: b'29.143693561183845'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> incoming weather/individual/pressure_inHg: 'pressure': '29.143693561183845'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) MessageCallbackProvider data-> incoming topic: weather/individual/altimeter_inHg, QOS: 0, retain: 0, payload: b'29.66874642756049'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> incoming weather/individual/altimeter_inHg: 'altimeter': '29.66874642756049'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) MessageCallbackProvider data-> incoming topic: weather/individual/appTemp_F, QOS: 0, retain: 0, payload: b'44.55262895088905'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> incoming weather/individual/appTemp_F: 'appTemp_F': '44.55262895088905'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) MessageCallbackProvider data-> incoming topic: weather/individual/cloudbase_foot, QOS: 0, retain: 0, payload: b'5245.635859637581'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> incoming weather/individual/cloudbase_foot: 'cloudbase_foot': '5245.635859637581'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) MessageCallbackProvider data-> incoming topic: weather/individual/dewpoint_F, QOS: 0, retain: 0, payload: b'27.775202217594643'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> incoming weather/individual/dewpoint_F: 'dewpoint': '27.775202217594643'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) MessageCallbackProvider data-> incoming topic: weather/individual/windchill_F, QOS: 0, retain: 0, payload: b'48.7'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> incoming weather/individual/windchill_F: 'windchill': '48.7'
 ```
 
 ### Primary thread
@@ -209,16 +131,26 @@ The line with the prefix `TopicManager data->` is the data as its pulled of the 
 The line with the prefix `data-> final loop packet is` is the loop packet that is returned to WeeWX to be processed.
 
 ```
-2020-12-17 16:46:23 DEBUG (Driver) TopicManager data-> outgoing weather/individual-test/outHumidity: dateTime: 1608241582.770211, outHumidity: 86.0, usUnits: 1
-2020-12-17 16:46:23 DEBUG (Driver) data-> final loop packet is weather/individual-test/outHumidity 2020-12-17 16:46:22 EST (1608241582): dateTime: 1608241582.770211, outHumidity: 86.0, usUnits: 1
-2020-12-17 16:46:23 DEBUG (Driver) TopicManager data-> outgoing weather/individual-test/barometer: barometer: 29.635, dateTime: 1608241582.8102713, usUnits: 1
-2020-12-17 16:46:23 DEBUG (Driver) data-> final loop packet is weather/individual-test/barometer 2020-12-17 16:46:22 EST (1608241582): barometer: 29.635, dateTime: 1608241582.8102713, usUnits: 1
-2020-12-17 16:46:23 DEBUG (Driver) TopicManager data-> outgoing weather/individual-test/windchill: dateTime: 1608241582.8151572, usUnits: 1, windchill: 15.4
-2020-12-17 16:46:23 DEBUG (Driver) data-> final loop packet is weather/individual-test/windchill 2020-12-17 16:46:22 EST (1608241582): dateTime: 1608241582.8151572, usUnits: 1, windchill: 15.4
-2020-12-17 16:46:23 DEBUG (Driver) TopicManager data-> outgoing weather/individual-test/dewpoint: dateTime: 1608241582.8177156, dewpoint: 11.9764572925, usUnits: 1
-2020-12-17 16:46:23 DEBUG (Driver) data-> final loop packet is weather/individual-test/dewpoint 2020-12-17 16:46:22 EST (1608241582): dateTime: 1608241582.8177156, dewpoint: 11.9764572925, usUnits: 1
-2020-12-17 16:46:23 DEBUG (Driver) TopicManager data-> outgoing weather/individual-test/appTemp: appTemp: 9.75321522378, dateTime: 1608241582.837473, usUnits: 1
-2020-12-17 16:46:23 DEBUG (Driver) data-> final loop packet is weather/individual-test/appTemp 2020-12-17 16:46:22 EST (1608241582): appTemp: 9.75321522378, dateTime: 1608241582.837473, usUnits: 1
-2020-12-17 16:46:23 DEBUG (Driver) TopicManager data-> outgoing weather/individual-test/outTemp: dateTime: 1608241582.8381944, outTemp: 15.4, usUnits: 1
-2020-12-17 16:46:23 DEBUG (Driver) data-> final loop packet is weather/individual-test/outTemp 2020-12-17 16:46:22 EST (1608241582): dateTime: 1608241582.8381944, outTemp: 15.4, usUnits: 1
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> outgoing weather/individual/altimeter_inHg: 'altimeter': '29.66874642756049', 'dateTime': '1707417518.4922678', 'usUnits': '1'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) data-> final loop packet is weather/individual/altimeter_inHg 2024-02-08 13:38:38 EST (1707417518): 'altimeter': '29.66874642756049', 'dateTime': '1707417518.4922678', 'usUnits': '1'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> outgoing weather/individual/outHumidity: 'dateTime': '1707417518.4641457', 'usUnits': '1', 'weather/individual/outHumidity': '44.0'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) data-> final loop packet is weather/individual/outHumidity 2024-02-08 13:38:38 EST (1707417518): 'dateTime': '1707417518.4641457', 'usUnits': '1', 'weather/individual/outHumidity': '44.0'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> outgoing weather/individual/barometer_inHg: 'barometer': '29.683', 'dateTime': '1707417518.4570503', 'usUnits': '1'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) data-> final loop packet is weather/individual/barometer_inHg 2024-02-08 13:38:38 EST (1707417518): 'barometer': '29.683', 'dateTime': '1707417518.4570503', 'usUnits': '1'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> outgoing weather/individual/windchill_F: 'dateTime': '1707417518.5002737', 'usUnits': '1', 'windchill': '48.7'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) data-> final loop packet is weather/individual/windchill_F 2024-02-08 13:38:38 EST (1707417518): 'dateTime': '1707417518.5002737', 'usUnits': '1', 'windchill': '48.7'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> outgoing weather/individual/dewpoint_F: 'dateTime': '1707417518.4973853', 'dewpoint': '27.775202217594643', 'usUnits': '1'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) data-> final loop packet is weather/individual/dewpoint_F 2024-02-08 13:38:38 EST (1707417518): 'dateTime': '1707417518.4973853', 'dewpoint': '27.775202217594643', 'usUnits': '1'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> outgoing weather/individual/rain_in: 'dateTime': '1707417518.4879045', 'rain': '0.0', 'usUnits': '1'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) data-> final loop packet is weather/individual/rain_in 2024-02-08 13:38:38 EST (1707417518): 'dateTime': '1707417518.4879045', 'rain': '0.0', 'usUnits': '1'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> outgoing weather/individual/pressure_inHg: 'dateTime': '1707417518.490155', 'pressure': '29.143693561183845', 'usUnits': '1'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) data-> final loop packet is weather/individual/pressure_inHg 2024-02-08 13:38:38 EST (1707417518): 'dateTime': '1707417518.490155', 'pressure': '29.143693561183845', 'usUnits': '1'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> outgoing weather/individual/appTemp_F: 'appTemp_F': '44.55262895088905', 'dateTime': '1707417518.4928248', 'usUnits': '1'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) data-> final loop packet is weather/individual/appTemp_F 2024-02-08 13:38:38 EST (1707417518): 'appTemp_F': '44.55262895088905', 'dateTime': '1707417518.4928248', 'usUnits': '1'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> outgoing weather/individual/UV: 'dateTime': '1707417518.4684663', 'usUnits': '1', 'weather/individual/UV': '1.3'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) data-> final loop packet is weather/individual/UV 2024-02-08 13:38:38 EST (1707417518): 'dateTime': '1707417518.4684663', 'usUnits': '1', 'weather/individual/UV': '1.3'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> outgoing weather/individual/outTemp_F: 'dateTime': '1707417518.459993', 'outTemp': '48.7', 'usUnits': '1'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) data-> final loop packet is weather/individual/outTemp_F 2024-02-08 13:38:38 EST (1707417518): 'dateTime': '1707417518.459993', 'outTemp': '48.7', 'usUnits': '1'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> outgoing weather/individual/cloudbase_foot: 'cloudbase_foot': '5245.635859637581', 'dateTime': '1707417518.4969788', 'usUnits': '1'
+weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) data-> final loop packet is weather/individual/cloudbase_foot 2024-02-08 13:38:38 EST (1707417518): 'cloudbase_foot': '5245.635859637581', 'dateTime': '1707417518.4969788', 'usUnits': '1'
 ```
