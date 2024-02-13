@@ -16,3 +16,14 @@ If the values are correct, the problem is probably something in the WeeWX pipeli
 If they are incorrect or missing, the problem is probably related to MQTTSubscribe.
 - Query the WeeWX database. If the value is correct in the database, the problem is probably skin related.
 - If all else fails, set `debug = 1`, restart WeeWX, capture the log from startup and ask for help.
+
+
+o find the root cause, take one piece at a time.
+
+start by running rtl_433 directly.  look a the values there and see if they match what you see on the hardware/reality.
+
+then run weewx-sdr directly.  see what the values look like there.
+
+then run weewxd directly, and check the values in the LOOP output.
+
+finally, run weewxd directly and look at the values coming out of mqtt.
