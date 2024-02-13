@@ -1,5 +1,48 @@
 # Debugging
 
+## MQTTSubscribeDriver
+
+```
+Initialize MQTT
+    connect
+    subscribe
+    start secondary thread
+
+Secondary thread processing
+   receive message, 
+   transform data as necessary
+   put data on a queue (each topic has its own queue)
+
+primary thread
+    For each queue
+        take data off
+        create loop packet
+        yield packet to WeeWX
+```
+       
+## MQTTSubscribeService
+
+```
+Initialize MQTT
+    connect
+    subscribe
+    start secondary thread
+
+Secondary thread processing
+   receive message, 
+   transform data as necessary
+   put data on a queue (each topic has its own queue)
+   
+primary thread
+    Called by WeeWX to augment loop packet
+    For each queue
+        take data off
+        'accumulate' the data for a given observation into a single value (average, sum, first, last, etc)
+        update the loop packet
+```
+        
+        
+        
 The easiest is to verify the expected values are displayed in one of WeeWX skins.
 If it is displaying incorrect data, there are multiple places where an error might have occurred.
 Some of the most common are:
