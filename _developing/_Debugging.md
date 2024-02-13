@@ -1,0 +1,18 @@
+# Debugging
+
+The easiest is to verify the expected values are displayed in one of WeeWX skins.
+If it is displaying incorrect data, there are multiple places where an error might have occurred.
+Some of the most common are:
+
+1. Data is not received from MQTT.
+2. Incorrect transformation.
+3. Incorrect skin configuration.
+
+The following are some things that can be done to help narrow down where the problem is:
+
+- Run WeeWX [directly from the command line](http://www.weewx.com/docs/usersguide.htm#Running_directly).
+This allows one to see the values in the WeeWX loop packets and archive records.
+If the values are correct, the problem is probably something in the WeeWX pipeline that runs after MQTTSubscribe.
+If they are incorrect or missing, the problem is probably related to MQTTSubscribe.
+- Query the WeeWX database. If the value is correct in the database, the problem is probably skin related.
+- If all else fails, set `debug = 1`, restart WeeWX, capture the log from startup and ask for help.

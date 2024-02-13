@@ -1,1 +1,0 @@
-a directory for files that should no be displayed
