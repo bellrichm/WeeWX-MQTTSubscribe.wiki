@@ -66,11 +66,15 @@ Example of information logged is [here](https://github.com/bellrichm/WeeWX-MQTTS
 
 ### MQTTSubscribeDriver primary thread
 
-
-
-&nbsp;&nbsp;&nbsp;&nbsp;[MQTTSubscribeDriver primary thread processing](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#mqttsubscribedriver-primary-thread-processing)<br>
-
-
+This infotmation about the data as it is pulled off the queue and 'sent' to WeeWX.
+Searching on`TopicManager data->`, will display the data pulled from the queue.
+It should match the data displayed when searching on `TopicManager data-> incoming`.
+Because of the asynchronous nature of the two threads, it can be a bit of a challenge finding the matching pairs.
+Searching on `data-> final loop packet is` is the data that is 'sent' to WeeWx.
+If this data is correct, any problems are most likely not with WeeWX.
+Otherwise, it is most likely a MQTTSubscribe problem and rhe previous processing logs need to be looked at closer.
+It might even be necessary to set `debug = 2` and generate new logs.
+Example of information logged is [here](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#mqttsubscribedriver-primary-thread-processing)
 
 ## MQTTSubscribeService
 
