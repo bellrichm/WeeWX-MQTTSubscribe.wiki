@@ -92,13 +92,13 @@ weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribed to mid: 11 is size 
 weewxd[1674906] INFO user.MQTTSubscribe: (Driver) MQTT initialization complete.
 ```
 
-## Secondary thread processing
+## MQTTSubscribeDriver secondary thread processing
 
-```
 The line with the prefix `MessageCallbackProvider data-> incoming` is the 'raw' topic, qos, reatain value, and message received from MQTT.
 The line with the prefix `TopicManager data-> incoming` is the data as it is being placed on a queue to be processed in the primary thread.
 If necessary, the field has been renamed, converted to the appropriate units, etc.
 
+```
 weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) MessageCallbackProvider data-> incoming topic: weather/individual/barometer_inHg, QOS: 0, retain: 0, payload: b'29.683'
 weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> incoming weather/individual/barometer_inHg: 'barometer': '29.683'
 weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) MessageCallbackProvider data-> incoming topic: weather/individual/outTemp_F, QOS: 0, retain: 0, payload: b'48.7'
@@ -123,7 +123,7 @@ weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) MessageCallbackProvider data-
 weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> incoming weather/individual/windchill_F: 'windchill': '48.7'
 ```
 
-## Primary thread processing
+## MQTTSubscribeDriver primary thread processing
 
 The line with the prefix `TopicManager data->` is the data as its pulled of the queue to be processed.
 The line with the prefix `data-> final loop packet is` is the loop packet that is returned to WeeWX to be processed.
@@ -151,4 +151,67 @@ weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> outgoing 
 weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) data-> final loop packet is weather/individual/outTemp_F 2024-02-08 13:38:38 EST (1707417518): 'dateTime': '1707417518.459993', 'outTemp': '48.7', 'usUnits': '1'
 weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> outgoing weather/individual/cloudbase_foot: 'cloudbase_foot': '5245.635859637581', 'dateTime': '1707417518.4969788', 'usUnits': '1'
 weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) data-> final loop packet is weather/individual/cloudbase_foot 2024-02-08 13:38:38 EST (1707417518): 'cloudbase_foot': '5245.635859637581', 'dateTime': '1707417518.4969788', 'usUnits': '1'
+```
+
+## MQTTSubscribeService secondary thread processing
+
+The line with the prefix `MessageCallbackProvider data-> incoming` is the 'raw' topic, qos, reatain value, and message received from MQTT.
+The line with the prefix `TopicManager data-> incoming` is the data as it is being placed on a queue to be processed in the primary thread.
+If necessary, the field has been renamed, converted to the appropriate units, etc.
+
+```
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) MessageCallbackProvider data-> incoming topic: weather/individual/barometer_inHg, QOS: 0, retain: 0, payload: b'29.412'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> incoming weather/individual/barometer_inHg: 'barometer': '29.412'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) MessageCallbackProvider data-> incoming topic: weather/individual/outTemp_F, QOS: 0, retain: 0, payload: b'22.1'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> incoming weather/individual/outTemp_F: 'outTemp': '22.1'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) MessageCallbackProvider data-> incoming topic: weather/individual/outHumidity, QOS: 0, retain: 0, payload: b'59.0'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> incoming weather/individual/outHumidity: 'weather/individual/outHumidity': '59.0'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) MessageCallbackProvider data-> incoming topic: weather/individual/UV, QOS: 0, retain: 0, payload: b'0.0'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> incoming weather/individual/UV: 'weather/individual/UV': '0.0'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) MessageCallbackProvider data-> incoming topic: weather/individual/rain_in, QOS: 0, retain: 0, payload: b'0.0'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> incoming weather/individual/rain_in: 'rain': '0.0'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) MessageCallbackProvider data-> incoming topic: weather/individual/pressure_inHg, QOS: 0, retain: 0, payload: b'28.85611449159812'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> incoming weather/individual/pressure_inHg: 'pressure': '28.85611449159812'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) MessageCallbackProvider data-> incoming topic: weather/individual/altimeter_inHg, QOS: 0, retain: 0, payload: b'29.376962790687124'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> incoming weather/individual/altimeter_inHg: 'altimeter': '29.376962790687124'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) MessageCallbackProvider data-> incoming topic: weather/individual/appTemp_F, QOS: 0, retain: 0, payload: b'16.321245990614706'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> incoming weather/individual/appTemp_F: 'appTemp_F': '16.321245990614706'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) MessageCallbackProvider data-> incoming topic: weather/individual/cloudbase_foot, QOS: 0, retain: 0, payload: b'3242.850257526233'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> incoming weather/individual/cloudbase_foot: 'cloudbase': '3242.850257526233'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) MessageCallbackProvider data-> incoming topic: weather/individual/dewpoint_F, QOS: 0, retain: 0, payload: b'9.987458866884577'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> incoming weather/individual/dewpoint_F: 'dewpoint': '9.987458866884577'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) MessageCallbackProvider data-> incoming topic: weather/individual/windchill_F, QOS: 0, retain: 0, payload: b'22.1'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> incoming weather/individual/windchill_F: 'windchill': '22.1'
+```
+
+## MQTTSubscribeService primary thread processing
+
+The line with the prefix `TopicManager data-> outgoing` todo - doc
+The line with the prefix `TopicManager data-> outgoing accumulated` todo - doc
+The line with the prefix `data-> final loop packet is` is the loop packet that is returned to WeeWX to be processed.
+
+```
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> outgoing weather/individual/altimeter_inHg: 'altimeter': '29.376962790687124', 'dateTime': '1707942725.706721', 'usUnits': '1'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> outgoing accumulated weather/individual/altimeter_inHg: 'altimeter': '29.376962790687124', 'dateTime': '1707942727.0', 'usUnits': '1'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> outgoing weather/individual/outHumidity: 'dateTime': '1707942725.675143', 'usUnits': '1', 'weather/individual/outHumidity': '59.0'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> outgoing accumulated weather/individual/outHumidity: 'dateTime': '1707942727.0', 'usUnits': '1', 'weather/individual/outHumidity': '59.0'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> outgoing weather/individual/barometer_inHg: 'barometer': '29.412', 'dateTime': '1707942725.6694124', 'usUnits': '1'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> outgoing accumulated weather/individual/barometer_inHg: 'barometer': '29.412', 'dateTime': '1707942727.0', 'usUnits': '1'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> outgoing weather/individual/windchill_F: 'dateTime': '1707942725.7109332', 'usUnits': '1', 'windchill': '22.1'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> outgoing accumulated weather/individual/windchill_F: 'dateTime': '1707942727.0', 'usUnits': '1', 'windchill': '22.1'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> outgoing weather/individual/dewpoint_F: 'dateTime': '1707942725.7087193', 'dewpoint': '9.987458866884577', 'usUnits': '1'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> outgoing accumulated weather/individual/dewpoint_F: 'dateTime': '1707942727.0', 'dewpoint': '9.987458866884577', 'usUnits': '1'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> outgoing weather/individual/rain_in: 'dateTime': '1707942725.7006016', 'rain': '0.0', 'usUnits': '1'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> outgoing accumulated weather/individual/rain_in: 'dateTime': '1707942727.0', 'rain': '0.0', 'usUnits': '1'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> outgoing weather/individual/pressure_inHg: 'dateTime': '1707942725.703926', 'pressure': '28.85611449159812', 'usUnits': '1'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> outgoing accumulated weather/individual/pressure_inHg: 'dateTime': '1707942727.0', 'pressure': '28.85611449159812', 'usUnits': '1'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> outgoing weather/individual/appTemp_F: 'appTemp_F': '16.321245990614706', 'dateTime': '1707942725.7071662', 'usUnits': '1'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> outgoing accumulated weather/individual/appTemp_F: 'appTemp_F': '16.321245990614706', 'dateTime': '1707942727.0', 'usUnits': '1'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> outgoing weather/individual/UV: 'dateTime': '1707942725.6772335', 'usUnits': '1', 'weather/individual/UV': '0.0'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> outgoing accumulated weather/individual/UV: 'dateTime': '1707942727.0', 'usUnits': '1', 'weather/individual/UV': '0.0'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> outgoing weather/individual/outTemp_F: 'dateTime': '1707942725.6712642', 'outTemp': '22.1', 'usUnits': '1'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> outgoing accumulated weather/individual/outTemp_F: 'dateTime': '1707942727.0', 'outTemp': '22.1', 'usUnits': '1'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> outgoing weather/individual/cloudbase_foot: 'cloudbase': '3242.850257526233', 'dateTime': '1707942725.7076175', 'usUnits': '1'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> outgoing accumulated weather/individual/cloudbase_foot: 'cloudbase': '3242.850257526233', 'dateTime': '1707942727.0', 'usUnits': '1'
+weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) data-> final packet is 2024-02-14 15:32:07 EST (1707942727): 'altimeter': '29.376962790687124', 'appTemp_F': '16.321245990614706', 'barometer': '29.412', 'cloudbase': '3242.850257526233', 'dateTime': '1707942727.0', 'dewpoint': '9.987458866884577', 'outTemp': '22.1', 'pressure': '28.85611449159812', 'rain': '0.0', 'usUnits': '1', 'weather/individual/outHumidity': '59.0', 'weather/individual/UV': '0.0', 'windchill': '22.1'
 ```
