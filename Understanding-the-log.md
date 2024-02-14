@@ -186,8 +186,9 @@ weewxd[30829]: DEBUG user.MQTTSubscribe: (Service) TopicManager data-> incoming 
 
 ## MQTTSubscribeService primary thread processing
 
-The line with the prefix `TopicManager data-> outgoing` todo - doc
-The line with the prefix `TopicManager data-> outgoing accumulated` todo - doc
+The line with the prefix `TopicManager data-> outgoing` is the data as its pulled of the queue to be processed.
+If an observation is pulled off the queue more than once, it is 'accumulated' (averaged, summed, etc)
+The line with the prefix `TopicManager data-> outgoing accumulated` is the result of this 'accumulation process'.
 The line with the prefix `data-> final loop packet is` is the loop packet that is returned to WeeWX to be processed.
 
 ```

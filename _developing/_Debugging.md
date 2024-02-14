@@ -42,8 +42,12 @@ primary thread
 
 &nbsp;&nbsp;&nbsp;&nbsp;[Initialization](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#initialization)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[MQTT Initialization](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#mqtt-initialization)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[Secondary thread processing](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#secondary-thread-processing)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[Primary thread processing](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#primary-thread-processing)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[MQTTSubscribeDriver secondary thread processing](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#mqttsubscribedriver-secondary-thread-processing)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[MQTTSubscribeDriver primary thread processing](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#mqttsubscribedriver-primary-thread-processing)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[MQTTSubscribeService secondary thread processing](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#mqttsubscribeservice-secondary-thread-processing)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[MQTTSubscribeService primary thread processing](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#mqttsubscribeservice-primary-thread-processing)<br>
+
+
 
 
 ## MQTTSubscribeService
