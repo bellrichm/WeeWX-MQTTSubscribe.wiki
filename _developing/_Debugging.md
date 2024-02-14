@@ -13,6 +13,11 @@ the invocation would look something like this.
 python3 $USER_ROOT/MQTTSubscribe.py simulate $RUN_MODE --conf mqttsubscribe.template.conf --verbose --log-file=log.txt
 ```
 
+Below is information that one can use to debugging.
+But, feel free to [open an issue](https://github.com/bellrichm/WeeWX-MQTTSubscribe/issues/new),
+[start a discussion in github](https://github.com/bellrichm/WeeWX-MQTTSubscribe/discussions/new),
+or [post on WeeWX google group](https://groups.google.com/g/weewx-user).
+
 ## MQTTSubscribeDriver
 
 In order to debug, one needs to have an understanding of the processing performed by MQTTSubscribeDriver.
@@ -25,28 +30,45 @@ Initialize MQTT
     subscribe
     start secondary thread
 
-Secondary thread processing
+MQTTSubscribeDriver secondary thread processing
    receive message, 
    transform data as necessary
    put data on a queue (each topic has its own queue)
 
-primary thread
+MQTTSubscribeDriver primary thread
     For each queue
         take data off
         create loop packet
         yield packet to WeeWX
 ```
        
+### Initialize MQTTSubscribe
+
+Most of the information logged for this processing will not be ueful to the average use of MQTTSubscribe.
+But this information can be **very** useful to the developers of MQTTSubscribe.
+Information related to configuring the MQTT connection is logged and should be reviewed for correctness.
+Example of information logged is [here](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#mqtt-parameters).
+
+### Initialize MQTT
+
+This has information about establishing the MQTT connection and subscriptions.
+It should be reviewed to ensure the connection was established and the expected topics were subscribed to.
+Example of information logged is [here](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#mqtt-initialization)
+
+### MQTTSubscribeDriver secondary thread processing
+
+This is information about the data received from MQTT and its transformed value.
+Searching on`MessageCallbackProvider data-> incoming`, will display the raw data received from MQTT.
+It should be reviewed to ensure the expected data is being received.
+Searching on `TopicManager data-> incoming`, will display the data after the configured transformations have happened.
+It is the data that will be in the WeeWX loop packet.
+Example of information logged is [here](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#mqttsubscribedriver-secondary-thread-processing)
+
+### MQTTSubscribeDriver primary thread
 
 
 
-&nbsp;&nbsp;&nbsp;&nbsp;[Initialization](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#initialization)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[MQTT Initialization](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#mqtt-initialization)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[MQTTSubscribeDriver secondary thread processing](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#mqttsubscribedriver-secondary-thread-processing)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[MQTTSubscribeDriver primary thread processing](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#mqttsubscribedriver-primary-thread-processing)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[MQTTSubscribeService secondary thread processing](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#mqttsubscribeservice-secondary-thread-processing)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[MQTTSubscribeService primary thread processing](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#mqttsubscribeservice-primary-thread-processing)<br>
-
 
 
 
@@ -59,45 +81,24 @@ Initialize MQTT
     subscribe
     start secondary thread
 
-Secondary thread processing
+MQTTSubscribeService secondary thread processing
    receive message, 
    transform data as necessary
    put data on a queue (each topic has its own queue)
    
-primary thread
+MQTTSubscribeService primary thread
     Called by WeeWX to augment loop packet
     For each queue
         take data off
         'accumulate' the data for a given observation into a single value (average, sum, first, last, etc)
         update the loop packet
 ```
-        
-        
-        
-The easiest is to verify the expected values are displayed in one of WeeWX skins.
-If it is displaying incorrect data, there are multiple places where an error might have occurred.
-Some of the most common are:
-
-1. Data is not received from MQTT.
-2. Incorrect transformation.
-3. Incorrect skin configuration.
-
-The following are some things that can be done to help narrow down where the problem is:
-
-- Run WeeWX [directly from the command line](http://www.weewx.com/docs/usersguide.htm#Running_directly).
-This allows one to see the values in the WeeWX loop packets and archive records.
-If the values are correct, the problem is probably something in the WeeWX pipeline that runs after MQTTSubscribe.
-If they are incorrect or missing, the problem is probably related to MQTTSubscribe.
-- Query the WeeWX database. If the value is correct in the database, the problem is probably skin related.
-- If all else fails, set `debug = 1`, restart WeeWX, capture the log from startup and ask for help.
 
 
-o find the root cause, take one piece at a time.
+### MQTTSubscribeService secondary thread processing
 
-start by running rtl_433 directly.  look a the values there and see if they match what you see on the hardware/reality.
+(https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#mqttsubscribeservice-secondary-thread-processing)
 
-then run weewx-sdr directly.  see what the values look like there.
+### MQTTSubscribeService  primary thread
 
-then run weewxd directly, and check the values in the LOOP output.
-
-finally, run weewxd directly and look at the values coming out of mqtt.
+(https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#mqttsubscribeservice-primary-thread-processing)
