@@ -92,9 +92,7 @@ weewxd[1674906] INFO user.MQTTSubscribe: (Driver) Subscribed to mid: 11 is size 
 weewxd[1674906] INFO user.MQTTSubscribe: (Driver) MQTT initialization complete.
 ```
 
-## Processing
-
-### Secondary thread
+## Secondary thread processing
 
 ```
 The line with the prefix `MessageCallbackProvider data-> incoming` is the 'raw' topic, qos, reatain value, and message received from MQTT.
@@ -125,7 +123,7 @@ weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) MessageCallbackProvider data-
 weewxd[1674906] DEBUG user.MQTTSubscribe: (Driver) TopicManager data-> incoming weather/individual/windchill_F: 'windchill': '48.7'
 ```
 
-### Primary thread
+## Primary thread processing
 
 The line with the prefix `TopicManager data->` is the data as its pulled of the queue to be processed.
 The line with the prefix `data-> final loop packet is` is the loop packet that is returned to WeeWX to be processed.
