@@ -1,5 +1,15 @@
 # Debugging
 
+https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Simulator-mode
+
+not impact running WeeWX install
+specify log
+
+initialize environment (need a different word)
+
+python3 $USER_ROOT/MQTTSubscribe.py simulate $RUN_MODE --conf mqttsubscribe.template.conf --verbose --log-file=log.txt
+
+
 ## MQTTSubscribeDriver
 
 ```
