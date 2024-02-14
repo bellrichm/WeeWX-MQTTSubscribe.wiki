@@ -1,18 +1,25 @@
 # Debugging
 
-https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Simulator-mode
+It is highly recommended that when debugging, MQTTSubscribe is run in [simulator mode](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Simulator-mode).
+This has the following advantages.
+- It does not impact a running WeeWX installation.
+- It is easy to increase logging to the `debug` level.
+- Logging can easily be redirected to a different location.
 
-not impact running WeeWX install
-specify log
+After [initializing MQTTSubscribes context](https://github.com/bellrichm/WeeWX-MQTTSubscribe?tab=readme-ov-file#initialize-mqttsubscribes-runtime),
+the invocation would look something like this.
 
-initialize environment (need a different word)
-
+```
 python3 $USER_ROOT/MQTTSubscribe.py simulate $RUN_MODE --conf mqttsubscribe.template.conf --verbose --log-file=log.txt
-
+```
 
 ## MQTTSubscribeDriver
 
+In order to debug, one needs to have an understanding of the processing performed by MQTTSubscribeDriver.
+At a high level there are three main areas as outlined below.
+
 ```
+Initialize MQTTSubscribe
 Initialize MQTT
     connect
     subscribe
@@ -30,9 +37,19 @@ primary thread
         yield packet to WeeWX
 ```
        
+
+
+
+&nbsp;&nbsp;&nbsp;&nbsp;[Initialization](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#initialization)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[MQTT Initialization](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#mqtt-initialization)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Secondary thread processing](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#secondary-thread-processing)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Primary thread processing](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#primary-thread-processing)<br>
+
+
 ## MQTTSubscribeService
 
 ```
+Initialize MQTTSubscribe
 Initialize MQTT
     connect
     subscribe

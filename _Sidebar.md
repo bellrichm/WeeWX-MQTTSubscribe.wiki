@@ -83,7 +83,9 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;[Initialization](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#initialization)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[MQTT Initialization](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#mqtt-initialization)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[Processing](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#processing)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Secondary thread processing](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#secondary-thread-processing)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Primary thread processing](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Understanding-the-log#primary-thread-processing)<br>
+
 
 
 </details>
