@@ -2,6 +2,7 @@
 
 It is highly recommended that when debugging, MQTTSubscribe is run in [simulator mode](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Simulator-mode).
 This has the following advantages.
+
 - It does not impact a running WeeWX installation.
 - It is easy to increase logging to the `debug` level.
 - Logging can easily be redirected to a different location.
@@ -41,7 +42,7 @@ MQTTSubscribeDriver primary thread
         create loop packet
         yield packet to WeeWX
 ```
-       
+
 ### Initialize MQTTSubscribe
 
 Most of the information logged for this processing will not be ueful to the average use of MQTTSubscribe.
@@ -98,7 +99,6 @@ MQTTSubscribeService primary thread
         update the loop packet
 ```
 
-
 ### MQTTSubscribeService secondary thread processing
 
 This is information about the data received from MQTT and its transformed value.
@@ -114,7 +114,8 @@ This information about the data as it is pulled off the queue and 'sent' to WeeW
 Searching on`TopicManager data->`, will display the data pulled from the queue.
 It should match the data displayed when searching on `TopicManager data-> incoming`.
 Because of the asynchronous nature of the two threads, it can be a bit of a challenge finding the matching pairs.
-If an observation is pulled off the queue more than once, it is 'accumulated' (averaged, summed, etc) The line with the prefix TopicManager data-> outgoing accumulated is the result of this 'accumulation process'.
+If an observation is pulled off the queue more than once, it is 'accumulated' (averaged, summed, etc.).
+The line with the prefix TopicManager data-> outgoing accumulated is the result of this 'accumulation process'.
 Searching on `data-> final loop packet is` is the data that is 'sent' to WeeWx.
 If this data is correct, any problems are most likely not with WeeWX.
 Otherwise, it is most likely a MQTTSubscribe problem and rhe previous processing logs need to be looked at closer.
