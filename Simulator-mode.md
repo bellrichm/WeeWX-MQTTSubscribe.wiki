@@ -92,7 +92,7 @@ The WeeWX configuration file. Typicall weewx.conf.
 
 Log to console in addition to syslog.
   
-### --log-file LOG_FILE
+### --logging-file LOGGING_FILE
 
 Log to specified file.
 
@@ -123,7 +123,7 @@ Log to console in addition to syslog.
 
 The frequency that the simulated loop packets/archive records arrive.
 
-### --log-file LOG_FILE
+### --logging-file LOGGING_FILE
 
 Log to specified file.
 

@@ -10,7 +10,7 @@ After [initializing MQTTSubscribes context](https://github.com/bellrichm/WeeWX-M
 the invocation would look something like this.
 
 ```
-python3 $USER_ROOT/MQTTSubscribe.py simulate $RUN_MODE --conf mqttsubscribe.template.conf --verbose --log-file=log.txt
+python3 $USER_ROOT/MQTTSubscribe.py simulate $RUN_MODE --conf mqttsubscribe.template.conf --verbose --logging-file=log.txt
 ```
 
 Below is information that one can use to debugging.
