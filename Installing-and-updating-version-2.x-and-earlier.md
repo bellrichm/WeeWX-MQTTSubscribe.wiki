@@ -121,7 +121,10 @@ For example,
 nano $CONFIG_FILE
 ```
 
-**Note:** For package installs, the above commands needs to be prefixed with `sudo`.
+**Note, for package installs:**  
+If you just installed WeeWX, you may need to create a new shell/terminal or logout/login
+for the user that installed WeeWX to have permission to update WeeWX.
+For more information see [Understanding permissions](https://github.com/weewx/weewx/wiki/Understanding-permissions#the-weewx-user-and-group)
 
 ### Restart WeeWX
 
