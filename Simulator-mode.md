@@ -96,13 +96,14 @@ Log to console in addition to syslog.
 
 Log to specified file.
 
+### --logging-level
+
+Specify the level of logging.
+Valid values are, DEBUG, INFO, TRACE.
+
 ### --records RECORD_COUNT
 
 The number of archive records to create.
-  
-### --verbose
-
-Log extra output (debug=1).  
 
 ## service simulation options
 
@@ -126,6 +127,11 @@ The frequency that the simulated loop packets/archive records arrive.
 
 Log to specified file.
 
+### --logging-level
+
+Specify the level of logging.
+Valid values are, DEBUG, INFO, TRACE.
+
 ### --records RECORD_COUNT
 
 The number of archive records to create.
@@ -133,7 +139,5 @@ The number of archive records to create.
 ### --units {US,METRIC,METRICWX}
 
 The default units if not in MQTT payload.
-
-### --verbose
 
 Log extra output (debug=1).
