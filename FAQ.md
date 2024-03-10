@@ -14,7 +14,7 @@ But, if one is OK with the results WeeWX versions earlier than 4.6.1 returns, MQ
 
 </details>
 
-<details>
+<details id="v5_support">
 <summary>Why does support for WeeWX 5.x start at WeeWX 5.0.1 and not 5.0.0?</summary>
 
 At 5.0.1 WeeWX was updated to run as the `weewx` user and not as `root`.
