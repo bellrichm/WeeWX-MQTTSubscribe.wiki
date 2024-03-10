@@ -59,6 +59,15 @@
 
 </details>
 
+<details>
+    <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Parser-mode">Parser Mode</a></summary>
+
+&nbsp;&nbsp;&nbsp;&nbsp;[Environment setup](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Parser-mode#environment-setup)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Invocation](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Parser-mode#invocation)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Options](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Parser-mode#options)<br>
+
+</details>
+
 <a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/individual-example">Example individual Configuration</a><br>
 
 <details>
