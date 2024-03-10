@@ -3,7 +3,7 @@
 <details>
 <summary>Why does support for WeeWX 4.x start at WeeWX 4.6.1 and not 4.6.0 (or even 4.0.0)?</summary>
 
-<p id=v4_support>At 4.6.1 WeeWX fixed [737](https://github.com/weewx/weewx/issues/737).
+<p id="v4_support">At 4.6.1 WeeWX fixed [737](https://github.com/weewx/weewx/issues/737).
 In prior versions if there was no data a 0 was returned.
 Now None is returned.
 
