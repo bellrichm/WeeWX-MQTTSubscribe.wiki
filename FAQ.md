@@ -12,8 +12,14 @@ But, if one is OK with the results WeeWX versions earlier than 4.6.1 returns, MQ
 </details>
 
 <details>
-<summary>Why does support for WeeWX 5.x start at WeeWX 5.0.1?</summary>
+<summary>Why does support for WeeWX 5.x start at WeeWX 5.0.1 and not 5.0.0?</summary>
 
-https://groups.google.com/g/weewx-user/c/GR8Tmi8ud9g/m/ev6q2qOEAwAJ
+At 5.0.1 WeeWX was updated to run as the `weewx` user and not as `root`.
+All of MQTTSubscribe’s documentation has been updated to reflect this change.
+See, 
+[https://groups.google.com/g/weewx-user/c/GR8Tmi8ud9g/m/ev6q2qOEAwAJ](https://groups.google.com/g/weewx-user/c/GR8Tmi8ud9g/m/ev6q2qOEAwAJ) for additional information.
+
+**Note**, it is not a good idea to be running WeeWX 5.0.0.
+See, [https://groups.google.com/g/weewx-user/c/fa2y3wTr-AE](https://groups.google.com/g/weewx-user/c/fa2y3wTr-AE) for additional information.
 
 </details>
