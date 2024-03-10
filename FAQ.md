@@ -1,16 +1,16 @@
+<!-- markdownlint-disable first-line-heading no-inline-html  -->
+
 <details>
 <summary>Why does support for WeeWX 4.x start at WeeWX 4.6.1 and not 4.6.0 (or even 4.0.0)?</summary>
 
-###### Why does support for WeeWX 4.x start at WeeWX 4.6.1 and not 4.6.0 (or even 4.0.0)?
-
-At 4.6.1 WeeWX fixed [737](https://github.com/weewx/weewx/issues/737).
-In prior versions if there was no data a 0 was returned. 
+<p id=v4_support>At 4.6.1 WeeWX fixed [737](https://github.com/weewx/weewx/issues/737).
+In prior versions if there was no data a 0 was returned.
 Now None is returned.
 
 This resulted MQTTSubscribe having different test results for WeeWX 4.6.1 and later.
 To keep things simple, the MQTTSubscribe tests were updated to work against 4.6.1 and later.
 Since MQTTSubscribe is not tested against earlier versions, these are not supported.
-But, if one is OK with the results WeeWX versions earlier than 4.6.1 returns, MQTTSubscribe *should* work. 
+But, if one is OK with the results WeeWX versions earlier than 4.6.1 returns, MQTTSubscribe *should* work.
 
 </details>
 
@@ -19,8 +19,9 @@ But, if one is OK with the results WeeWX versions earlier than 4.6.1 returns, MQ
 
 At 5.0.1 WeeWX was updated to run as the `weewx` user and not as `root`.
 All of MQTTSubscribe’s documentation has been updated to reflect this change.
-See, 
-[https://groups.google.com/g/weewx-user/c/GR8Tmi8ud9g/m/ev6q2qOEAwAJ](https://groups.google.com/g/weewx-user/c/GR8Tmi8ud9g/m/ev6q2qOEAwAJ) for additional information.
+See,
+[https://groups.google.com/g/weewx-user/c/GR8Tmi8ud9g/m/ev6q2qOEAwAJ](https://groups.google.com/g/weewx-user/c/GR8Tmi8ud9g/m/ev6q2qOEAwAJ)
+for additional information.
 
 **Note**, it is not a good idea to be running WeeWX 5.0.0.
 See, [https://groups.google.com/g/weewx-user/c/fa2y3wTr-AE](https://groups.google.com/g/weewx-user/c/fa2y3wTr-AE) for additional information.
