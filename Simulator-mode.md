@@ -139,5 +139,3 @@ The number of archive records to create.
 ### --units {US,METRIC,METRICWX}
 
 The default units if not in MQTT payload.
-
-Log extra output (debug=1).
