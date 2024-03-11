@@ -1,5 +1,14 @@
 <!-- markdownlint-disable first-line-heading no-inline-html  -->
 
+<!-- MQTTSubscribe runtime  -->
+<details>
+<summary><b>Why do I have to initialize MQTTSubscribe’s runtime?</b></summary>
+
+Coming soon…
+
+</details>
+
+<!-- WeeWX 4.x support  -->
 <details>
 <summary><b>Why does support for WeeWX 4.x start at WeeWX 4.6.1 and not 4.6.0 (or even 4.0.0)?</b></summary>
 
@@ -14,6 +23,7 @@ But, if one is OK with the results WeeWX versions earlier than 4.6.1 returns, MQ
 
 </details>
 
+<!-- WeeWX 5.x support  -->
 <details>
 <summary><b>Why does support for WeeWX 5.x start at WeeWX 5.0.1 and not 5.0.0?</b></summary>
 
