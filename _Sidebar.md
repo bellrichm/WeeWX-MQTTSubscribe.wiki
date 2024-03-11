@@ -83,21 +83,7 @@
 
 <a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Example-unit-and-unit-customization">Example unit and unit group customization</a><br>
 
-
-
-
-<details>
-<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/FAQ">FAQ</a></summary>
-
-&nbsp;&nbsp;&nbsp;&nbsp;[Why 4.6.1?](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/FAQ#v4_support)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[Why 5.0.1?](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/FAQ#v5_support)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[json message with array](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/json-example#json-message-with-array)<br>
-
-</details>
-
-
-
-
+<a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/FAQ">FAQ</a><br>
 
 <details>
 <summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Debugging">Debugging</a></summary>
