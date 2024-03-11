@@ -1,6 +1,4 @@
-
-
-
+<!-- markdownlint-disable first-line-heading  no-bare-urls line-length no-space-in-code  -->
 
 Here are the options removed and the replacements.
 | Option prior to 2.0.0 | Option in 2.0.0 |

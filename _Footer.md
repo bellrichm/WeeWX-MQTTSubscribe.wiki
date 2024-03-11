@@ -1,3 +1,4 @@
+<!-- markdownlint-disable first-line-heading no-emphasis-as-heading  -->
 **Getting Help**
 
 Feel free to [open an issue](https://github.com/bellrichm/WeeWX-MQTTSubscribe/issues/new),
