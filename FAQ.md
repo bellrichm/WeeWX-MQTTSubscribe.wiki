@@ -1,7 +1,7 @@
 <!-- markdownlint-disable first-line-heading no-inline-html  -->
 
 <details>
-<summary>Why does support for WeeWX 4.x start at WeeWX 4.6.1 and not 4.6.0 (or even 4.0.0)?</summary>
+<summary><b>Why does support for WeeWX 4.x start at WeeWX 4.6.1 and not 4.6.0 (or even 4.0.0)?</b></summary>
 
 At 4.6.1 WeeWX fixed [737](https://github.com/weewx/weewx/issues/737).
 In prior versions if there was no data a 0 was returned.
@@ -15,7 +15,7 @@ But, if one is OK with the results WeeWX versions earlier than 4.6.1 returns, MQ
 </details>
 
 <details>
-<summary>Why does support for WeeWX 5.x start at WeeWX 5.0.1 and not 5.0.0?</summary>
+<summary><b>Why does support for WeeWX 5.x start at WeeWX 5.0.1 and not 5.0.0?</b></summary>
 
 At 5.0.1 WeeWX was updated to run as the `weewx` user and not as `root`.
 All of MQTTSubscribe’s documentation has been updated to reflect this change.
