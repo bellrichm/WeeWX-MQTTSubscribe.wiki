@@ -4,7 +4,13 @@
 <details>
 <summary><b>Why do I have to initialize MQTTSubscribe’s runtime?</b></summary>
 
-Coming soon…
+WeeWX has [3 installation](http://www.weewx.com/docs/5.0/#installation) methods, ‘package’, pip, and ‘git’.
+Each of these methods puts WeeWX files in different [locations](http://www.weewx.com/docs/5.0/usersguide/where/).
+WeeWX does not provide a mechanism to programmatically determine the location of files,
+so it falls to the end user to provide this information.
+Instead of writing 3 versions of instructions, 1 for each installation method, environment variables are set with location of the files.
+This makes writing and supporting the documentation easier.
+Hopefully it also makes reading the documentation easier.
 
 </details>
 
