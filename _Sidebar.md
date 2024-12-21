@@ -64,7 +64,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp;[Environment setup](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Parser-mode#environment-setup)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;[Invocation](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Parser-mode#invocation)<br>
-&nbsp;&nbsp;&nbsp;&nbsp;[Options](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Parser-mode#options)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;[Options](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Parser-mode#options)<fbr>
 
 </details>
 
@@ -80,6 +80,9 @@
 </details>
 
 <a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/keyword-example">Example keyword Configuration</a><br>
+
+<a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/multiple-type-example">Example Configuration with multiple types</a><br>
+
 
 <a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Example-unit-and-unit-customization">Example unit and unit group customization</a><br>
 
