@@ -93,7 +93,7 @@ Set to `true` if the field should be ignored. The default is `false`.
 
 ### The `[[[[message]]]]` sections
 
-Overrides the [`[[topics]][[[message]]]`](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Common-Options#message) settings for this specific topic.
+Overrides the [`[[topics]] [[[message]]]`](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Common-Options#message) settings for this specific topic.
 
 ### The `[[[[field-name]]]]` sections
 
