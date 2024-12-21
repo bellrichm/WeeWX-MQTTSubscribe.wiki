@@ -93,6 +93,8 @@ Set to `true` if the field should be ignored. The default is `false`.
 
 ### The `[[[[message]]]]` sections
 
+Overrides the (`[[topics]][[[message]]]`](Common-Options.md#message) settings
+
 TODO - overrides the default, add link
 
 ### The `[[[[field-name]]]]` sections
