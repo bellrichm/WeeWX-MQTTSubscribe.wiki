@@ -43,19 +43,19 @@ Then the configuration would look something like this.
     # Default is: None
     password = None
 
-    # Configuration for the message callback.
-    [[message_callback]]
-        # The format of the MQTT payload.
-        # Currently support: individual, json, keyword
-        # Must be specified.
-        type = json
-
     [[topics]]
         # Units for MQTT payloads without unit value.
         # Valid values: US, METRIC, METRICWX
         # For more information see, http://weewx.com/docs/customizing.htm#units
         # Default is US
         unit_system = US
+
+        # Configuration for the message callback
+        [[[message]]]
+            # The format of the MQTT payload.
+            # Currently support: individual, json, keyword
+            # Must be specified.
+            type = json
 
         # The first topic to subscribe to. 
         [[[first/topic]]]
@@ -136,16 +136,6 @@ Then the configuration would look something like this.
     # Default is: None
     password = None
 
-    # Configuration for the message callback.
-    [[message_callback]]
-        # The format of the MQTT payload.
-        # Currently support: individual, json, keyword
-        # Must be specified.
-        type = json
-
-        # When the json is nested, the delimiter between the hierarchies.
-        # Default is _.
-        flatten_delimiter = "_"
 
     [[topics]]
         # Units for MQTT payloads without unit value.
@@ -153,6 +143,17 @@ Then the configuration would look something like this.
         # For more information see, http://weewx.com/docs/customizing.htm#units
         # Default is US
         unit_system = US
+
+        # Configuration for the message callback.
+        [[[message]]
+            # The format of the MQTT payload.
+            # Currently support: individual, json, keyword
+            # Must be specified.
+            type = json
+
+            # When the json is nested, the delimiter between the hierarchies.
+            # Default is _.
+        f   latten_delimiter = "_"
 
         # The first topic to subscribe to. 
         [[[first/topic]]]
@@ -216,10 +217,6 @@ Then the configuration would look something like this.
     # password for broker authentication.
     # Default is: None
     password = None
-
-    # Configuration for the message callback.
-    [[message_callback]]
-
 
     [[topics]]
         # Units for MQTT payloads without unit value.
