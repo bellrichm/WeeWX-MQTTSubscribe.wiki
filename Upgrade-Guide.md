@@ -12,9 +12,12 @@ Python 3.7 or higher is now required. Active support ended June 2020 and securit
 
 WeeWX 4 or higher is required. Support for Python 3 was introduced in WeeWX 4 in April 2020.
 
-MQTTSubscribe now validates the MQTTSubscribe configuration on startup and the default behavior is to stop on any errors. 
-Ideally this would have been in release 1.
-If false errors are reported, or if for some reason one to run MQTTSubscribe anyway, setting [stop_on_validation_errors=false](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Common-Options#stop_on_validation_errors--true) will only log the errors.
+MQTTSubscribe now validates the MQTTSubscribe configuration on startup.
+The default behavior is to log any errors and continue, allowing WeeWX to startup.
+Ideally errors would stop WeeWX from starting. 
+But to make V3 more backward compatible, it was decided to just log the errors by default.
+Note, some of these errors were silently ignored in previous versions.
+Note, new installs will have the [stop_on_validation_errors=true](https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Common-Options#stop_on_validation_errors)
 
 ### Upgrade Steps
 

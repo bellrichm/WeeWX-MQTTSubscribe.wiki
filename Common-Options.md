@@ -39,10 +39,10 @@ password for broker authentication. The default is `None`.
 
 The port to connect to. The default  is `1883`.
 
-### stop_on_validation_errors = true
+### stop_on_validation_errors
 
 Controls if validation errors raise an exception (stopping WeeWX from starting) or only logged.
-Default is false.
+Default is `false`.
 
 ### username
 
