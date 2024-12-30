@@ -15,6 +15,13 @@ The default is `loop`.
 
 The clean_session parameter that is passed into the creation of the MQTT client. The default is `true`.
 
+### clean_start
+
+The clean_start parameter that is passed into the creation of the MQTT client.
+Valid values are `true`, `false`, and `MQTT_CLEAN_START_FIRST_ONLY`.
+The default is `MQTT_CLEAN_START_FIRST_ONLY`.
+This option is only valid with a the `protocol` option set to `MQTTv5`.
+
 ### clientid
 
 The client id to use when connecting.
