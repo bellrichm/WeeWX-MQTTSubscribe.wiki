@@ -26,6 +26,12 @@ Where xxxx is a random number between 1000 and 9999.
 
 Set to `true` to turn on MQTT logging. The default is `false`.
 
+### protocol
+
+The MQTT protocol version.
+Valid values are `MQTTv31`, `MQTTv311`, and `MQTTv5`.
+The default is `MQTTv311`.
+
 ### wait_before_retry
 
 When the MQTT queue becomes empty, how long in seconds before checking it. This is only used by the driver. The default is `2`.
