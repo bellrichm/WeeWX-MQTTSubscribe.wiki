@@ -3,7 +3,7 @@
 Experimental, maybe removed
 
 Assumes understanding of this part of customizing WeewX
-[http://www.weewx.com/docs/customizing.htm#Creating_a_new_unit_group](http://www.weewx.com/docs/customizing.htm#Creating_a_new_unit_group)
+[http://www.weewx.com/docs/4.10/customizing.htm#Creating_a_new_unit_group](http://www.weewx.com/docs/4.10/customizing.htm#Creating_a_new_unit_group)
 
 ```
 

@@ -238,7 +238,7 @@ When `True`, the value in the field specified in msg_id_field is not appended to
 
 The units for this field.
 This is useful if this field's units differ from the topic's unit_system's units.
-For valid values see, [http://www.weewx.com/docs/customizing.htm#units](http://www.weewx.com/docs/customizing.htm#units)
+For valid values see, [http://www.weewx.com/docs/4.10/customizing.htm#units](http://www.weewx.com/docs/4.10/customizing.htm#units)
 The default is not set.
 
 ### use_server_datetime

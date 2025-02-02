@@ -46,7 +46,7 @@ Then the configuration would look something like this.
     [[topics]]
         # Units for MQTT payloads without unit value.
         # Valid values: US, METRIC, METRICWX
-        # For more information see, http://weewx.com/docs/customizing.htm#units
+        # For more information see, http://weewx.com/docs/4.10/customizing.htm#units
         # Default is US
         unit_system = US
 
@@ -82,7 +82,7 @@ Then the configuration would look something like this.
 
                 # The units of the incoming data.
                 # Useful if this field's units differ from the topic's unit_system's units.
-                # Valid values: see, http://www.weewx.com/docs/customizing.htm#units
+                # Valid values: see, http://www.weewx.com/docs/4.10/customizing.htm#units
                 # Default is not set
                 units = degree_C             
         
@@ -140,7 +140,7 @@ Then the configuration would look something like this.
     [[topics]]
         # Units for MQTT payloads without unit value.
         # Valid values: US, METRIC, METRICWX
-        # For more information see, http://weewx.com/docs/customizing.htm#units
+        # For more information see, http://weewx.com/docs/4.10/customizing.htm#units
         # Default is US
         unit_system = US
 
@@ -221,7 +221,7 @@ Then the configuration would look something like this.
     [[topics]]
         # Units for MQTT payloads without unit value.
         # Valid values: US, METRIC, METRICWX
-        # For more information see, http://weewx.com/docs/customizing.htm#units
+        # For more information see, http://weewx.com/docs/4.10/customizing.htm#units
         # Default is US
         unit_system = US
 
