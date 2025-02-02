@@ -17,9 +17,9 @@ PYTHONPATH=$BIN_ROOT python $BIN_ROOT/user/MQTTSubscribe.py <options> $CONFIG_RO
 where:  
 $BIN_ROOT - The directory where WeeWX executables are located.  
 $CONFIG_ROOT - The directory where the configuration (typically, weewx.conf) is located.  
-Because there are [multiple methods to install WeeWX](http://weewx.com/docs/usersguide.htm#installation_methods),
-location of files can vary. See [where to find things](http://weewx.com/docs/usersguide.htm#Where_to_find_things)
-in the WeeWX [User's Guide](http://weewx.com/docs/usersguide.htm") for the definitive information.
+Because there are [multiple methods to install WeeWX](http://weewx.com/docs/4.10/usersguide.htm#installation_methods),
+location of files can vary. See [where to find things](http://weewx.com/docs/4.10/usersguide.htm#Where_to_find_things)
+in the WeeWX [User's Guide](http://weewx.com/docs/4.10/usersguide.htm") for the definitive information.
 
 and \<options\> might be:  
 
