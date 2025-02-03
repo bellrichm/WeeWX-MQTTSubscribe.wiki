@@ -66,7 +66,7 @@ is a reference of the most common options.
 
                 # The units of the incoming data.
                 # Useful if this field's units differ from the topic's unit_system's units.
-                # Valid values: see, http://www.weewx.com/docs/4.10/customizing.htm#units
+                # Valid values: see, https://weewx.com/docs/5.0/reference/units/
                 # Default is not set
                 units = degree_C
         

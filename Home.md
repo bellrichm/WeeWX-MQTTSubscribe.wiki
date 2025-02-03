@@ -69,7 +69,7 @@ Next up is to determine the necessary information to configure MQTTSubscribe
 
 2. Determine incoming 'unit system'.
 
-    WeeWX has 3 [unit systems](http://www.weewx.com/docs/4.10/customizing.htm#units).
+    WeeWX has 3 [unit systems](https://weewx.com/docs/5.0/reference/units/).
     MQTTSubscribe must be configured to use one. The default is `US`
     - US - U.S. Customary
     - METRICWX - Metric, with rain related measurements in mm and speeds in m/s
