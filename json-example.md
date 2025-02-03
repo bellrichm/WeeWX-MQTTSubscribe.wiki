@@ -46,7 +46,7 @@ Then the configuration would look something like this.
     [[topics]]
         # Units for MQTT payloads without unit value.
         # Valid values: US, METRIC, METRICWX
-        # For more information see, http://weewx.com/docs/4.10/customizing.htm#units
+        # For more information see, https://weewx.com/docs/5.0/reference/units/?h=units
         # Default is US
         unit_system = US
 
@@ -140,7 +140,7 @@ Then the configuration would look something like this.
     [[topics]]
         # Units for MQTT payloads without unit value.
         # Valid values: US, METRIC, METRICWX
-        # For more information see, http://weewx.com/docs/4.10/customizing.htm#units
+        # For more information see, https://weewx.com/docs/5.0/reference/units/?h=units
         # Default is US
         unit_system = US
 
@@ -221,7 +221,7 @@ Then the configuration would look something like this.
     [[topics]]
         # Units for MQTT payloads without unit value.
         # Valid values: US, METRIC, METRICWX
-        # For more information see, http://weewx.com/docs/4.10/customizing.htm#units
+        # For more information sehttps://weewx.com/docs/5.0/reference/units/?h=units=units
         # Default is US
         unit_system = US
 
