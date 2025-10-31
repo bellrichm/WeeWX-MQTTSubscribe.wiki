@@ -109,7 +109,7 @@
 </details>
 
 <details>
-<summary><a href="">Development Environment</a></summary>
+<summary><a href="https://github.com/bellrichm/WeeWX-MQTTSubscribe/wiki/Developer-Notes">Developer Notes</a></summary>
 </details>
 
 <details>
