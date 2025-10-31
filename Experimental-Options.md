@@ -8,7 +8,9 @@ This configures the MQTT connection and any necessary WeeWX options.
 
 ### archive_interval
 
-The WeeWX archive interval. Only used when the `archive_topic` is set and MQTTSubscribe is running in ‘hardware generation’ mode. The default is ‘300’.
+The WeeWX archive interval.
+Only used when the `archive_topic` is set and MQTTSubscribe is running in ‘hardware generation’ mode.
+The default is ‘300’.
 
 ### archive_topic
 
