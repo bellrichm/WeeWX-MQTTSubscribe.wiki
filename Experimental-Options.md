@@ -1,3 +1,4 @@
+<!-- markdownlint-disable no-duplicate-heading  -->
 # Configuring experimental options
 
 These may change or go away.
@@ -66,6 +67,108 @@ Default is False.
 When true, the last segment of the topic is used as the fieldname.
 Only used for individual payloads.
 Default is False.
+
+## The `[[logging]]` section
+
+### The `[[[throttle]]]` section
+
+**Coming soon.**
+
+The configuration to control throttling the logging.
+Throttling uses a fixed window rate limit algorithm.
+But, every 'max' messages in a 'window' will always be logged.
+
+Throttling logging may result in important log messages being missed.
+This may make it hard, to impossible, to debug problems.
+
+EXPERIMENTAL and should be used at your own risk.
+
+#### The `[[[[category]]]]` section
+
+##### The `[[[[[ALL]]]]]` category section
+
+Configuration data for 'every' message that is logged.
+This can be overriden for specific logging levels and/or specific messages.
+
+###### max
+
+The maximum number of messages to be logged in the specified interval.
+
+###### duration
+
+The time interval in seconds for which the logged messages will be limited.
+
+##### The `[[[[[ERROR]]]]]` category section
+
+Configuration data for error level messages.
+This can be overriden for specific messages.
+
+###### max
+
+The maximum number of messages to be logged in the specified interval.
+
+###### duration
+
+The time interval in seconds for which the logged messages will be limited.
+
+##### The `[[[[[INFO]]]]]` category section
+
+Configuration data for informational level messages.
+This can be overriden for specific messages.
+
+###### max
+
+The maximum number of messages to be logged in the specified interval.
+
+###### duration
+
+The time interval in seconds for which the logged messages will be limited.
+
+##### The `[[[[[DEBUG]]]]]` category section
+
+Configuration data for debug level messages.
+This can be overriden for specific messages.
+
+###### max
+
+The maximum number of messages to be logged in the specified interval.
+
+###### duration
+
+The time interval in seconds for which the logged messages will be limited.
+
+##### The `[[[[[TRACE]]]]]` category section
+
+Configuration data for trace level messages.
+This can be overriden for specific messages.
+
+###### max
+
+The maximum number of messages to be logged in the specified interval.
+
+###### duration
+
+The time interval in seconds for which the logged messages will be limited.
+
+#### The `[[[[messages]]]]` section
+
+Configuration data for specific messages.
+Each subsection is a specific message or list of messages.
+
+##### The `[[[[[message-id]]]]] section
+
+###### max
+
+The maximum number of messages to be logged in the specified interval.
+
+###### duration
+
+The time interval in seconds for which the logged messages will be limited.
+
+###### messages
+
+Optional list of messages for which this section is for
+If omitted, the section name is used as the message id.
 
 ## The `[[weewx]]` section
 
